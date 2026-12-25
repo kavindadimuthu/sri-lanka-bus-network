@@ -5,6 +5,13 @@ import { routesP, safeId, stopsP, type Route, type Stop } from "@/lib/data";
 import { useMe } from "@/lib/me";
 
 type Row = Record<string, string | number | null>;
+type Visits = {
+  days: number; visits: number; visitors: number; pagesPerVisit: number; bounceRate: number; medianSeconds: number;
+  hours: Row[]; sources: Row[]; refs: Row[]; campaigns: Row[]; cities: Row[]; browsers: Row[]; oses: Row[]; devices: Row[];
+  landing: Row[]; pages: Row[]; journeys: Row[]; funnel: Row[];
+  recent: { at: string; source: string | null; ref: string | null; place: string; device: string; journey: string; seconds: number; pages: number }[];
+};
+const fmtDur = (s: number) => (s < 60 ? `${Math.round(s)} s` : `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`);
 type Data = {
   days: number; daily: { day: string; kind: string; n: number }[]; totals: { kind: string; n: number }[];
   trips: Row[]; noRoute: Row[]; noMatch: Row[]; routes: Row[]; stops: Row[]; countries: Row[]; devices: Row[];
@@ -45,6 +52,7 @@ export default function Insights() {
   const { user, loading } = useMe();
   const [days, setDays] = useState(30);
   const [data, setData] = useState<Data | null>(null);
+  const [vis, setVis] = useState<Visits | null>(null);
   const [err, setErr] = useState("");
   const [stops, setStops] = useState<Stop[]>([]);
   const [routes, setRoutes] = useState<Route[]>([]);
@@ -52,6 +60,7 @@ export default function Insights() {
   useEffect(() => {
     if (user?.role !== "admin") return;
     fetch(`/api/admin/insights?days=${days}`).then((r) => r.json()).then((j) => (j.error ? setErr(j.error) : setData(j)));
+    fetch(`/api/admin/visits?days=${Math.min(days, 90)}`).then((r) => r.json()).then((j) => { if (!j.error) setVis(j); });
   }, [user, days]);
   const stopById = useMemo(() => Object.fromEntries(stops.map((s) => [s.id, s])), [stops]);
   const routeById = useMemo(() => Object.fromEntries(routes.map((r) => [r.id, r])), [routes]);
@@ -92,6 +101,7 @@ export default function Insights() {
               ["Stop pages viewed", total("stop_view")], ["New contributors", data.funnel.new_users]]
               .map(([k, v]) => <div key={k as string} className="card p-3"><div className="text-xs text-slate-500">{k}</div><div className="text-lg font-semibold tabular-nums">{typeof v === "number" ? v.toLocaleString() : v}</div></div>)}
           </div>
+          {vis && <VisitsSection v={vis} />}
           <Card title="Activity per day" hint="All recorded events (searches, page views, form opens).">
             {daily.length ? (
               <div className="flex h-28 items-end gap-0.5">
@@ -119,16 +129,81 @@ export default function Insights() {
             <Card title="Most viewed stops">
               <Bars rows={data.stops} label={(r) => <Link className="hover:underline" href={`/stops/${r.id}`}>{sn(r.id)} <span className="text-xs text-slate-500">{String(r.id)}</span></Link>} />
             </Card>
-            <Card title="Where visitors are" hint="Country from the network, not stored per person.">
-              <Bars rows={data.countries} label={(r) => String(r.country)} />
-            </Card>
-            <Card title="Devices">
-              <Bars rows={data.devices} label={(r) => String(r.device)} />
-            </Card>
           </div>
           <p className="text-xs text-slate-500">Event kinds counted: {data.totals.map((t) => `${KIND_LABEL[t.kind] || t.kind} ${t.n}`).join(" · ") || "none"}. Raw events are kept for about 13 months.</p>
         </>
       )}
+    </div>
+  );
+}
+
+function VisitsSection({ v }: { v: Visits }) {
+  const maxH = Math.max(1, ...v.hours.map((h) => Number(h.n)));
+  const hours = Array.from({ length: 24 }, (_, h) => Number(v.hours.find((x) => Number(x.hour) === h)?.n || 0));
+  return (
+    <div className="space-y-4">
+      <h2 className="pt-2 text-base font-semibold">Visits <span className="text-xs font-normal text-slate-500">(last {v.days} days; visit details are kept 90 days; your own admin visits are not counted)</span></h2>
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm">
+        {[["Visits", v.visits.toLocaleString()], ["Visitors (daily unique, summed)", v.visitors.toLocaleString()], ["Pages per visit", v.pagesPerVisit.toFixed(1)],
+          ["Left after one step", `${Math.round(v.bounceRate * 100)}%`], ["Median visit length", fmtDur(v.medianSeconds)]]
+          .map(([k, x]) => <div key={k} className="card p-3"><div className="text-xs text-slate-500">{k}</div><div className="text-lg font-semibold tabular-nums">{x}</div></div>)}
+      </div>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card title="Common journeys" hint="The first steps of each visit (pages and actions, repeats collapsed).">
+          <Bars rows={v.journeys} label={(r) => <span className="text-xs">{String(r.j)}</span>} />
+        </Card>
+        <Card title="Funnel" hint="Visits that reached each step at least once.">
+          <Bars rows={v.funnel} label={(r) => String(r.step)} />
+        </Card>
+        <Card title="Where visits come from" hint="search = Google etc., social = Facebook etc., messaging = WhatsApp etc., direct = typed or no referrer.">
+          <Bars rows={v.sources} label={(r) => String(r.source)} />
+          {v.refs.length > 0 && <div className="mt-4"><div className="text-xs font-medium text-slate-600 mb-1">Referring sites</div><Bars rows={v.refs} label={(r) => String(r.ref_domain)} /></div>}
+          {v.campaigns.length > 0 && <div className="mt-4"><div className="text-xs font-medium text-slate-600 mb-1">Campaign links (utm)</div><Bars rows={v.campaigns} label={(r) => String(r.campaign)} /></div>}
+        </Card>
+        <Card title="Visits by place" hint="City and region from the network (approximate).">
+          <Bars rows={v.cities} label={(r) => String(r.place || "unknown")} />
+        </Card>
+        <Card title="Visits by hour (Sri Lanka time)">
+          <div className="flex h-28 items-end gap-0.5">
+            {hours.map((n, h) => <div key={h} title={`${h}:00 – ${n} visits`} className="flex-1 rounded-t bg-brand-600" style={{ height: `${(100 * n) / maxH}%`, minHeight: 2 }} />)}
+          </div>
+          <div className="mt-1 flex justify-between text-xs text-slate-500"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+        </Card>
+        <Card title="Devices, systems and browsers">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Bars rows={v.devices} label={(r) => String(r.device)} />
+            <Bars rows={v.oses} label={(r) => String(r.os)} />
+            <Bars rows={v.browsers} label={(r) => String(r.browser)} />
+          </div>
+        </Card>
+        <Card title="Landing pages" hint="First page of each visit.">
+          <Bars rows={v.landing} label={(r) => <span className="font-mono text-xs">{String(r.path)}</span>} />
+        </Card>
+        <Card title="Most viewed pages">
+          <Bars rows={v.pages} label={(r) => <span className="font-mono text-xs">{String(r.path)}</span>} />
+        </Card>
+      </div>
+      <Card title="Recent visits" hint="One row per visit. No IP addresses or accounts are stored.">
+        {v.recent.length === 0 ? <p className="text-sm text-slate-500">Nothing yet.</p> : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead className="text-left text-slate-500"><tr><th className="py-1 pr-3">Time</th><th className="pr-3">From</th><th className="pr-3">Place</th><th className="pr-3">Device</th><th className="pr-3">Length</th><th>Journey</th></tr></thead>
+              <tbody>
+                {v.recent.map((r, i) => (
+                  <tr key={i} className="border-t border-slate-100 align-top">
+                    <td className="py-1.5 pr-3 whitespace-nowrap">{new Date(r.at).toLocaleString()}</td>
+                    <td className="pr-3 whitespace-nowrap">{r.source}{r.ref ? ` (${r.ref})` : ""}</td>
+                    <td className="pr-3">{r.place || "–"}</td>
+                    <td className="pr-3 whitespace-nowrap">{r.device}</td>
+                    <td className="pr-3 whitespace-nowrap">{fmtDur(r.seconds)} · {r.pages} pg</td>
+                    <td>{r.journey}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
     </div>
   );
 }

@@ -9,12 +9,22 @@ export default function Privacy() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 space-y-5 text-sm leading-6">
       <h1 className="text-2xl font-semibold">Privacy</h1>
-      <p className="text-slate-600">Last updated 25 December 2026. Pathfinder LK is a community project. It collects only what it needs to run the site and improve the bus data.</p>
+      <p className="text-slate-600">Last updated 26 December 2026. Pathfinder LK is a community project. It collects only what it needs to run the site and improve the bus data.</p>
 
       <h2 className="text-lg font-semibold">If you only browse</h2>
       <ul className="list-disc pl-6 space-y-1">
         <li><b>No account, no cookies.</b> Finding routes and browsing stops works without signing in, and no tracking cookies are set.</li>
-        <li><b>Anonymous usage records</b>, to see what people need and where the data is wrong: the two stops of a route search and how many buses were found, stop names typed that matched no stop, which route and stop pages were opened, and when a contribution form was opened. Each record also has the country (from your network) and whether the device is a phone or a computer. We do <b>not</b> store your IP address, browser details, location or any identifier that links records to you or to each other.</li>
+        <li><b>What we record about a visit</b>, to see what people need, how they use the site and where the data is wrong:
+          <ul className="list-[circle] pl-6 mt-1 space-y-1">
+            <li>the pages you open (address only) and what you do: route searches (the two stops and how many buses were found), stop names that matched no stop, contribution forms opened and sent;</li>
+            <li>the time of each step;</li>
+            <li>where the visit came from: the referring website&apos;s name (e.g. google.com, facebook.com) or campaign tags in the link (<code>utm_…</code>), not the full referring address;</li>
+            <li>approximate place: country, province/region and city, worked out by our host from your network;</li>
+            <li>device type (phone, tablet, computer), operating system and browser name, not the full browser details.</li>
+          </ul>
+        </li>
+        <li><b>How visits are grouped.</b> Steps of one visit are linked by a random visit code kept in your browser&apos;s session storage; it is deleted when you close the tab and is not a cookie. To count unique visitors per day, the server makes a one-way code from your IP address, browser name, today&apos;s date and a secret key. The code changes every day, so visits on different days cannot be linked, and your <b>IP address itself is never stored</b>.</li>
+        <li>If you are logged in as an <b>admin</b>, your visits are not recorded.</li>
         <li><b>Visitor statistics</b> from <a className="underline" href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>: page views, referring sites, countries and device types, counted without cookies and shown only as totals.</li>
         <li><b>&quot;Nearest stop to me&quot;</b> uses your location only inside your browser to pick the closest stop; it is never sent to us.</li>
         <li><b>Map tiles</b> come from OpenStreetMap&apos;s servers, which see your IP address as for any website (<a className="underline" href="https://osmfoundation.org/wiki/Privacy_Policy">OSM privacy policy</a>).</li>
@@ -30,7 +40,7 @@ export default function Privacy() {
       <h2 className="text-lg font-semibold">Where it is kept, and for how long</h2>
       <ul className="list-disc pl-6 space-y-1">
         <li>The site runs on Vercel and the database on Neon (Singapore region).</li>
-        <li>Anonymous usage records are deleted after about 13 months.</li>
+        <li>Visit details (visit and visitor codes, city/region, referring site, page addresses) are removed after 90 days; the remaining anonymous counts (e.g. which trips are searched) are deleted after about 13 months.</li>
         <li>Accounts and contributions are kept until you ask us to delete them. Accepted corrections that went into a dataset release stay in that release.</li>
         <li>We do not sell or share data, and there is no advertising.</li>
       </ul>

@@ -64,6 +64,12 @@ export function ready(): Promise<void> {
           device text
         )`;
       await db`create index if not exists events_kind_at on events(kind, at desc)`;
+      // visit journeys (see /privacy): a per-tab visit code, a daily-changing visitor code, coarse place, device and source
+      for (const col of ["visit_id", "visitor_day", "region", "city", "browser", "os", "source", "ref_domain", "utm_source", "utm_medium", "utm_campaign", "path"]) {
+        await db.unsafe(`alter table events add column if not exists ${col} text`);
+      }
+      await db`create index if not exists events_visit on events(visit_id, at)`;
+      await db`create index if not exists events_at on events(at desc)`;
       await db`create index if not exists submissions_status on submissions(status, created_at desc)`;
       await db`create index if not exists submissions_target on submissions(target_type, target_id)`;
     })().catch((e) => { g.__migrated = undefined; throw e; });

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Suspense } from "react";
 import Nav from "@/components/Nav";
 import { Analytics } from "@vercel/analytics/next";
+import PageTracker from "@/components/PageTracker";
 
 export const metadata: Metadata = {
   title: { default: "Pathfinder LK: find your bus in Sri Lanka", template: "%s · Pathfinder LK" },
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </footer>
         <Suspense fallback={null}>
           <Analytics />
+          <PageTracker />
         </Suspense>
       </body>
     </html>

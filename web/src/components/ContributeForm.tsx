@@ -102,6 +102,7 @@ export default function ContributeForm() {
         dataset_version: meta?.version,
         snapshot: s ? { stop_id: s.id, lat: s.lat, lon: s.lon, name_en: s.en, name_si: s.si, stop_type: s.type, method: s.method, conf: s.conf, route: target!.route?.id, stage: target!.stage } : target!.route ? { route: target!.route.id } : null,
       });
+      track("contribute_sent", { type, verdict });
       setDone(r.id);
     } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   }
