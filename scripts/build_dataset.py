@@ -47,6 +47,10 @@ def method_of(o):
     return {"interpolated": "route_interpolated", "extrapolated": "route_extrapolated"}.get(o["geo"], "unlocated")
 
 
+# a found stop is "far from its neighbours" when the straight-line distance to the found stops before and after it
+# (only one side for a first/last stop) is more than NEIGHBOUR_RATIO x and NEIGHBOUR_EXCESS_KM km beyond what the
+# fare stages imply (route median km per stage)
+NEIGHBOUR_RATIO, NEIGHBOUR_EXCESS_KM = 1.3, 8.0
 BASE_CONF = {"google_place": 0.88, "google_geocode": 0.78, "osm_bus_stop": 0.9, "osm_bus_station": 0.92,
              "osm_feature": 0.82, "osm_poi": 0.84, "osm_place": 0.7, "manual_review": 1.0}
 
@@ -571,6 +575,7 @@ def main():
         by_route[o["route"]].append((o, occ_stop.get(i)))
     stop_by_id = {r["stop_id"]: r for r in rows}
     rs_rows, route_rows, shapes, shape_info = [], [], {}, {}
+    far_stops = set()
     for code, r in routes.items():
         lst = sorted(by_route[code], key=lambda t: t[0]["stage"])
         located = [(o, sid) for o, sid in lst if stop_by_id[sid]["lat"] is not None and o["method"] != "route_extrapolated"
@@ -622,6 +627,26 @@ def main():
                 provinces.append(st["province"])
             if st.get("district") and st["district"] not in districts:
                 districts.append(st["district"])
+        # found stops too far from the found stops around them, even in a straight line (the road is never
+        # shorter): the place is likely a different place with the same name (e.g. route 032-008's Kirinda)
+        mine = [x for x in rs_rows if x["route_id"] == code]
+        found = [x for x in mine if x["lat"] is not None and x["loc_method"] not in ("route_interpolated", "route_extrapolated")]
+        per_stage = [(cum_by_stage[x["stage"]] - cum_by_stage[p["stage"]]) / (x["stage"] - p["stage"])
+                     for p, x in zip(found, found[1:])
+                     if x["stage"] > p["stage"] and x["stage"] in cum_by_stage and p["stage"] in cum_by_stage]
+        if len(found) >= 3 and per_stage:
+            kps = sorted(per_stage)[len(per_stage) // 2]
+            for k, x in enumerate(found):
+                sides = []
+                for j in (k - 1, k + 1):
+                    if 0 <= j < len(found):
+                        d = hav((x["lat"], x["lon"]), (found[j]["lat"], found[j]["lon"])) / 1000
+                        e = abs(x["stage"] - found[j]["stage"]) * kps
+                        sides.append(d > NEIGHBOUR_RATIO * e and d - e > NEIGHBOUR_EXCESS_KM)
+                end = x["stage"] in (lst[0][0]["stage"], lst[-1][0]["stage"])
+                if sides and all(sides) and (len(sides) == 2 or end):
+                    x["flags"] = ";".join([f for f in x["flags"].split(";") if f] + ["far_from_neighbours"])
+                    far_stops.add(x["stop_id"])
         # route attributes
         title = r["title"]
         parts = [p.strip() for p in re.split(r"\s+-\s+", title, maxsplit=1)]
@@ -653,6 +678,14 @@ def main():
             "share_interpolated": round((meth["route_interpolated"] + meth["route_extrapolated"]) / n_st, 3),
             "source_pages": ";".join(map(str, r["pages"])), "fare_effective_date": "2026-07-06",
         })
+    # stops with a route appearance far from its neighbours: no longer "routes agree"
+    for r in rows:
+        if r["stop_id"] in far_stops and r["loc_method"] != "manual_review":
+            ch = [c for c in r["loc_checks"].split(";") if c and c != "multi_route_agree"]
+            r["loc_checks"] = ";".join(ch + ["neighbour_distance_outlier"])
+    print("route stops far from their neighbours:", sum("far_from_neighbours" in x["flags"] for x in rs_rows),
+          "stops:", len(far_stops), file=sys.stderr)
+
     # fare scale
     scale = {}
     for r in routes.values():

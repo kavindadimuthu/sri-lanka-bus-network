@@ -25,7 +25,7 @@
 | loc_offset_road_m | int | distance between the source feature and the on-road stop point |
 | loc_n_occurrences | int | number of route-stage rows merged into this stop |
 | loc_spread_m | int | largest distance between the merged occurrences' positions |
-| loc_checks | text | checks passed: on_route_road / off_road_snapped, route_order_ok, stage_distance_ok / stage_distance_outlier, multi_route_agree |
+| loc_checks | text | checks passed: on_route_road / off_road_snapped, route_order_ok, stage_distance_ok / stage_distance_outlier, multi_route_agree, neighbour_distance_outlier (a route appearance is far from its neighbours; see `far_from_neighbours`) |
 | loc_review | text | same as review_status (kept for compatibility) |
 | loc_updated | date | build date |
 | name_si_source_variants | text | the exact spellings found in the PDF (pipe-separated) |
@@ -64,7 +64,7 @@
 | leg_km | road distance from the previous located stop |
 | lat, lon | stop position |
 | loc_method, loc_confidence | provenance of the position used for this row |
-| flags | `source_stage_gap_N` (PDF skips N stage numbers before this row), `leg_distance_outlier` |
+| flags | `source_stage_gap_N` (PDF skips N stage numbers before this row), `leg_distance_outlier`, `far_from_neighbours` (found stop more than 1.3x and 8 km farther, in a straight line, from the found stops around it than the fare stages allow: likely a different place with the same name) |
 | review_status | manual review of this route stop (`verified`, `corrected`, `suspect`), empty if none |
 
 ## routes.csv

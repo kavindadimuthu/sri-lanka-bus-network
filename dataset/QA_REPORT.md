@@ -19,8 +19,8 @@ Built 2026-12-25.
 ### Physical stops by method
 | value | count | share |
 |---|---:|---:|
-| route_interpolated | 2,205 | 41.9% |
-| google_place | 1,651 | 31.4% |
+| route_interpolated | 2,199 | 41.8% |
+| google_place | 1,653 | 31.4% |
 | osm_place | 419 | 8.0% |
 | google_geocode | 263 | 5.0% |
 | osm_feature | 212 | 4.0% |
@@ -32,11 +32,11 @@ Built 2026-12-25.
 ### Route-stage rows by method (weighted by use)
 | value | count | share |
 |---|---:|---:|
-| google_place | 27,967 | 44.7% |
-| route_interpolated | 17,166 | 27.4% |
-| osm_place | 4,308 | 6.9% |
+| google_place | 27,970 | 44.7% |
+| route_interpolated | 17,160 | 27.4% |
+| osm_place | 4,309 | 6.9% |
 | osm_feature | 3,743 | 6.0% |
-| google_geocode | 3,119 | 5.0% |
+| google_geocode | 3,121 | 5.0% |
 | osm_bus_stop | 3,019 | 4.8% |
 | osm_poi | 1,741 | 2.8% |
 | osm_bus_station | 1,352 | 2.2% |
@@ -45,9 +45,9 @@ Built 2026-12-25.
 ### Confidence (route-stage rows)
 | value | count | share |
 |---|---:|---:|
-| high | 28,019 | 44.7% |
-| low | 19,710 | 31.5% |
-| medium | 14,885 | 23.8% |
+| high | 28,021 | 44.8% |
+| low | 19,705 | 31.5% |
+| medium | 14,888 | 23.8% |
 
 ### Checks applied to every located stop
 * **Route order** - stops of a route must appear in order along the road (Viterbi search).
@@ -76,10 +76,10 @@ Built 2026-12-25.
 | 363-018 | Walasmulla - Weliara | 54.27 | 35 | 1.551 |
 | 218-011/283 | Yakkure - Dehiattakandiya | 17.1 | 11 | 1.554 |
 | 311/310 | Nuwara Eliya - Bandarawela | 45.59 | 29 | 1.572 |
-| 032-008 | Colombo - Kirinda | 331.85 | 138 | 2.405 |
 | 311-002 | Nuwara Eliya - Welimada | 25.67 | 16 | 1.604 |
 | 218-003-002 | Mahiyanganaya - Ransalathenna | 96.6 | 60 | 1.61 |
 | 022-005 | Kandy - Mahiyanganaya | 74.5 | 46 | 1.62 |
+| 013-004 | Hatton - Badulla | 102.1 | 63 | 1.621 |
 
 * Routes with the lowest share of high-confidence stops:
 
@@ -105,6 +105,9 @@ Route 122 (Colombo - Embilipitiya, 93 stops) was located first in a separate pil
 Route-stop rows flagged `leg_distance_outlier` (road distance from the previous located stop implausible for the
 stage gap): 35 of 62,614.
 
+Route-stop rows flagged `far_from_neighbours` (a found stop farther, even in a straight line, from the found stops
+around it than the fare stages allow; usually a different place with the same name): 0.
+
 ## 5. Known limitations
 
 * `route_interpolated` stops (mostly km posts, culverts, small hamlets, estates) are estimates: they are on the
@@ -121,13 +124,13 @@ stage gap): 35 of 62,614.
 | SKU | requests | free cap |
 |---|---:|---:|
 | directions | 10 | 10,000 |
-| elevation | 161 | 10,000 |
+| elevation | 170 | 10,000 |
 | geocoding | 3,113 | 10,000 |
 | nearby_search_pro | 2,565 | 5,000 |
 | place_details_essentials | 5 | 10,000 |
-| place_details_pro | 1,950 | 5,000 |
+| place_details_pro | 1,951 | 5,000 |
 | places_textsearch_legacy | 3,874 | 5,000 |
-| places_textsearch_pro | 2,751 | 5,000 |
+| places_textsearch_pro | 2,752 | 5,000 |
 | routes_essentials | 5 | 10,000 |
 
 ## 7. Manual review

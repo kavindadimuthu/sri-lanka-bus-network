@@ -125,6 +125,8 @@ def add(tt, tid, why, score):
 
 for c, rows in SEQ.items():
     for row in rows:
+        if "far_from_neighbours" in row[5]:
+            add("route_stop", f"{c}|{row[0]}", "too far from the stops around it, even in a straight line (same-name place?)", 110)
         if "leg_distance_outlier" in row[5]:
             add("route_stop", f"{c}|{row[0]}", "distance from the previous stop does not fit the fare stages", 100)
 for sd in PROV.get("stop_decisions", []):

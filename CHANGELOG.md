@@ -24,6 +24,15 @@ entry below lists how many stop IDs were added, retired or renamed (from `work/s
   (`scripts/osm_routing_overrides.py`, new pipeline stage `router`). 35 routes changed (route 098 family about 19 km
   shorter, now about 2.0 km per fare stage); stops 5,283 -> 5,266. Stop IDs: 44 new, 61 retired (60 of them stops
   estimated on the expressway, mostly in Hambantota District), 1 renamed.
+- Route 032-008 (Colombo - Kirinda) ended at Kirinda near Puhulwella (Matara District) instead of Kirinda near
+  Tissamaharama. The terminal bus-stand search grouped first/last stops by name across the country, searched once and
+  gave the result to every route with that name. It now groups by name and place (occurrences more than 20 km apart
+  are separate towns) and gives a result only to routes it is near. 032-008 gets its own Kirinda stop (LK05330) and
+  its tail now runs Hambantota - Bundala - Kirinda (303 km, 2.20 km per stage; was 332 km, 2.41). Stop IDs: 12 new,
+  16 retired, all on 032-008. One Google call.
+- New check: a found stop farther, in a straight line, from the found stops around it than the fare stages allow
+  (1.3x and 8 km) is flagged `far_from_neighbours` on the route stop and `neighbour_distance_outlier` on the stop,
+  goes to the top of the map's review list and is listed in the QA report. Current data: none.
 
 ## 2026.07.06-r1 (2026-12-25)
 

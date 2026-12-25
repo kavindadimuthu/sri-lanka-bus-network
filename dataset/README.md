@@ -12,13 +12,13 @@ Built 2026-12-25.
 |---|---:|
 | Routes | **630** (80 base, 297 variants, 253 combined/through routes) |
 | Route-stop rows (fare stages) | **62,614** |
-| Physical stops | **5,266** (5,266 with coordinates) |
+| Physical stops | **5,262** (5,262 with coordinates) |
 | Routes crossing a province boundary | 623 |
 | Route length (road, km) | median 175, max 626 |
 | Road km per fare stage | median 1.99 (5th-95th pct 1.74-2.17) |
 | Fare scale | 303 stages, Rs. 34 (1 stage) to Rs. 2,504 |
 
-**Stop position quality** (route-stop rows, i.e. weighted by use): high 44.7%,
+**Stop position quality** (route-stop rows, i.e. weighted by use): high 44.8%,
 medium 23.8%, low/estimated 31.5%, none 0.0%.
 Every stop carries `loc_method` and `loc_confidence`, so you can filter by quality.
 

@@ -188,7 +188,7 @@ dd = """# Data dictionary
 | loc_offset_road_m | int | distance between the source feature and the on-road stop point |
 | loc_n_occurrences | int | number of route-stage rows merged into this stop |
 | loc_spread_m | int | largest distance between the merged occurrences' positions |
-| loc_checks | text | checks passed: on_route_road / off_road_snapped, route_order_ok, stage_distance_ok / stage_distance_outlier, multi_route_agree |
+| loc_checks | text | checks passed: on_route_road / off_road_snapped, route_order_ok, stage_distance_ok / stage_distance_outlier, multi_route_agree, neighbour_distance_outlier (a route appearance is far from its neighbours; see `far_from_neighbours`) |
 | loc_review | text | same as review_status (kept for compatibility) |
 | loc_updated | date | build date |
 | name_si_source_variants | text | the exact spellings found in the PDF (pipe-separated) |
@@ -218,7 +218,7 @@ dd = """# Data dictionary
 | leg_km | road distance from the previous located stop |
 | lat, lon | stop position |
 | loc_method, loc_confidence | provenance of the position used for this row |
-| flags | `source_stage_gap_N` (PDF skips N stage numbers before this row), `leg_distance_outlier` |
+| flags | `source_stage_gap_N` (PDF skips N stage numbers before this row), `leg_distance_outlier`, `far_from_neighbours` (found stop more than 1.3x and 8 km farther, in a straight line, from the found stops around it than the fare stages allow: likely a different place with the same name) |
 | review_status | manual review of this route stop (`verified`, `corrected`, `suspect`), empty if none |
 
 ## routes.csv
@@ -346,6 +346,7 @@ try:
 except Exception as e:
     PILOT = "pilot comparison unavailable"
 leg_out = sum(1 for r in RS if "leg_distance_outlier" in (r["flags"] or ""))
+far_out = [r for r in RS if "far_from_neighbours" in (r["flags"] or "")]
 
 worst = sorted([r for r in R if r["km_per_stage"]], key=lambda r: abs(r["km_per_stage"] - 2.0), reverse=True)[:12]
 lowq = sorted(R, key=lambda r: r["share_high_conf"])[:12]
@@ -409,6 +410,10 @@ Built {TODAY}.
 
 Route-stop rows flagged `leg_distance_outlier` (road distance from the previous located stop implausible for the
 stage gap): {leg_out:,} of {len(RS):,}.
+
+Route-stop rows flagged `far_from_neighbours` (a found stop farther, even in a straight line, from the found stops
+around it than the fare stages allow; usually a different place with the same name): {len(far_out):,}""" + (
+": " + ", ".join(f"{r['route_id']} stage {r['stage']} {r['name_en']}" for r in far_out[:20]) if far_out else "") + f""".
 
 ## 5. Known limitations
 

@@ -134,7 +134,7 @@ const METHOD={google_place:'Google Maps place',google_geocode:'Google geocode',o
  osm_feature:'OSM named feature',osm_poi:'OSM point of interest',osm_place:'OSM village / town centre',manual_review:'Manual review',
  route_interpolated:'Estimated on road (between neighbours)',route_extrapolated:'Estimated on road (beyond last found stop)'};
 const CHK={on_route_road:'on route road',off_road_snapped:'snapped to road',route_order_ok:'order ok',stage_distance_ok:'stage distance ok',
- stage_distance_outlier:'stage distance outlier',multi_route_agree:'routes agree',located_via_named_poi:'via nearby named place',manual_review:'manually reviewed'};
+ stage_distance_outlier:'stage distance outlier',multi_route_agree:'routes agree',neighbour_distance_outlier:'far from neighbours on a route',located_via_named_poi:'via nearby named place',manual_review:'manually reviewed'};
 const ROUTE_REASONS=['wrong_road','missing_stop','wrong_order','other'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId={};S.forEach(s=>byId[s[0]]=s);
