@@ -1,0 +1,631 @@
+route_id,source_pages,n_pages_joined,route_number_read_by,title_decoded_si,via_decoded_si,n_stages_listed,source_stage_gaps,shape_method,shape_stops_used,shape_stops_left_out,shape_left_out_reason,leg_distance_outliers
+001,1,1,title_pattern,කොළඹ - මහනුවර,වරකාපොල හරහා,61,0,OSRM road route through the route's stops in stage order,61,0,,0
+001-001,2,1,title_pattern,කොළඹ - කෑගල්ල,වරකාපොල හරහා,41,0,OSRM road route through the route's stops in stage order,41,0,,0
+001-001/245,3,1,title_pattern,මීගමුව - කෑගල්ල,නිට්ටඹුව හරහා,40,0,OSRM road route through the route's stops in stage order,40,0,,0
+001-001/677,4,1,title_pattern,කොළඹ - තන්නිමලේ,කෑගල්ල හරහා,50,0,OSRM road route through the route's stops in stage order,50,0,,0
+001-002,5,1,title_pattern,කොළඹ - මාවනැල්ල,වරකාපොල හරහා,48,0,OSRM road route through the route's stops in stage order,48,0,,0
+001-002/178,6,1,title_pattern,මාවනැල්ල - නාරාහේන්පිට,"බේස්ලයින් පාර, බොරැල්ල හරහා",49,0,OSRM road route through the route's stops in stage order,49,0,,0
+001-002/402,7,1,title_pattern,කොළඹ - හෙම්මාතගම,මාවනැල්ල හරහා,59,0,OSRM road route through the route's stops in stage order,59,0,,0
+001-003,8,1,title_pattern,කොළඹ - වරකාපොල,නිට්ටඹුව හරහා,29,0,OSRM road route through the route's stops in stage order,29,0,,0
+001-004,9,1,title_pattern,කොළඹ - ගලපිටමඩ,වරකාපොල හරහා,35,0,OSRM road route through the route's stops in stage order,35,0,,0
+001-004/671,10,1,title_pattern,කොළඹ - ඉඹුලෝවිට,වරකාපොල හරහා,36,0,OSRM road route through the route's stops in stage order,36,0,,0
+001-005,11,1,title_pattern,නවම් මාවත - මහනුවර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,65,0,OSRM road route through the route's stops in stage order,61,4,estimated beyond the last located stop (position too uncertain),0
+001/154/103,12,1,title_pattern,මහනුවර - නාරාහේන්පිට,"බේස්ලයින් පාර, බොරැල්ල හරහා",62,0,OSRM road route through the route's stops in stage order,62,0,,0
+001/245,13,1,title_pattern,මීගමුව - මහනුවර,"කටුණායක, නිට්ටඹුව හරහා",60,0,OSRM road route through the route's stops in stage order,60,0,,0
+001/625,14,1,title_pattern,කොළඹ - මැණික්හින්න,මහනුවර හරහා,71,0,OSRM road route through the route's stops in stage order,71,0,,0
+001/627,15,1,title_pattern,කොළඹ - නිල්දණ්ඩාහින්න,"මහනුවර,පදියපැළැල්ල,වලපනේ හරහා",103,0,OSRM road route through the route's stops in stage order,103,0,,0
+001/627-005,16;17,2,title_pattern,කොළඹ - රූපහ,"මහනුවර,පදියපැළැල්ල,වලපනේ හරහා",109,0,OSRM road route through the route's stops in stage order,109,0,,0
+001/744,18,1,title_pattern,කොළඹ - පදියපැලැල්ල,"මහනුවර,රිකිල්ලගස්කඩ හරහා",87,0,OSRM road route through the route's stops in stage order,87,0,,0
+002,19,1,title_pattern,කොළඹ - මාතර,ගාල්ල හරහා,80,0,OSRM road route through the route's stops in stage order,80,0,,0
+002-001,20,1,title_pattern,කොළඹ - ගාල්ල,අම්බලන්ගොඩ හරහා,58,0,OSRM road route through the route's stops in stage order,58,0,,0
+002-001/141,21,1,title_pattern,ගාල්ල - නාරාහේන්පිට,"වැල්ලවත්ත, කිරුලපන හරහා",56,0,OSRM road route through the route's stops in stage order,56,0,,0
+002-001/425/162,22,1,title_pattern,ගාල්ල - නාරාහේන්පිට,"වාඩියමංකඩ, බණ්ඩාරගම, කැස්බෑව හරහා",60,0,OSRM road route through the route's stops in stage order,60,0,,0
+002-003,23,1,title_pattern,කොළඹ - අම්බලන්ගොඩ,අළුත්ගම හරහා,43,0,OSRM road route through the route's stops in stage order,43,0,,0
+002-004,24,1,title_pattern,කොළඹ - යටියන,මාතර හරහා,89,0,OSRM road route through the route's stops in stage order,89,0,,0
+002-006,25,1,title_pattern,කොළඹ - දෙයියන්දර,"නූපේ,කඹුරුපිටිය,මුලටියන හරහා",99,0,OSRM road route through the route's stops in stage order,99,0,,0
+002-008,26,1,title_pattern,කොළඹ - මීටියාගොඩ,මාදම්පෙ (උස්මුදුලාව) හරහා,47,0,OSRM road route through the route's stops in stage order,47,0,,0
+002-009,27,1,title_pattern,කොළඹ - දෙයියන්දර,"මාතර,කඹුරුපිටිය,රදාවෙල හරහා",96,0,OSRM road route through the route's stops in stage order,96,0,,0
+002-010,28,1,title_pattern,කොළඹ - දෙයියන්දර,"මාතර,කඹුරුපිටිය,මුලටියන හරහා",98,0,OSRM road route through the route's stops in stage order,98,0,,0
+002-011,29,1,title_pattern,කොළඹ - දෙයියන්දර,"වැලිගම,මාලිම්බඩ හරහා",96,0,OSRM road route through the route's stops in stage order,96,0,,0
+002-012,30,1,title_pattern,කොළඹ - කිරින්ද,කඹුරුපිටිය හරහා,94,0,OSRM road route through the route's stops in stage order,94,0,,0
+002-013,31,1,title_pattern,කොළඹ - මාවරල,"මුලටියන,කඹුරුපිටිය,තිහගොඩ හරහා",100,0,OSRM road route through the route's stops in stage order,96,4,estimated beyond the last located stop (position too uncertain),0
+002/004-003,32;33,2,title_pattern,මාතර - අනුරාධපුර,"ගාල්ල, පුත්තලම හරහා",180,0,OSRM road route through the route's stops in stage order,180,0,,0
+002/008,34;35,2,title_pattern,මාතර - මාතලේ,කොළඹ හරහා,153,0,OSRM road route through the route's stops in stage order,153,0,,0
+002/048,36;37,2,title_pattern,මාතර - කඳුරුවෙල,පිටකොටුව හරහා,192,0,OSRM road route through the route's stops in stage order,192,0,,0
+002/187,38,1,title_pattern,මාතර - කටුනායක,කොළඹ හරහා,95,0,OSRM road route through the route's stops in stage order,93,2,estimated beyond the last located stop (position too uncertain),0
+002/366,39,1,title_pattern,කොළඹ - අකුරැස්ස,වැලිගම හරහා,83,0,OSRM road route through the route's stops in stage order,83,0,,0
+002/368,40;41,2,title_pattern,කොළඹ - ඌරුබොක්ක,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,110,0,OSRM road route through the route's stops in stage order,110,0,,0
+002/382,42,1,title_pattern,කොළඹ - අකුරැස්ස,"ගාල්ල,යකකලමුල්ල හරහා",79,0,OSRM road route through the route's stops in stage order,79,0,,0
+003,43;44,2,title_pattern,කොළඹ - කතරගම,ඇඹිලිපිටිය හරහා,137,0,OSRM road route through the route's stops in stage order,137,0,,0
+003-001,45,1,title_pattern,කොළඹ - ඇඹිලිපිටිය,ලෝ ලෙවල් (පරණ පාර) හරහා,85,0,OSRM road route through the route's stops in stage order,85,0,,0
+003-001/339,46,1,title_pattern,කොළඹ - මිද්දෙණිය,දබරැල්ල ම.වි. හරහා,97,0,OSRM road route through the route's stops in stage order,97,0,,0
+003-004,47;48,2,title_pattern,කොළඹ - හම්බන්තොට,ලෝ ලෙවල් (පරණ පාර) හරහා,112,0,OSRM road route through the route's stops in stage order,112,0,,0
+003/363,49;50,2,title_pattern,කොළඹ - වලස්මුල්ල,"වීරකැටිය,දෙබොක්කාව,ඇඹිලිපිටිය හරහා",109,0,OSRM road route through the route's stops in stage order,109,0,,0
+003/461-005,51,1,title_pattern,කොළඹ - කොළොන්න,"පරණ පාර, උඩගම හංදිය හරහා",98,0,OSRM road route through the route's stops in stage order,98,0,,0
+003/497,52,1,title_pattern,කොළඹ - සූරියවැව,ඇඹිලිපිටිය හරහා,96,0,OSRM road route through the route's stops in stage order,96,0,,0
+004,53;54,2,title_pattern,කොළඹ - මන්නාරම,පුත්තලම හරහා,157,0,OSRM road route through the route's stops in stage order,157,0,,0
+004-001,55;56,2,title_pattern,කොළඹ - තලෙයිමන්නාරම,පුත්තලම හරහා,173,0,OSRM road route through the route's stops in stage order,173,0,,0
+004-001-001,57;58,2,title_pattern,මීගමුව - තලෙයිමන්නාරම,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,156,0,OSRM road route through the route's stops in stage order,156,0,,0
+004-002,59;60,2,title_pattern,මීගමුව - මන්නාරම,පුත්තලම හරහා,140,0,OSRM road route through the route's stops in stage order,140,0,,0
+004-003,61,1,title_pattern,කොළඹ - අනුරාධපුර,පුත්තලම හරහා,101,0,OSRM road route through the route's stops in stage order,101,0,,0
+004-003/141,62;63,2,title_pattern,පානදුර - අනුරාධපුර,"වැල්ලවත්ත,බේස්ලයින්,පුත්තලම් පාර හරහා",113,0,OSRM road route through the route's stops in stage order,113,0,,0
+004-003/842-001,64;65,2,title_pattern,කොළඹ - පුල්මුඩේ,පුත්තලම හරහා,156,0,OSRM road route through the route's stops in stage order,155,1,estimated beyond the last located stop (position too uncertain),0
+004-005,66,1,title_pattern,මීගමුව - අනුරාධපුර,පුත්තලම හරහා,84,0,OSRM road route through the route's stops in stage order,84,0,,0
+004-007,67,1,title_pattern,කොළඹ - පුත්තලම,මීගමුව හරහා,65,0,OSRM road route through the route's stops in stage order,65,0,,0
+004-008,68,1,title_pattern,කොළඹ - කලා ඔය,පුත්තලම හරහා,81,0,OSRM road route through the route's stops in stage order,81,0,,0
+004-009,69,1,title_pattern,කොළඹ - ආනමඩුව,බංගදෙණිය හන්දිය හරහා,62,0,OSRM road route through the route's stops in stage order,62,0,,0
+004-009/916,70,1,title_pattern,කොළඹ - ගල්ගමුව,"බංගදෙනිය,ආණමඩුව,නවගත්තේගම හරහා",82,0,OSRM road route through the route's stops in stage order,82,0,,0
+004-009/916-001,71,1,title_pattern,කොළඹ - නවගත්තේගම,"ආනමඩුව,බංගදෙනිය හරහා",71,0,OSRM road route through the route's stops in stage order,71,0,,0
+004-009/916/057,72;73,2,title_pattern,කොළඹ - අනුරාධපුර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,105,0,OSRM road route through the route's stops in stage order,105,0,,0
+004-010,74,1,title_pattern,කොළඹ - එළුවන්කුලම,පුත්තලම හරහා,80,0,OSRM road route through the route's stops in stage order,77,3,estimated beyond the last located stop (position too uncertain),0
+004-011,75,1,title_pattern,කොළඹ - හලාවත,මීගමුව හරහා,39,0,OSRM road route through the route's stops in stage order,39,0,,0
+004-011/174,76,1,title_pattern,හලාවත - මහරගම,"දෙමටගොඩ, බත්තරමුල්ල, පන්නිපිටිය හරහා",47,0,OSRM road route through the route's stops in stage order,47,0,,0
+004-011/178,77,1,title_pattern,හලාවත - නාරාහේන්පිට,"තොටලඟ, බේස්ලයින් පාර, බොරැල්ල හරහා",40,0,OSRM road route through the route's stops in stage order,40,0,,0
+004-011/178/174,78,1,title_pattern,හලාවත - බත්තරමුල්ල,"තොටලඟ, බේස්ලයින් පාර, බොරැල්ල හරහා",42,0,OSRM road route through the route's stops in stage order,42,0,,0
+004-011/937,79,1,title_pattern,බොරළුවැව - කොළඹ,"බෝවත්ත, හලාවත, කොච්චිකඩේ හරහා",57,0,OSRM road route through the route's stops in stage order,56,1,estimated beyond the last located stop (position too uncertain),0
+004-012,80;81,2,title_pattern,කල්පිටිය - මන්නාරම,පුත්තලම හරහා,117,0,OSRM road route through the route's stops in stage order,117,0,,0
+004-013,82,1,title_pattern,පුත්තලම - මන්නාරම,අනුරාධපුර හරහා,93,0,OSRM road route through the route's stops in stage order,93,0,,0
+004/048,83;84,2,title_pattern,කල්පිටිය - අක්කරෙයිපත්තු,පුත්තලම හරහා,193,0,OSRM road route through the route's stops in stage order,193,0,,0
+004/082,85;86,2,title_pattern,උඩප්පුව - මුලතිව්,"අනුරාධපුරය,වව්නියාව,නැදුර්කර්නි හරහා",123,0,OSRM road route through the route's stops in stage order,123,0,,0
+004/086,87;88,2,title_pattern,පුත්තලම - කල්මුණේ,"අනුරාධපුර,කදුරුවෙල හරහා",158,0,OSRM road route through the route's stops in stage order,158,0,,0
+004/086-010,89;90;91,3,title_pattern,කල්පිටිය - පොතුවිල්,පුත්තලම හරහා,233,0,OSRM road route through the route's stops in stage order,233,0,,0
+004/827,92;93,2,title_pattern,කල්පිටිය - මන්නාරම,"නොච්චියාගම, ඔයාමඩුව හරහා",113,0,OSRM road route through the route's stops in stage order,113,0,,0
+004/844,94;95,2,title_pattern,කොළඹ - ශ්‍රී පුර,පුත්තලම හරහා,155,0,OSRM road route through the route's stops in stage order,155,0,,0
+005,96,1,title_pattern,කොළඹ - කුරුණෑගල,මිනුවන්ගොඩ හරහා,48,0,OSRM road route through the route's stops in stage order,48,0,,0
+005/057/540,97,1,title_pattern,කටුනායක - ගල්නෑව,"මිනුවන්ගොඩ,කුරුණෑගල,තඹුත්තේගම හරහා",95,0,OSRM road route through the route's stops in stage order,95,0,,0
+005/178,98,1,title_pattern,කුරුණෑගල - නාරාහේන්පිට,"තොටලඟ, බේස්ලයින් පාර, බොරැල්ල හරහා",49,0,OSRM road route through the route's stops in stage order,49,0,,0
+005/178/174,99,1,title_pattern,කුරුණෑගල - බත්තරමුල්ල,"තොටලඟ, බේස්ලයින් පාර, බොරැල්ල හරහා",51,0,OSRM road route through the route's stops in stage order,51,0,,0
+005/245,100,1,title_pattern,කටුනායක - කුරුණෑගල,මිනුවන්ගොඩ හරහා,37,0,OSRM road route through the route's stops in stage order,37,0,,0
+006,101,1,title_pattern,කොළඹ - කුරුණෑගල,වරකාපොල හරහා,48,0,OSRM road route through the route's stops in stage order,48,0,,0
+006/057/540,102;103,2,title_pattern,කොළඹ - ගල්නෑව,"වරකාපොල,කුරුණෑගල,තඹුත්තේගම හරහා",106,0,OSRM road route through the route's stops in stage order,106,0,,0
+006/154/103,104,1,title_pattern,කුරුණෑගල - නාරාහේන්පිට,"බේස්ලයින් පාර, බොරැල්ල හරහා",49,0,OSRM road route through the route's stops in stage order,49,0,,0
+006/154/174,105,1,title_pattern,කුරුණෑගල - බත්තරමුල්ල,"බේස්ලයින් පාර, බොරැල්ල හරහා",51,0,OSRM road route through the route's stops in stage order,51,0,,0
+006/549,106,1,title_pattern,කොළඹ - දඹුල්ල,කුරුණෑගල හරහා,77,0,OSRM road route through the route's stops in stage order,77,0,,0
+006/556,107,1,title_pattern,කොළඹ - මාතලේ,"වරකාපොල, කුරුණෑගල හරහා",76,0,OSRM road route through the route's stops in stage order,76,0,,0
+006/558,108,1,title_pattern,කොළඹ - මොරගොල්ලාගම,"කුරුණෑගල,ඉබ්බාගමුව හරහා",77,0,OSRM road route through the route's stops in stage order,77,0,,0
+007,109,1,title_pattern,කොළඹ - කල්පිටිය,පාලවිය හරහා,83,0,OSRM road route through the route's stops in stage order,83,0,,0
+007-001,110,1,title_pattern,මීගමුව - කල්පිටිය,පාලවිය හරහා,66,0,OSRM road route through the route's stops in stage order,66,0,,0
+007-001-001,111,1,title_pattern,කොළඹ - තලවිල,පාලවිය හරහා,77,0,OSRM road route through the route's stops in stage order,77,0,,0
+007-001-002,112,1,title_pattern,මීගමුව - තලවිල,පාලවිය හරහා,60,0,OSRM road route through the route's stops in stage order,60,0,,0
+007-004,113,1,title_pattern,ජාඇල - කල්පිටිය,පාලවිය හරහා,74,0,OSRM road route through the route's stops in stage order,74,0,,0
+008,114,1,title_pattern,කොළඹ - මාතලේ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,74,0,OSRM road route through the route's stops in stage order,74,0,,0
+008/560-005,115,1,title_pattern,කොළඹ - රත්තොට,මාතලේ හරහා,81,0,OSRM road route through the route's stops in stage order,81,0,,0
+008M,116,1,title_pattern,කොළඹ - මාතලේ,ගොහාගොඩ (ජයන්ති විදුහල) හරහා,75,0,OSRM road route through the route's stops in stage order,75,0,,0
+009,117,1,title_pattern,කොළඹ - තෙල්දෙනිය,"වරකාපොල,දිගන හරහා",75,0,OSRM road route through the route's stops in stage order,75,0,,0
+009-001,118,1,title_pattern,කොළඹ - වත්තේගම,"වරකාපොල,කටුගස්තොට හරහා",68,0,OSRM road route through the route's stops in stage order,68,0,,0
+009-001/622-3,119,1,title_pattern,කොළඹ - කබරගල,"මහනුවර, වත්තේගම හරහා",85,0,OSRM road route through the route's stops in stage order,82,3,estimated beyond the last located stop (position too uncertain),0
+009-002,120,1,title_pattern,කොළඹ - දිගන,"වරකාපොල,තැන්නෙකුඹුර හරහා",70,0,OSRM road route through the route's stops in stage order,70,0,,0
+010,121;122,2,title_pattern,කතරගම - මහනුවර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,141,0,OSRM road route through the route's stops in stage order,141,0,,0
+011,123,1,title_pattern,මාතර - රත්නපුර,මහවෙල හරහා,88,0,OSRM road route through the route's stops in stage order,88,0,,0
+011-001,124,1,title_pattern,මාතර - ඇඹිලිපිටිය,"මහවෙල,නෝනාගම හරහා",48,0,OSRM road route through the route's stops in stage order,48,0,,0
+011-001-001,125,1,title_pattern,මාතර - ඇඹිලිපිටිය,"මහවෙල,වීරකැටිය,මිද්දෙනිය,පනාමුරේ හරහා",46,0,OSRM road route through the route's stops in stage order,46,0,,0
+011-002,126,1,title_pattern,ඇඹිලිපිටිය - කරාපිටිය,බෙලිඅත්ත හරහා,75,0,OSRM road route through the route's stops in stage order,75,0,,0
+011-003,127,1,title_pattern,මාතර - සූරියවැව,බෙලිඅත්ත හරහා,61,0,OSRM road route through the route's stops in stage order,61,0,,0
+011/342,128,1,title_pattern,ඇඹිලිපිටිය - මාතර,"දඹරැල්ල,අඟුනකොළපැලැස්ස,හුංගම හරහා",48,0,OSRM road route through the route's stops in stage order,48,0,,0
+013-002,129,1,title_pattern,කොළඹ - ඩයගම,"කඩුවෙල,ගිනිගත්හේන,ලිඳුල හරහා",88,0,OSRM road route through the route's stops in stage order,88,0,,0
+013-004,130,1,title_pattern,හැටන් - බදුල්ල,"නානුඔය,වැලිමඩ,ඇටැම්පිටිය හරහා",64,0,OSRM road route through the route's stops in stage order,64,0,,0
+014,131,1,title_pattern,මහනුවර - මොණරාගල,"හුන්නස්ගිරිය,මහියංගනය හරහා",89,0,OSRM road route through the route's stops in stage order,89,0,,1
+014/021,132,1,title_pattern,මහනුවර - මොණරාගල,රන්දෙණිගල වේල්ල හරහා,95,0,OSRM road route through the route's stops in stage order,95,0,,4
+015-001,133;134,2,title_pattern,කොළඹ - අනුරාධපුර,තලාව හරහා,116,0,OSRM road route through the route's stops in stage order,116,0,,0
+015-001-001,135;136,2,title_pattern,කොළඹ - අනුරාධපුර,මරදන්කඩවල හරහා,112,0,OSRM road route through the route's stops in stage order,112,0,,0
+015-001/856,137;138,2,title_pattern,කොළඹ - තන්තිරිමලය,"කුරුණෑගල, එප්පාවල, මැද ඔයාමඩුව හරහා",140,0,OSRM road route through the route's stops in stage order,138,2,estimated beyond the last located stop (position too uncertain),0
+015-002,139;140,2,title_pattern,කොළඹ - ශ්‍රී පුර,තලාව හරහා,170,0,OSRM road route through the route's stops in stage order,170,0,,0
+015-003,141,1,title_pattern,කොළඹ - කැකිරාව,කුරුණෑගල හරහා,88,0,OSRM road route through the route's stops in stage order,88,0,,0
+015-004,142,1,title_pattern,කොළඹ - ගල්නෑව,කැකිරාව හරහා,100,0,OSRM road route through the route's stops in stage order,100,0,,0
+015-005,143,1,title_pattern,කුරුණෑගල - කැකිරාව,දඹුල්ල හරහා,41,0,OSRM road route through the route's stops in stage order,41,0,,0
+015-005/544,144,1,title_pattern,කුරුණෑගල - ගල්නෑව,"ගලේවෙල, මකුළුගස්වැව හරහා",43,0,OSRM road route through the route's stops in stage order,43,0,,0
+015-005/544-001,145,1,title_pattern,කුරුණෑගල - බුල්නෑව,"ගලේවෙල, මකුළුගස්වැව හරහා",46,0,OSRM road route through the route's stops in stage order,46,0,,0
+015-006,146;147,2,title_pattern,කොළඹ - ගලෙන්බිඳුනුවැව,ගනවැල්පොල හරහා,106,0,OSRM road route through the route's stops in stage order,106,0,,0
+015-007,148;149,2,title_pattern,කොළඹ - වව්නියාව,"කුරුණෑගල, මිහින්තලේ හරහා",131,0,OSRM road route through the route's stops in stage order,131,0,,0
+015-008,150,1,title_pattern,කෑගල්ල - අනුරාධපුර,කුරුණෑගල හරහා,86,0,OSRM road route through the route's stops in stage order,86,0,,0
+015-009,151,1,title_pattern,කුරුණෑගල - ගලෙන්බිඳුනුවැව,කැකිරාව හරහා,59,0,OSRM road route through the route's stops in stage order,59,0,,0
+015-010,152;153,2,title_pattern,ඉංගිරිය - අනුරාධපුර,"මීපේ,හංවැල්ල,පස්යාල,දඹුල්ල හරහා",121,0,OSRM road route through the route's stops in stage order,121,0,,0
+015-011,154;155,2,title_pattern,කොළඹ - ජානකපුර,"තලාව,මැදවච්චිය,පරාක්‍රමපුර හරහා",178,0,OSRM road route through the route's stops in stage order,178,0,,0
+015-013,156,1,title_pattern,කොළඹ - ගල්නෑව,"කැකිරාව,ගෝනපතිරාව,අක්කර 500 හරහා",104,0,OSRM road route through the route's stops in stage order,104,0,,0
+015-014,157,1,title_pattern,කුරුණෑගල - ගල්නෑව,"කැකිරාව,හිරිපිටියාගම,අක්කර 500 හරහා",49,0,OSRM road route through the route's stops in stage order,49,0,,0
+015-015,158,1,title_pattern,කුරුණෑගල - ගල්කිරියාගම,"ගලේවෙල,ඉබ්බන්කටුව,පුබ්බබෝගම හරහා",41,0,OSRM road route through the route's stops in stage order,41,0,,0
+015-017,159,1,title_pattern,කුරුණෑගල - අනුරාධපුර,තලාව හරහා,69,0,OSRM road route through the route's stops in stage order,69,0,,0
+015-018,160,1,title_pattern,කෑගල්ල - වව්නියාව,පොල්ගහවෙල හරහා,101,0,OSRM road route through the route's stops in stage order,101,0,,0
+015-021/490,161,1,title_pattern,කොළඹ - ගල්නෑව,"ගලේවෙල, මකුළුගස්වැව හරහා",90,0,OSRM road route through the route's stops in stage order,90,0,,0
+015-022/087/769,162;163;164,3,title_pattern,මොරටුව - කන්කසන්තුරෙයි,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,222,0,OSRM road route through the route's stops in stage order,222,0,,0
+015/004,165;166,2,title_pattern,කොළඹ - මන්නාරම,"කුරුණෑගල, මිහින්තලේ හරහා",161,0,OSRM road route through the route's stops in stage order,161,0,,0
+015/087,167;168,2,title_pattern,කොළඹ - යාපනය,"කුරුණෑගල,මරදන්කඩවල,වවුනියාව හරහා",207,0,OSRM road route through the route's stops in stage order,207,0,,0
+015/087/759,169;170,2,title_pattern,කොළඹ - පේදුරුතුඩුව,"කුරුණෑගල,දඹුල්ල හරහා",204,0,OSRM road route through the route's stops in stage order,204,0,,0
+015/182/122,171;172,2,title_pattern,මහරගම - තන්තිරිමලය,"හංවැල්ල, පස්යාල, දඹුල්ල, මරදන්කඩවල හරහා",146,0,OSRM road route through the route's stops in stage order,144,2,estimated beyond the last located stop (position too uncertain),0
+015/819,173;174,2,title_pattern,කොළඹ - නන්දිකඩාල්,"තලාව,මැදවච්චිය,කැබිතිගොල්ලෑව,මුලතිව් හරහා",202,0,OSRM road route through the route's stops in stage order,200,2,estimated beyond the last located stop (position too uncertain),0
+015/825,175;176,2,title_pattern,කොළඹ - දුටුවැව,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,114,0,OSRM road route through the route's stops in stage order,114,0,,0
+015/835,177;178,2,title_pattern,කොළඹ - හොරොව්පතාන,මිහින්තලේ හරහා,131,0,OSRM road route through the route's stops in stage order,131,0,,0
+015/968,179,1,title_pattern,කොළඹ - වෑවල වැව,දඹුල්ල හරහා,88,0,OSRM road route through the route's stops in stage order,85,3,estimated beyond the last located stop (position too uncertain),0
+016,180,1,title_pattern,කොළඹ - නාවලපිටිය,ගම්පොළ හරහා,74,0,OSRM road route through the route's stops in stage order,74,0,,0
+016-002,181,1,title_pattern,කොළඹ - හැටන්,ගම්පොළ හරහා,93,0,OSRM road route through the route's stops in stage order,93,0,,0
+016/716,182,1,title_pattern,කොළඹ - පූඬළුඔය,"පේරාදෙනිය,නාවලපිටිය හරහා",92,0,OSRM road route through the route's stops in stage order,92,0,,0
+017,183,1,title_pattern,පානදුර - මහනුවර,කඩුවෙල හරහා,75,0,OSRM road route through the route's stops in stage order,75,0,,0
+017-001,184,1,title_pattern,පානදුර - කුරුණෑගල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,62,0,OSRM road route through the route's stops in stage order,62,0,,0
+017-002,185,1,title_pattern,නාරාහේන්පිට - මහනුවර,"කඩුවෙල, මිරිස්වත්ත හරහා",65,0,OSRM road route through the route's stops in stage order,65,0,,0
+017/006,186,1,title_pattern,බත්තරමුල්ල - කුරුණෑගල,ඩෙන්සිල් කොබ්බෑකඩුව මාවත හරහා,48,0,OSRM road route through the route's stops in stage order,48,0,,0
+017/015-001-001,187;188,2,title_pattern,පානදුර - අනුරාධපුර,"කඩුවෙල, මිරිස්වත්ත, මරදන්කඩවල හරහා",126,0,OSRM road route through the route's stops in stage order,126,0,,0
+017/048,189;190,2,title_pattern,පානදුර - කඳුරුවෙල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,127,0,OSRM road route through the route's stops in stage order,127,0,,0
+017/049,191;192,2,title_pattern,පානදුර - ත්‍රිකූණාමලය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,146,0,OSRM road route through the route's stops in stage order,146,0,,0
+017/098,193;194;195,3,title_pattern,අළුත්ගම - අක්කරෙයිපත්තු,"දෙහිවල,බත්.මුල්ල,කඩුවෙල,පැල්මඩුල්ල,මොන හරහා",221,0,OSRM road route through the route's stops in stage order,221,0,,0
+018-001,196,1,title_pattern,කොළඹ - ලක්ෂපාන,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,55,0,OSRM road route through the route's stops in stage order,47,8,estimated beyond the last located stop (position too uncertain),0
+018-002,197,1,title_pattern,කොළඹ - හැටන්,"අවිස්සාවේල්ල, ගිනිගත්හේන හරහා",64,0,OSRM road route through the route's stops in stage order,64,0,,0
+018-002/711,198,1,title_pattern,කොළඹ - ඩයගම,හැටන් හරහා,78,0,OSRM road route through the route's stops in stage order,78,0,,0
+018-005,199,1,title_pattern,කොළඹ - පූඬළුඔය,"කඩුවෙල,ගිනිගත්හේන,තලවාකැලේ හරහා",84,0,OSRM road route through the route's stops in stage order,84,0,,0
+018-006,200,1,title_pattern,කොළඹ - බගවන්තලාව,"අවිස්සාවේල්ල,හැටන් හරහා",77,0,OSRM road route through the route's stops in stage order,77,0,,0
+018-007,201,1,title_pattern,කොළඹ - තලවාකැලේ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,73,0,OSRM road route through the route's stops in stage order,73,0,,0
+018-701,202,1,title_pattern,කොළඹ - රාවණාගොඩ,"කඩුවෙල, පතන හරහා",79,0,OSRM road route through the route's stops in stage order,79,0,,0
+018/727,203;204,2,title_pattern,කොළඹ - උඩුපුස්සැල්ලාව,"ගිනිගත්හේන, තලවකැලේ හරහා",113,0,OSRM road route through the route's stops in stage order,113,0,,0
+019-002,205,1,title_pattern,කොළඹ - ගම්පොළ,පේරාදෙණිය හරහා,65,0,OSRM road route through the route's stops in stage order,65,0,,0
+021,206,1,title_pattern,බදුල්ල - මහනුවර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,69,0,OSRM road route through the route's stops in stage order,69,0,,0
+021-006,207;208,2,title_pattern,කොළඹ - බදුල්ල,රන්දෙණිගල වේල්ල හරහා,129,0,OSRM road route through the route's stops in stage order,129,0,,0
+021-007,209;210,2,title_pattern,කොළඹ - මීගහකිවුල,"මහනුවර, රජමාවත හරහා",114,0,OSRM road route through the route's stops in stage order,114,0,,0
+021-008,211,1,title_pattern,කොළඹ - වලපනේ,"මහනුවර,රිකිල්ලගස්කඩ හරහා",100,0,OSRM road route through the route's stops in stage order,100,0,,0
+021/001-245,212;213,2,title_pattern,බදුල්ල - කටුනායක,"රන්දෙනිගල,නිට්ටඹුව හරහා",124,0,OSRM road route through the route's stops in stage order,124,0,,0
+021/742,214;215,2,title_pattern,කොළඹ - තෙරිපැහැ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,112,0,OSRM road route through the route's stops in stage order,112,0,,0
+021/910-001,216;217,2,title_pattern,කොළඹ - කල්මුණේ,"මහනුවර,බිබිල,අම්පාර හරහා",183,0,OSRM road route through the route's stops in stage order,183,0,,0
+022-002,218;219,2,title_pattern,මහනුවර - අම්පාර,මහියංගනය හරහා,107,0,OSRM road route through the route's stops in stage order,107,0,,0
+022-002/883,220;221,2,title_pattern,මහනුවර - අක්කරෙයිපත්තු,මහියංගනය හරහා,121,0,OSRM road route through the route's stops in stage order,121,0,,0
+022-003,222,1,title_pattern,මහනුවර - ටැම්පිටිය,මහියංගනය හරහා,83,0,OSRM road route through the route's stops in stage order,83,0,,0
+022-004,223,1,title_pattern,මහියංගනය - අම්පාර,මහඔය හරහා,61,0,OSRM road route through the route's stops in stage order,61,0,,0
+022-005,224,1,title_pattern,මහනුවර - මහියංගනය,හුන්නස්ගිරිය හරහා,47,0,OSRM road route through the route's stops in stage order,47,0,,0
+022-005/217,225,1,title_pattern,අරලගංවිල - පදියතලාව,"දෙහිඅත්තකණ්ඩිය,මහියංගනය හරහා",53,0,OSRM road route through the route's stops in stage order,53,0,,0
+022-006,226,1,title_pattern,මහනුවර - සිරිපුර,"හුන්නස්ගිරිය, දෙහිඅත්තකණ්ඩිය හරහා",72,0,OSRM road route through the route's stops in stage order,72,0,,0
+022-006-001,227,1,title_pattern,මහනුවර - දෙහිඅත්තකණ්ඩිය,හුන්නස්ගිරිය හරහා,68,0,OSRM road route through the route's stops in stage order,68,0,,0
+022-006-002,228,1,title_pattern,මහනුවර - නුවරගල,"හුන්නස්ගිරිය, දෙහිඅත්තකණ්ඩිය හරහා",77,0,OSRM road route through the route's stops in stage order,77,0,,0
+022-006-003,229,1,title_pattern,මහනුවර - කෙසෙල්පොත,"හුන්නස්ගිරිය,මහියංගනය,17 හංදිය හරහා",59,0,OSRM road route through the route's stops in stage order,57,2,estimated beyond the last located stop (position too uncertain),0
+022-006-004,230,1,title_pattern,මහනුවර - මහදමන,මහියංගනය හරහා,81,0,OSRM road route through the route's stops in stage order,75,6,estimated beyond the last located stop (position too uncertain),0
+022-006-005,231,1,title_pattern,මහනුවර - වෑකන්ද,මහියංගනය හරහා,76,0,OSRM road route through the route's stops in stage order,75,1,estimated beyond the last located stop (position too uncertain),0
+022-007,232;233,2,title_pattern,කොළඹ - කල්මුණේ,"මහනුවර, මහියංගනය හරහා",181,0,OSRM road route through the route's stops in stage order,181,0,,0
+022-008,234;235,2,title_pattern,කොළඹ - අම්පාර,"මහනුවර, මහියංගනය හරහා",167,0,OSRM road route through the route's stops in stage order,167,0,,0
+022-009,236;237,2,title_pattern,කොළඹ - නින්දවූර්,"මහනුවර, මහියංගනය හරහා",180,0,OSRM road route through the route's stops in stage order,180,0,,0
+022-010,238;239,2,title_pattern,මහනුවර -,මහියංගනය හරහා,121,0,OSRM road route through the route's stops in stage order,121,0,,0
+022-011,240,1,title_pattern,මහනුවර - බිබිල,"හුන්නස්ගිරිය,මහියංගනය හරහා",67,0,OSRM road route through the route's stops in stage order,67,0,,1
+022-012,241,1,title_pattern,මහනුවර - මහඔය,මහියංගනය හරහා,75,0,OSRM road route through the route's stops in stage order,75,0,,0
+022/075,242;243,2,title_pattern,මහනුවර - අම්පාර,බිබිල හරහා,110,0,OSRM road route through the route's stops in stage order,110,0,,1
+022/217,244,1,title_pattern,මහනුවර - පුස්සලවින්න,මහියංගනය හරහා,77,0,OSRM road route through the route's stops in stage order,73,4,estimated beyond the last located stop (position too uncertain),0
+022/217/001,245,1,title_pattern,මහනුවර - දිවුලපැලැස්ස,මහියංගනය හරහා,65,0,OSRM road route through the route's stops in stage order,65,0,,0
+022/218/075,246;247,2,title_pattern,අනුරාධපුර - අම්පාර,"මහියංගණය,කදුරුවෙල,හබරණ,මරදන්කඩවල හරහා",168,0,OSRM road route through the route's stops in stage order,168,0,,0
+022/756/048,248;249,2,title_pattern,කුරුණෑගල - අම්පාර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,129,0,OSRM road route through the route's stops in stage order,129,0,,0
+023,250,1,title_pattern,අවිස්සාවේල්ල - කිතුල්ගල,යටියන්තොට හරහා,21,0,OSRM road route through the route's stops in stage order,21,0,,0
+023-001,251,1,title_pattern,අවිස්සාවේල්ල - ගිනිගත්හේන,යටියන්තොට හරහා,30,0,OSRM road route through the route's stops in stage order,30,0,,0
+025,252,1,title_pattern,ඌරුබොක්ක - වන්දම,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,81,0,OSRM road route through the route's stops in stage order,74,7,estimated beyond the last located stop (position too uncertain),0
+025-001,253;254,2,title_pattern,ඇඹිලිපිටිය - වෙහෙරගල,"වැල්ලවාය,බිබිල,මහියංගනය හරහා",127,0,OSRM road route through the route's stops in stage order,127,0,,1
+025/027/218,255;256,2,title_pattern,ඇඹිලිපිටිය - වැලිකන්ද,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,144,0,OSRM road route through the route's stops in stage order,144,0,,1
+025/027/218-001,257;258,2,title_pattern,ඇඹිලිපිටිය - දෙහිඅත්තකණ්ඩිය,"වැල්ලවාය,බිබිල,මහියංගනය හරහා",117,0,OSRM road route through the route's stops in stage order,117,0,,1
+025/076,259;260;261,3,title_pattern,ඇඹිලිපිටිය - ත්‍රිකූණාමලය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,212,0,OSRM road route through the route's stops in stage order,212,0,,1
+025/218/866,262;263;264,3,title_pattern,ඇඹිලිපිටිය - ත්‍රිකූණාමලය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,211,0,OSRM road route through the route's stops in stage order,208,3,estimated beyond the last located stop (position too uncertain),1
+025/363,265,1,title_pattern,මුලටියන - මොණරාගල,"කටුවන,පනාමුරේ,තණමල්විල හරහා",89,0,OSRM road route through the route's stops in stage order,89,0,,0
+025/935/819,266;267;268,3,title_pattern,ඇඹිලිපිටිය - මුලතිව්,"පදියතලාව,චෙන්කලඩි හන්දිය,ත්‍රිකුණාමලය හරහා",279,0,OSRM road route through the route's stops in stage order,279,0,,0
+026,269,1,title_pattern,කොළඹ - හක්මන,මාතර හරහා,92,0,OSRM road route through the route's stops in stage order,92,0,,0
+026-001,270;271,2,title_pattern,කොළඹ - මිද්දෙණිය,මාතර හරහා,112,0,OSRM road route through the route's stops in stage order,112,0,,0
+026-002,272,1,title_pattern,කොළඹ - කිරින්ද,මාතර හරහා,90,0,OSRM road route through the route's stops in stage order,90,0,,0
+026-003,273,1,title_pattern,කොළඹ - දෙයියන්දර,"තිහගොඩ,හක්මණ හරහා",99,0,OSRM road route through the route's stops in stage order,99,0,,0
+027-002,274;275,2,title_pattern,ගාල්ල - දෙහිඅත්තකණ්ඩිය,"බෙලිඅත්ත,තණමල්විල,බිබිල,මහියංගනය හරහා",181,0,OSRM road route through the route's stops in stage order,181,0,,1
+027/218/049,276;277;278,3,title_pattern,හම්බන්තොට - ත්‍රිකූණාමලය,බිබිල හරහා,212,0,OSRM road route through the route's stops in stage order,212,0,,1
+027/218/058,279;280,2,title_pattern,වැල්ලවාය - අනුරාධපුර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,160,0,OSRM road route through the route's stops in stage order,160,0,,1
+027/218/075,281;282,2,title_pattern,තණමල්විල - අනුරාධපුර,"බිබිල,මහියංගන,අරලගංවිල,හබරණ,කැකිරාව හරහා",186,0,OSRM road route through the route's stops in stage order,186,0,,1
+030-002-001,283,1,title_pattern,බිබිල - මහඔය,"ඇකිරියන්කුඹුර, පදියතලාව හරහා",27,0,OSRM road route through the route's stops in stage order,27,0,,0
+030-002-002,284,1,title_pattern,බිබිල - පදියතලාව,ඇකිරියන්කුඹුර හරහා,17,0,OSRM road route through the route's stops in stage order,17,0,,0
+031,285;286,2,title_pattern,මාතර - බණ්ඩාරවෙල,බෙලිඅත්ත හරහා,109,0,OSRM road route through the route's stops in stage order,109,0,,0
+031-001,287;288,2,title_pattern,මාතර - නුවරඑළිය,"බෙලිඅත්ත,වැල්ලවාය,කුඹල්වෙල,බණ්ඩාරවෙල හරහා",138,0,OSRM road route through the route's stops in stage order,138,0,,0
+031-002,289;290,2,title_pattern,මාතර - බදුල්ල,"බෙලිඅත්ත,වැල්ලවාය,කුඹල්වෙල හරහා",116,0,OSRM road route through the route's stops in stage order,116,0,,0
+031-003,291;292,2,title_pattern,ගාල්ල - බදුල්ල,"මහවෙල,තණමල්විල,වැල්ලවාය හරහා",136,0,OSRM road route through the route's stops in stage order,136,0,,0
+031-004,293,1,title_pattern,බෙලිඅත්ත - බණ්ඩාරවෙල,"වැල්ලවාය,කුඹල්වෙල හරහා",92,0,OSRM road route through the route's stops in stage order,92,0,,0
+032,294;295,2,title_pattern,කොළඹ - කතරගම,මහවෙල හරහා,147,0,OSRM road route through the route's stops in stage order,147,0,,0
+032-000/NEW,296,1,title_pattern,හම්බන්තොට - අම්බලන්තොට බස් නැවතුම්පොල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,44,0,OSRM road route through the route's stops in stage order,44,0,,0
+032-001,297;298,2,title_pattern,කොළඹ - හම්බන්තොට,මහවෙල හරහා,122,0,OSRM road route through the route's stops in stage order,122,0,,0
+032-002,299;300,2,title_pattern,කොළඹ - ලුණුගම්වෙහෙර,"මහවෙල, බඳගිරිය හරහා",142,0,OSRM road route through the route's stops in stage order,142,0,,0
+032-002-001,301,1,title_pattern,ගාල්ල - කතරගම,මාතර හරහා,90,0,OSRM road route through the route's stops in stage order,90,0,,0
+032-004,302,1,title_pattern,කොළඹ - තංගල්ල,බෙලිඅත්ත හරහා,101,0,OSRM road route through the route's stops in stage order,101,0,,0
+032-004/087,303;304;305,3,title_pattern,තංගල්ල - යාපනය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,303,0,OSRM road route through the route's stops in stage order,303,0,,0
+032-005,306;307,2,title_pattern,කොළඹ - මිද්දෙණිය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,122,0,OSRM road route through the route's stops in stage order,122,0,,0
+032-006,308;309,2,title_pattern,ඇල්පිටිය - කතරගම,"රත්ගම, මහවෙල, හම්බන්තොට හරහා",114,0,OSRM road route through the route's stops in stage order,114,0,,0
+032-007,310,1,title_pattern,ගාල්ල - කතරගම,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,90,0,OSRM road route through the route's stops in stage order,90,0,,0
+032-007/001,311;312,2,title_pattern,වලස්මුල්ල - මහනුවර,"බෙලිඅත්ත,මාතර,කොළඹ හරහා",165,0,OSRM road route through the route's stops in stage order,165,0,,0
+032-008,313;314,2,title_pattern,කොළඹ - කිරින්ද,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,139,0,OSRM road route through the route's stops in stage order,139,0,,0
+032/049,315;316;317,3,title_pattern,තංගල්ල - ත්‍රිකූණාමලය,"කොළඹ,හබරණ හරහා",232,0,OSRM road route through the route's stops in stage order,232,0,,0
+032/087-003,318;319;320,3,title_pattern,තංගල්ල - මුලතිව්,"මැදවච්චිය, කැබිතිගොල්ලෑව හරහා",279,0,OSRM road route through the route's stops in stage order,279,0,,0
+032/493,321;322,2,title_pattern,කොළඹ - අඟුණුකොලපෑලැස්ස,"මාතර,රන්න හරහා",111,0,OSRM road route through the route's stops in stage order,111,0,,0
+032/574,323;324,2,title_pattern,කොළඹ - අඟුණුකොලපෑලැස්ස,තංගල්ල හරහා,120,0,OSRM road route through the route's stops in stage order,120,0,,0
+034-003,325,1,title_pattern,මීගමුව - කුරුණෑගල,ගිරිඋල්ල හරහා,38,0,OSRM road route through the route's stops in stage order,38,0,,0
+034-004,326,1,title_pattern,මීගමුව - ගිරිඋල්ල,දංකොටුව හරහා,22,0,OSRM road route through the route's stops in stage order,22,0,,0
+034-010,327;328,2,title_pattern,මීගමුව - ත්‍රිකූණාමලය,"මිනුවන්ගොඩ, කුරුණෑගල, හබරණ හරහා",122,0,OSRM road route through the route's stops in stage order,122,0,,0
+035,329;330,2,title_pattern,ගාල්ල - අම්පාර,මහවෙල හරහා,172,0,OSRM road route through the route's stops in stage order,172,0,,0
+035-001,331;332,2,title_pattern,මාතර - අම්පාර,"බෙලිඅත්ත,වීරවිල,තණමල්විල හරහා",152,0,OSRM road route through the route's stops in stage order,152,0,,0
+035-003,333,1,title_pattern,මාතර - මොණරාගල,"බෙලිඅත්ත,වීරවිල,තණමල්විල හරහා",103,0,OSRM road route through the route's stops in stage order,103,0,,0
+035-006,334;335,2,title_pattern,ගාල්ල - මහඔය,බෙලිඅත්ත හරහා,170,0,OSRM road route through the route's stops in stage order,170,0,,0
+035-007,336;337,2,title_pattern,අම්බලන්ගොඩ - අම්පාර,බෙලිඅත්ත හරහා,187,0,OSRM road route through the route's stops in stage order,187,0,,0
+035-008,338;339,2,title_pattern,කරාපිටිය - මොණරාගල,බෙලිඅත්ත හරහා,128,0,OSRM road route through the route's stops in stage order,128,0,,0
+035-303,340;341,2,title_pattern,මාතර - පොතුවිල්,බෙලිඅත්ත හරහා,139,0,OSRM road route through the route's stops in stage order,139,0,,0
+035/234/218,342;343,2,title_pattern,මාතර - කඳුරුවෙල,"නෝනාගම,වැල්ලවාය,හුලංදාව,බිබිල,මහියංගනය හරහා",184,0,OSRM road route through the route's stops in stage order,184,0,,1
+035/881-005,344;345,2,title_pattern,මාතර - කල්මුණේ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,174,0,OSRM road route through the route's stops in stage order,174,0,,0
+035/881-006,346;347,2,title_pattern,ගාල්ල - කල්මුණේ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,196,0,OSRM road route through the route's stops in stage order,196,0,,0
+035/935,348;349,2,title_pattern,ගාල්ල - මඩකලපුව,වැල්ලවාය හරහා,200,0,OSRM road route through the route's stops in stage order,200,0,,0
+035/935-002,350;351,2,title_pattern,මාතර - කාන්තන්කුඩි,"වැල්ලවාය,මහඔය,චෙන්කලඅඩි,මඩකළපු හරහා",184,0,OSRM road route through the route's stops in stage order,184,0,,0
+036-001,352,1,title_pattern,මහනුවර - මහියංගනය,"රන්දෙනිගල, මිනිපේ හරහා",54,0,OSRM road route through the route's stops in stage order,54,0,,0
+038,353;354,2,title_pattern,කොළඹ - බිබිල,මහියංගනය හරහා,127,0,OSRM road route through the route's stops in stage order,127,0,,1
+038-001,355;356,2,title_pattern,කොළඹ - මහියංගනය,"මහනුවර, හුන්නස්ගිරිය හරහා",107,0,OSRM road route through the route's stops in stage order,107,0,,0
+038-003,357;358,2,title_pattern,කොළඹ - දෙහිඅත්තකණ්ඩිය,"මහනුවර, මහියංගනය හරහා",128,0,OSRM road route through the route's stops in stage order,128,0,,0
+038-004,359;360,2,title_pattern,කොළඹ - අම්පාර,බිබිල හරහා,170,0,OSRM road route through the route's stops in stage order,170,0,,1
+038-006,361;362,2,title_pattern,කොළඹ - මීගහකිවුල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,130,0,OSRM road route through the route's stops in stage order,130,0,,0
+041-001/962,363,1,title_pattern,මහනුවර - සෝමාවතිය,"දඹුල්ල,හබරන හරහා",92,0,OSRM road route through the route's stops in stage order,92,0,,0
+041-002,364,1,title_pattern,මහනුවර - කඳුරුවෙල,හබරණ හරහා,73,0,OSRM road route through the route's stops in stage order,73,0,,0
+041-002/686,365,1,title_pattern,මහනුවර - බිම්පොකුණ,හබරණ හරහා,90,0,OSRM road route through the route's stops in stage order,84,6,estimated beyond the last located stop (position too uncertain),0
+041-003,366,1,title_pattern,මහනුවර - බුද්ධයාය,හබරණ හරහා,73,0,OSRM road route through the route's stops in stage order,73,0,,0
+042,367,1,title_pattern,කොළඹ - උඩුගම,"මතුගම,පැලවත්ත,පිටිගල,මාපලගම හරහා",68,0,OSRM road route through the route's stops in stage order,68,0,,0
+042-002,368,1,title_pattern,මහනුවර - අනුරාධපුර,තලාව හරහා,75,0,OSRM road route through the route's stops in stage order,75,0,,0
+042-005,369,1,title_pattern,මහනුවර - නොච්චියාගම,ගාලදිවුල්වැව තඹුත්තේගම ගල්නෑව කැකිරාව හරහා,84,0,OSRM road route through the route's stops in stage order,84,0,,0
+042-008,370,1,title_pattern,කොළඹ - මාපලගම,"මතුගම,පැලවත්ත,පිටිගල හරහා",58,0,OSRM road route through the route's stops in stage order,58,0,,0
+042-009,371,1,title_pattern,කොළඹ - තවලම,"මතුගම,පැලවත්ත,බොරළුහේන හරහා",61,0,OSRM road route through the route's stops in stage order,61,0,,0
+042-014,372,1,title_pattern,මාතලේ - කැකිරාව,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,34,0,OSRM road route through the route's stops in stage order,34,0,,0
+042/369,373,1,title_pattern,කොළඹ - ඕපාත,"මතුගම,පැලවත්ත,නෙළුව,තවලම හරහා",74,0,OSRM road route through the route's stops in stage order,74,0,,0
+042/384-002,374,1,title_pattern,කොළඹ - බෙලිඅත්ත කුඹුර,"මතුගම,නෙලුව,මොරවක,දෙනියාය හරහා",100,0,OSRM road route through the route's stops in stage order,97,3,estimated beyond the last located stop (position too uncertain),0
+042/410,375,1,title_pattern,කොළඹ - තවලම,"අළුත්ගම,පැලවත්ත,බොරළුහේන හරහා",66,0,OSRM road route through the route's stops in stage order,66,0,,0
+042/430,376,1,title_pattern,කොළඹ - මොරවක,"මතුගම,පැලවත්ත,නෙළුව හරහා",75,0,OSRM road route through the route's stops in stage order,75,0,,0
+042/825,377,1,title_pattern,මහනුවර - කහටගස්දිගිලිය,"කැකිරාව,ගනවැල්පොල,ගලෙන්බිඳුනුවැව හරහා",80,0,OSRM road route through the route's stops in stage order,80,0,,0
+042/825-001,378,1,title_pattern,මහනුවර - ගලෙන්බිඳුනුවැව,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,65,0,OSRM road route through the route's stops in stage order,65,0,,0
+042/825/835,379,1,title_pattern,මහනුවර - ගෝමරන්කඩවල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,101,0,OSRM road route through the route's stops in stage order,101,0,,0
+043,380,1,title_pattern,මහනුවර - අනුරාධපුර,මරදන්කඩවල හරහා,71,0,OSRM road route through the route's stops in stage order,71,0,,0
+043-001,381;382,2,title_pattern,මහනුවර - මන්නාරම,"දඹුල්ල, මිහින්තලේ හරහා",120,0,OSRM road route through the route's stops in stage order,120,0,,0
+043/087,383;384,2,title_pattern,මහනුවර - යාපනය,මරදන්කඩවල හරහා,166,0,OSRM road route through the route's stops in stage order,166,0,,0
+043/835,385;386,2,title_pattern,මහනුවර - ගෝමරන්කඩවල,මිහින්තලේ හරහා,106,0,OSRM road route through the route's stops in stage order,106,0,,0
+043/857,387,1,title_pattern,මහනුවර - වව්නියාව,මරදන්කඩවල හරහා,90,0,OSRM road route through the route's stops in stage order,90,0,,0
+045,388,1,title_pattern,මහනුවර - ත්‍රිකූණාමලය,හබරණ හරහා,91,0,OSRM road route through the route's stops in stage order,91,0,,0
+045-001,389,1,title_pattern,මාතලේ - ත්‍රිකූණාමලය,හබරණ හරහා,78,0,OSRM road route through the route's stops in stage order,78,0,,0
+045-002,390;391,2,title_pattern,හැටන් - ත්‍රිකූණාමලය,"නාවලපිටිය,මහනුවර,දඹුල්ල හරහා",130,0,OSRM road route through the route's stops in stage order,130,0,,0
+045/950,392;393,2,title_pattern,මහනුවර - මූතූර්,"දඹුල්ල,හබරන හරහා",105,0,OSRM road route through the route's stops in stage order,105,0,,0
+046,394,1,title_pattern,කෑගල්ල - කඳුරුවෙල,"පොල්ගහවෙල,හබරන හරහා",83,0,OSRM road route through the route's stops in stage order,83,0,,0
+047-003,395,1,title_pattern,මහනුවර - වැලිමඩ,නුවරඑළිය හරහා,61,0,OSRM road route through the route's stops in stage order,61,0,,0
+047-003-001,396,1,title_pattern,ඇල්ල - මහනුවර,බණ්ඩාරවෙල හරහා,81,0,OSRM road route through the route's stops in stage order,81,0,,0
+047-003/328,397,1,title_pattern,මහනුවර - ලුණුවත්ත,වැලිමඩ හරහා,67,0,OSRM road route through the route's stops in stage order,67,0,,0
+047/043/087,398;399;400,3,title_pattern,දියතලාව - යාපනය,"බණ්ඩාරවෙල,නුවරඑලිය හරහා",244,0,OSRM road route through the route's stops in stage order,244,0,,0
+048,401;402,2,title_pattern,කොළඹ - කල්මුණේ,හබරණ හරහා,179,0,OSRM road route through the route's stops in stage order,179,0,,0
+048-001,403;404,2,title_pattern,කොළඹ - මඩකලපුව,හබරණ හරහා,159,0,OSRM road route through the route's stops in stage order,159,0,,0
+048-001/962,405,1,title_pattern,මඩකලපුව - සුංගාවිල,කඳුරුවෙල හරහා,62,0,OSRM road route through the route's stops in stage order,62,0,,0
+048-002,406;407,2,title_pattern,කොළඹ - දියසෙන්පුර,හබරණ හරහා,118,0,OSRM road route through the route's stops in stage order,118,0,,0
+048-003,408;409,2,title_pattern,කොළඹ - කඳුරුවෙල,හබරණ හරහා,113,0,OSRM road route through the route's stops in stage order,113,0,,0
+048-004,410;411,2,title_pattern,කොළඹ - මැදිරිගිරිය,හබරණ හරහා,115,0,OSRM road route through the route's stops in stage order,115,0,,0
+048-005,412;413,2,title_pattern,කොළඹ - ඔඩ්ඩමාවඩි,හබරණ හරහා,142,0,OSRM road route through the route's stops in stage order,142,0,,0
+048-006,414;415,2,title_pattern,කොළඹ - හිඟුරක්ගොඩ,හබරණ හරහා,105,0,OSRM road route through the route's stops in stage order,105,0,,0
+048-008,416,1,title_pattern,කුරුණෑගල - කඳුරුවෙල,හබරණ හරහා,66,0,OSRM road route through the route's stops in stage order,66,0,,0
+048-009,417,1,title_pattern,කුරුණෑගල - හිඟුරක්ගොඩ,මින්නේරිය හරහා,58,0,OSRM road route through the route's stops in stage order,58,0,,0
+048-010,418,1,title_pattern,කඳුරුවෙල - මඩකලපුව,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,47,0,OSRM road route through the route's stops in stage order,47,0,,0
+048-011,419,1,title_pattern,කුරුණෑගල - හොරිවිල,මරදන්කඩවල හරහා,50,0,OSRM road route through the route's stops in stage order,48,2,estimated beyond the last located stop (position too uncertain),0
+048-012,420;421,2,title_pattern,කොළඹ - අක්කරෙයිපත්තු,හබරණ හරහා,190,0,OSRM road route through the route's stops in stage order,190,0,,0
+048-012/962,422,1,title_pattern,අක්කරෙයිපත්තු - සුංගාවිල,කඳුරුවෙල හරහා,93,0,OSRM road route through the route's stops in stage order,93,0,,0
+048-013,423;424,2,title_pattern,කොළඹ - තිරුක්කෝවිල්,හබරණ හරහා,197,0,OSRM road route through the route's stops in stage order,197,0,,0
+048-014,425;426,2,title_pattern,කොළඹ - කාත්තන්කුඩි,හබරණ හරහා,163,0,OSRM road route through the route's stops in stage order,163,0,,0
+048-015,427;428,2,title_pattern,කොළඹ - සුංගාවිල,හබරණ හරහා,125,0,OSRM road route through the route's stops in stage order,125,0,,0
+048-016,429;430,2,title_pattern,කොළඹ - මාදුරුඔය,"හබරණ,අරලගංවිල හරහා",139,0,OSRM road route through the route's stops in stage order,139,0,,0
+048-017,431;432,2,title_pattern,කොළඹ - වැලිකන්ද,හබරණ හරහා,125,0,OSRM road route through the route's stops in stage order,125,0,,0
+048-018,433,1,title_pattern,කඳුරුවෙල - මඩකලපුව,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,47,0,OSRM road route through the route's stops in stage order,47,0,,0
+048-019,434,1,title_pattern,කඳුරුවෙල - කාත්තන්කුඩි,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,51,0,OSRM road route through the route's stops in stage order,51,0,,0
+048-020,435;436,2,title_pattern,කොළඹ - අඹගස්වැව,හබරණ හරහා,126,0,OSRM road route through the route's stops in stage order,126,0,,0
+048-021,437,1,title_pattern,කඳුරුවෙල - අක්කරෙයිපත්තු,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,78,0,OSRM road route through the route's stops in stage order,78,0,,0
+048-022,438,1,title_pattern,කුරුණෑගල - දියසෙන්පුර,මින්නේරිය හරහා,71,0,OSRM road route through the route's stops in stage order,71,0,,0
+048-023,439;440,2,title_pattern,කොළඹ - මීගස්වැව,මින්නේරිය හරහා,124,0,OSRM road route through the route's stops in stage order,124,0,,0
+048-024,441,1,title_pattern,කුරුණෑගල - මීගස්වැව,මින්නේරිය හරහා,77,0,OSRM road route through the route's stops in stage order,77,0,,0
+048-027,442,1,title_pattern,කුරුණෑගල - වැලිකන්ද,හබරණ හරහා,78,0,OSRM road route through the route's stops in stage order,78,0,,0
+048-028,443,1,title_pattern,කුරුණෑගල - නුවරගල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,92,0,OSRM road route through the route's stops in stage order,92,0,,0
+048-029,444,1,title_pattern,කඳුරුවෙල - කල්මුණේ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,67,0,OSRM road route through the route's stops in stage order,67,0,,0
+048-030,445;446,2,title_pattern,කොළඹ - වාකරේ,"කුරුණෑගල,කදුරුවෙල,නාවල්අඩි හරහා",155,0,OSRM road route through the route's stops in stage order,154,1,estimated beyond the last located stop (position too uncertain),0
+048-031,447;448,2,title_pattern,කොළඹ - කොක්අඩිචෝලේ,"කුරුණෑගල,හබරන,මඩකළපුව හරහා",171,0,OSRM road route through the route's stops in stage order,171,0,,0
+048-032,449;450,2,title_pattern,දෙහිවල - මඩකලපුව,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,164,0,OSRM road route through the route's stops in stage order,164,0,,0
+048-033,451;452,2,title_pattern,කොළඹ - කලහගල,කඳුරුවෙල හරහා,124,0,OSRM road route through the route's stops in stage order,113,11,estimated beyond the last located stop (position too uncertain),0
+048-034,453,1,title_pattern,කුරුණෑගල - වැලිකන්ද,හබරණ හරහා,78,0,OSRM road route through the route's stops in stage order,78,0,,0
+048/217/029,454;455,2,title_pattern,කුරුණෑගල - කතරගම,"කදුරුවෙල,මහියංගනය හරහා",185,0,OSRM road route through the route's stops in stage order,185,0,,1
+048/218,456;457,2,title_pattern,කොළඹ - දෙහිඅත්තකණ්ඩිය,"කුරුණෑගල, කදුරුවෙල, සිරිපුර හරහා",138,0,OSRM road route through the route's stops in stage order,138,0,,0
+048/218-001,458;459,2,title_pattern,කොළඹ - සිරිපුර,හබරණ.කදුරුවෙල හරහා,134,0,OSRM road route through the route's stops in stage order,134,0,,0
+048/218-002,460;461,2,title_pattern,කොළඹ - ගිරාඳුරුකෝට්ටේ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,150,0,OSRM road route through the route's stops in stage order,150,0,,0
+048/962,462,1,title_pattern,කල්මුණේ - සුංගාවිල,කඳුරුවෙල හරහා,82,0,OSRM road route through the route's stops in stage order,82,0,,0
+049,463;464,2,title_pattern,කොළඹ - ත්‍රිකූණාමලය,හබරණ හරහා,132,0,OSRM road route through the route's stops in stage order,132,0,,0
+049-001,465,1,title_pattern,කුරුණෑගල - ත්‍රිකූණාමලය,හබරණ හරහා,85,0,OSRM road route through the route's stops in stage order,85,0,,0
+049-002,466;467,2,title_pattern,දෙහිවල - ත්‍රිකූණාමලය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,137,0,OSRM road route through the route's stops in stage order,137,0,,0
+049/866,468;469,2,title_pattern,කොළඹ - කින්නියා,"හබරණ, තඹලගමුව හරහා",130,0,OSRM road route through the route's stops in stage order,130,0,,0
+049/866-001,470;471,2,title_pattern,කොළඹ - ත්‍රිකූණාමලය,"තඹලගමුව, කින්නියා හරහා",140,0,OSRM road route through the route's stops in stage order,140,0,,0
+049/867,472;473,2,title_pattern,කොළඹ - පුල්මුඩේ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,162,0,OSRM road route through the route's stops in stage order,161,1,estimated beyond the last located stop (position too uncertain),0
+049/900,474;475,2,title_pattern,කොළඹ - කුච්චවේලී,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,150,0,OSRM road route through the route's stops in stage order,150,0,,0
+049/950,476;477,2,title_pattern,කොළඹ - මූතූර්,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,146,0,OSRM road route through the route's stops in stage order,146,0,,0
+049/950-002,478;479,2,title_pattern,කොළඹ - සේරුවිල,හබරණ හරහා,136,0,OSRM road route through the route's stops in stage order,136,0,,0
+052-003,480,1,title_pattern,මහනුවර - හිඟුරක්ගොඩ,හබරණ හරහා,64,0,OSRM road route through the route's stops in stage order,64,0,,0
+052-003/996-002,481,1,title_pattern,මහනුවර - සියඹලාගස් හන්දිය,හබරණ හරහා,80,0,OSRM road route through the route's stops in stage order,77,3,estimated beyond the last located stop (position too uncertain),0
+052-006,482,1,title_pattern,මහනුවර - අඹගස්වැව,හබරණ හරහා,85,0,OSRM road route through the route's stops in stage order,85,0,,0
+052-008,483,1,title_pattern,මහනුවර - දියසෙන්පුර,හබරණ හරහා,77,0,OSRM road route through the route's stops in stage order,77,0,,0
+052-013,484,1,title_pattern,මහනුවර - මීගස්වැව,හබරණ හරහා,85,0,OSRM road route through the route's stops in stage order,85,0,,0
+055/245,485;486,2,title_pattern,මීගමුව - නුවරගල,කුරුණෑගල හරහා,133,0,OSRM road route through the route's stops in stage order,133,0,,0
+057,487;488,2,title_pattern,කොළඹ - අනුරාධපුර,ඇල්ල හරහා,105,0,OSRM road route through the route's stops in stage order,105,0,,0
+057-001,489,1,title_pattern,කොළඹ - ගල්ගමුව,ඇල්ල හරහා,82,0,OSRM road route through the route's stops in stage order,82,0,,0
+057-002,490,1,title_pattern,කුරුණෑගල - වව්නියාව,ඇල්ල හරහා,84,0,OSRM road route through the route's stops in stage order,84,0,,0
+057-003,491;492,2,title_pattern,කොළඹ - වව්නියාව,ඇල්ල හරහා,131,0,OSRM road route through the route's stops in stage order,131,0,,0
+057-005,493,1,title_pattern,කුරුණෑගල - අනුරාධපුර,ඇල්ල හරහා,58,0,OSRM road route through the route's stops in stage order,58,0,,0
+057-007,494,1,title_pattern,අනුරාධපුර - පොල්ගහවෙල,ඇල්ල හරහා,67,0,OSRM road route through the route's stops in stage order,67,0,,1
+057-009,495,1,title_pattern,කෑගල්ල - අනුරාධපුර,"කුරුණෑගල,ඇල්ල පාර හරහා",75,0,OSRM road route through the route's stops in stage order,75,0,,0
+057-010,496,1,title_pattern,කුරුණෑගල - මැදවච්චිය,ඇල්ල හරහා,72,0,OSRM road route through the route's stops in stage order,72,0,,0
+057-011,497;498,2,title_pattern,කොළඹ - ජානකපුර,ගල්ගමුව හරහා,167,0,OSRM road route through the route's stops in stage order,167,0,,0
+057-016,499,1,title_pattern,කුරුණෑගල - විලච්චිය,"ගල්ගමුව, තිසාවැව හරහා",77,0,OSRM road route through the route's stops in stage order,75,2,estimated beyond the last located stop (position too uncertain),0
+057-017,500;501,2,title_pattern,කොළඹ - කැබිතිගොල්ලෑව,අනුරාධපුර හරහා,133,0,OSRM road route through the route's stops in stage order,133,0,,0
+057-018,502;503,2,title_pattern,කොළඹ - විලච්චිය,"ගල්ගමුව, තිසාවැව හරහා",124,0,OSRM road route through the route's stops in stage order,122,2,estimated beyond the last located stop (position too uncertain),0
+057/087,504;505,2,title_pattern,කොළඹ - යාපනය,"කුරුණෑගල,පාදෙනිය,අනුරාධපුරය,වවුනියාව හරහා",207,0,OSRM road route through the route's stops in stage order,207,0,,0
+057/221/420,506;507,2,title_pattern,කළුතර - අනුරාධපුර,"හොරණ,හංවැල්ල,මීරිගම,කටුපොත,ඇල්ල හරහා",126,0,OSRM road route through the route's stops in stage order,126,0,,0
+057/904,508,1,title_pattern,කුරුණෑගල - දෙමටවැව,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,90,0,OSRM road route through the route's stops in stage order,85,5,estimated beyond the last located stop (position too uncertain),0
+057/928,509,1,title_pattern,කුරුණෑගල - දෙමටවැව,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,94,0,OSRM road route through the route's stops in stage order,90,4,estimated beyond the last located stop (position too uncertain),0
+057/978,510,1,title_pattern,කොළඹ - කලාඔය(රාජාංගනය),"ඇල්ල,තඹුත්තේගම හරහා",103,0,OSRM road route through the route's stops in stage order,103,0,,0
+060,511,1,title_pattern,කොළඹ - දෙණියාය,"ගාල්ල, අකුරැස්ස හරහා",102,0,OSRM road route through the route's stops in stage order,102,0,,0
+060-001,512,1,title_pattern,කොළඹ - අකුරැස්ස,ගාල්ල හරහා,77,0,OSRM road route through the route's stops in stage order,77,0,,0
+060-003,513,1,title_pattern,කොළඹ - දෙයියන්දර,අකුරැස්ස හරහා,89,0,OSRM road route through the route's stops in stage order,89,0,,0
+060-004,514;515,2,title_pattern,කොළඹ - ඌරුබොක්ක,අකුරැස්ස හරහා,108,0,OSRM road route through the route's stops in stage order,108,0,,0
+060-006,516;517,2,title_pattern,කොළඹ - පල්ලේගම,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,105,0,OSRM road route through the route's stops in stage order,105,0,,0
+060-007,518,1,title_pattern,කොළඹ - මෙදේරිපිටිය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,102,0,OSRM road route through the route's stops in stage order,102,0,,0
+060/032,519,1,title_pattern,දෙණියාය - කතරගම,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,100,0,OSRM road route through the route's stops in stage order,100,0,,0
+060/369,520,1,title_pattern,කොළඹ - දෑරංගල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,87,0,OSRM road route through the route's stops in stage order,87,0,,0
+064/098,521;522,2,title_pattern,පානදුර - අම්පාර,"හොරණ,බෙරගල,හිඟුරාන හරහා",170,1,OSRM road route through the route's stops in stage order,170,0,,0
+067,523,1,title_pattern,කොළඹ - රක්වාන,"කඩුවෙල,මාදම්පෙ හරහා",72,0,OSRM road route through the route's stops in stage order,72,0,,0
+067-001,524,1,title_pattern,කොළඹ - කොළොන්න,"කඩුවෙල,රක්වාන හරහා",90,0,OSRM road route through the route's stops in stage order,90,0,,0
+069,525,1,title_pattern,මහනුවර - රත්නපුර,අවිස්සාවේල්ල හරහා,69,0,OSRM road route through the route's stops in stage order,69,0,,0
+069-001,526;527,2,title_pattern,මහනුවර - ඇඹිලිපිටිය,අවිස්සාවේල්ල හරහා,109,0,OSRM road route through the route's stops in stage order,109,0,,0
+069-004,528,1,title_pattern,මහනුවර - අවිස්සාවේල්ල,ගලිගමුව හරහා,47,0,OSRM road route through the route's stops in stage order,47,0,,0
+069/015-001,529;530,2,title_pattern,වලස්මුල්ල - අනුරාධපුර,"අවිස්සාවේල්ල,කුරුණෑගල,මරදන්කඩවල හරහා",191,0,OSRM road route through the route's stops in stage order,191,0,,0
+069/015-007,531;532,2,title_pattern,ඇඹිලිපිටිය - වව්නියාව,"අවිස්සාවෙල්ල,කුරුණෑගල,මරදන්කඩවල හරහා",187,0,OSRM road route through the route's stops in stage order,187,0,,0
+069/015-007/087,533;534;535,3,title_pattern,වලස්මුල්ල - යාපනය,"මිද්දෙනිය, ඇඹිලිපිටිය හරහා",285,0,OSRM road route through the route's stops in stage order,285,0,,0
+069/015-008,536;537,2,title_pattern,ඇඹිලිපිටිය - අනුරාධපුර,"රත්නපුර,රංවල හංදිය,කුරුණෑගල හරහා",172,0,OSRM road route through the route's stops in stage order,172,0,,0
+069/015/087,538;539;540,3,title_pattern,හම්බන්තොට - වව්නියාව,"අවිස්සාවෙල්ල,කුරුණෑගල,මරදන්කඩවල හරහා",211,0,OSRM road route through the route's stops in stage order,211,0,,1
+069/045,541;542,2,title_pattern,මාකුඹුර - ත්‍රිකූණාමලය,මහනුවර හරහා,159,0,OSRM road route through the route's stops in stage order,159,0,,0
+075-001,543,1,title_pattern,බදුල්ල - අම්පාර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,77,1,OSRM road route through the route's stops in stage order,77,0,,0
+076/218/314,544;545,2,title_pattern,බදුල්ල - ත්‍රිකූණාමලය,"දෙහිඅත්තකණ්ඩිය,කදුරුවෙල,හබරන හරහා",151,0,OSRM road route through the route's stops in stage order,151,0,,0
+076/218/314-001,546;547,2,title_pattern,දියතලාව - ත්‍රිකූණාමලය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,172,0,OSRM road route through the route's stops in stage order,172,0,,0
+078,548,1,title_pattern,කොළඹ - නාවලපිටිය,"කඩුවෙල,ගිනිගත්හේන හරහා",59,0,OSRM road route through the route's stops in stage order,59,0,,0
+079,549,1,title_pattern,කොළඹ - නුවරඑළිය,"පේරාදෙණිය, රම්බොඩ හරහා",99,0,OSRM road route through the route's stops in stage order,99,0,,0
+079-001,550;551,2,title_pattern,කොළඹ - වැලිමඩ,"පේරාදෙණිය, රම්බොඩ හරහා",115,0,OSRM road route through the route's stops in stage order,115,0,,0
+079/743-001,552;553,2,title_pattern,කොළඹ - උඩුපුස්සැල්ලාව,"ගම්පොළ,නුවරඑළිය හරහා",121,0,OSRM road route through the route's stops in stage order,121,0,,0
+081/048,554;555,2,title_pattern,පුත්තලම - මඩකලපුව,"ආණමඩුව,කුරුණෑගල,දඹුල්ල හරහා",157,0,OSRM road route through the route's stops in stage order,157,0,,0
+082,556;557,2,title_pattern,කොළඹ - මුලතිව්,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,177,0,OSRM road route through the route's stops in stage order,177,0,,0
+082-006,558;559,2,title_pattern,කොළඹ - මුලතිව්,"පුත්තලම,වව්නියාව,නැදුන්කර්නි,ඔඩ්ඩුසුඩාන් හරහා",169,0,OSRM road route through the route's stops in stage order,169,0,,1
+082/580/022,560;561;562,3,title_pattern,මුලතිව් - අම්පාර,"මාන්කුලම්,වව්නියා,මරදන්කඩවල,දඹුල්ල,මහියං හරහා",217,0,OSRM road route through the route's stops in stage order,217,0,,0
+083,563,1,title_pattern,වව්නියාව - මන්නාරම,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,41,0,OSRM road route through the route's stops in stage order,41,0,,0
+084/580/314,564;565,2,title_pattern,දියතලාව - මන්නාරම,"මැදවච්චි,මරදන්කඩවල,දඔුල්ල,හෙට්ටිපොල,මහිය හරහා",196,0,OSRM road route through the route's stops in stage order,196,0,,0
+086,566;567,2,title_pattern,මඩකලපුව - යාපනය,"හබරන,මරදන්කඩවල,වවුනියා හරහා",198,0,OSRM road route through the route's stops in stage order,198,0,,0
+086-001,568;569,2,title_pattern,වව්නියාව - මඩකලපුව,"මිහින්තලේ,මරදන්කඩවල,හබරණ හරහා",122,0,OSRM road route through the route's stops in stage order,122,0,,0
+086-002,570;571,2,title_pattern,වව්නියාව - අක්කරෙයිපත්තු,"මිහින්තලේ,මරදන්කඩවල,හබරණ හරහා",153,0,OSRM road route through the route's stops in stage order,153,0,,0
+086-003,572;573,2,title_pattern,මඩකලපුව - කිලිනොච්චි,"හබරන,මරදන්කඩවල,වවුනියා හරහා",162,0,OSRM road route through the route's stops in stage order,162,0,,0
+086-004,574;575,2,title_pattern,මන්නාරම - මඩකලපුව,"මැදවච්චිය,මරදන්කඩවල,හබරන හරහා",152,0,OSRM road route through the route's stops in stage order,152,0,,0
+086-005,576;577,2,title_pattern,මන්නාරම - කල්මුණේ,"මැදවච්චිය,මරදන්කඩවල,හබරන හරහා",172,0,OSRM road route through the route's stops in stage order,172,0,,0
+086-006,578;579,2,title_pattern,වව්නියාව - කල්මුණේ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,142,0,OSRM road route through the route's stops in stage order,142,0,,0
+086-008-,580;581,2,title_pattern,කිලිනොච්චි,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,182,0,OSRM road route through the route's stops in stage order,182,0,,0
+086-009,582;583,2,title_pattern,තිරික්කෝවිල් - වව්නියාව,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,160,0,OSRM road route through the route's stops in stage order,160,0,,0
+086-010,584;585;586,3,title_pattern,අක්කරෙයිපත්තු - යාපනය,"හබරන,මරදන්කඩවල,වවුනියා හරහා",229,0,OSRM road route through the route's stops in stage order,229,0,,0
+086/816,587;588,2,title_pattern,මඩකලපුව - තුනුක්කායි,"කදුරුවෙල,හබරන,මරදන්කඩවල,මැදවච්චි,වවුනියා හරහා",156,0,OSRM road route through the route's stops in stage order,154,2,estimated beyond the last located stop (position too uncertain),0
+086/816-001,589;590,2,title_pattern,මඩකලපුව - මුලතිව්,"කදුරුවෙල,හබරන,මරදන්කඩවල,මැදවච්චි,වවුනියා හරහා",172,0,OSRM road route through the route's stops in stage order,172,0,,0
+086/816-005,591;592,2,title_pattern,මඩකලපුව - නට්ටන්කන්ඩල්,"කදුරුවෙල,හබරන,මරදන්කඩවල,මැදවච්චි,වවුනියා හරහා",162,0,OSRM road route through the route's stops in stage order,158,4,estimated beyond the last located stop (position too uncertain),0
+087,593;594,2,title_pattern,කොළඹ - යාපනය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,203,0,OSRM road route through the route's stops in stage order,203,0,,0
+087-001,595;596,2,title_pattern,දෙහිවල - යාපනය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,208,0,OSRM road route through the route's stops in stage order,208,0,,0
+087-002,597;598,2,title_pattern,කොළඹ - වව්නියාව,පුත්තලම හරහා,127,0,OSRM road route through the route's stops in stage order,127,0,,0
+087-003,599,1,title_pattern,වව්නියාව - යාපනය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,77,0,OSRM road route through the route's stops in stage order,77,0,,0
+087-004,600,1,title_pattern,වව්නියාව - කිලිනොච්චි,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,41,0,OSRM road route through the route's stops in stage order,41,0,,0
+087-005,601;602;603,3,title_pattern,පානදුර - යාපනය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,215,0,OSRM road route through the route's stops in stage order,215,0,,0
+087-005-001,604;605;606,3,title_pattern,අළුත්ගම - මුලතිව්,"දෙහිවල,බත්තරමුල්ල,යක්කල,කුරුණෑගල,දඹුල් හරහා",212,0,OSRM road route through the route's stops in stage order,212,0,,0
+087-005/759,607;608;609,3,title_pattern,පානදුර - පේදුරුතුඩුව,"වැල්ලවත්ත,කිරුළපන,බේස්ලයින් පාර,පුත්තලම හරහා",212,0,OSRM road route through the route's stops in stage order,212,0,,0
+087-006,610,1,title_pattern,මඩු - යාපනය,වව්නියාව හරහා,99,0,OSRM road route through the route's stops in stage order,99,0,,0
+087-006-001,611;612,2,title_pattern,කොළඹ - කිලිනොච්චි,"පුත්තලම,වවුනියා හරහා",167,0,OSRM road route through the route's stops in stage order,167,0,,0
+087-007/769,613;614;615,3,title_pattern,මොරටුව - කන්කසන්තුරෙයි,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,219,0,OSRM road route through the route's stops in stage order,219,0,,0
+087/004,616;617,2,title_pattern,දෙහිවල - මන්නාරම,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,162,0,OSRM road route through the route's stops in stage order,162,0,,0
+087/759,618;619,2,title_pattern,කොළඹ - පේදුරුතුඩුව,"පුත්තලම,වවුනියා හරහා",200,0,OSRM road route through the route's stops in stage order,200,0,,0
+087/769,620;621;622,3,title_pattern,කොළඹ - කන්කසන්තුරෙයි,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,210,0,OSRM road route through the route's stops in stage order,210,0,,0
+087/782,623;624;625,3,title_pattern,කොළඹ - කරෙයිනගර් ජැටි,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,218,0,OSRM road route through the route's stops in stage order,218,0,,0
+087/816,626;627,2,title_pattern,කොළඹ - තුනුක්කායි,"පුත්තලම , වව්නියාව,මාන්කුලම හරහා",161,0,OSRM road route through the route's stops in stage order,159,2,estimated beyond the last located stop (position too uncertain),0
+087/816-005,628;629,2,title_pattern,කොළඹ - නට්ටන්කන්ඩල්,"පුත්තලම,වව්නියා,මාන්කුලම් හරහා",167,0,OSRM road route through the route's stops in stage order,163,4,estimated beyond the last located stop (position too uncertain),0
+088,630;631,2,title_pattern,ත්‍රිකූණාමලය - යාපනය,වව්නියාව හරහා,128,0,OSRM road route through the route's stops in stage order,128,0,,1
+088-002,632,1,title_pattern,වව්නියාව - ත්‍රිකූණාමලය,"කැබිතිගොල්ලෑව,හොරොව්පතාන හරහා",52,0,OSRM road route through the route's stops in stage order,49,3,estimated beyond the last located stop (position too uncertain),0
+088-003,633,1,title_pattern,ත්‍රිකූණාමලය - කිලිනොච්චි,"හොරොව්පතාන, වවුනියා හරහා",92,0,OSRM road route through the route's stops in stage order,92,0,,1
+088-006,634,1,title_pattern,ත්‍රිකූණාමලය - මන්නාරම,"වව්නියා,හොරොව්පතාන හරහා",92,0,OSRM road route through the route's stops in stage order,92,0,,1
+088/816,635,1,title_pattern,ත්‍රිකූණාමලය - තුනුකායි,"හොරොව්පතාන,වව්නියා,මාන්කුලම් හරහා",86,0,OSRM road route through the route's stops in stage order,84,2,estimated beyond the last located stop (position too uncertain),1
+088/816-001,636,1,title_pattern,ත්‍රිකූණාමලය - මුලතිව්,"හොරොව්පතාන, වවුනියා හරහා",102,0,OSRM road route through the route's stops in stage order,102,0,,1
+088/816-005,637,1,title_pattern,ත්‍රිකූණාමලය - නට්ටන්කන්ඩල්,"හොරොව්පතාන,වව්නියා,මාන්කුලම් හරහා",92,0,OSRM road route through the route's stops in stage order,88,4,estimated beyond the last located stop (position too uncertain),1
+092-004,638,1,title_pattern,කොළඹ - කුලියාපිටිය,"කොච්චිකඩේ, නාත්තන්ඩිය හරහා",43,0,OSRM road route through the route's stops in stage order,43,0,,0
+092-004/174,639,1,title_pattern,කුලියාපිටිය - බත්තරමුල්ල,"තොටලඟ, බේස්ලයින් පාර, බොරැල්ල හරහා",46,0,OSRM road route through the route's stops in stage order,46,0,,0
+092-005,640,1,title_pattern,මීගමුව - කුලියාපිටිය,"කොච්චිකඩේ, නාත්තන්ඩිය හරහා",26,0,OSRM road route through the route's stops in stage order,26,0,,0
+092/929,641,1,title_pattern,කොළඹ - කුලියාපිටිය,"දංකොටුව,මාකඳුර,වෙල්පල්ල හරහා",45,0,OSRM road route through the route's stops in stage order,45,0,,0
+092/929-001,642,1,title_pattern,කොළඹ - පඬුවස්නුවර,"දංකොටුව, වෙල්පල්ල, කුලියාපිටිය හරහා",54,0,OSRM road route through the route's stops in stage order,54,0,,0
+092/929/923-2,643,1,title_pattern,කොළඹ - නිකවැරටිය,"දංකොටුව, මාකඳුර, කුලියාපිටිය, හෙට්ටිපොල හරහා",65,0,OSRM road route through the route's stops in stage order,65,0,,0
+097,644,1,title_pattern,ඇඹිලිපිටිය - බදුල්ල,"ඩංඩුම හන්දිය,වැල්ලවාය,කුඹල්වෙල හන්දිය හරහා",69,0,OSRM road route through the route's stops in stage order,69,0,,0
+098,645;646,2,title_pattern,කොළඹ - අක්කරෙයිපත්තු,"උඩවලව, තණමල්විල, හිඟුරාන හරහා",193,0,OSRM road route through the route's stops in stage order,193,0,,0
+098-001,649;650,2,title_pattern,කොළඹ - අම්පාර,"උඩවලව, තණමල්විල, හිඟුරාන හරහා",185,0,OSRM road route through the route's stops in stage order,185,0,,0
+098-001-E,647;648,2,title_pattern,කොළඹ - අම්පාර,ඇඹිලිපිටිය හරහා,189,0,OSRM road route through the route's stops in stage order,189,0,,0
+098-002,651;652,2,title_pattern,කොළඹ - මොණරාගල,"උඩවලව, තණමල්විල හරහා",136,0,OSRM road route through the route's stops in stage order,136,0,,0
+098-003,653;654,2,title_pattern,කොළඹ - කල්මුණේ,"උඩවලව, තණමල්විල, හිඟුරාන හරහා",197,0,OSRM road route through the route's stops in stage order,197,0,,0
+098-004,655;656,2,title_pattern,කොළඹ - පොතුවිල්,"උඩවලව, තණමල්විල හරහා",172,0,OSRM road route through the route's stops in stage order,172,0,,0
+098-004/881,657;658,2,title_pattern,කොළඹ - අක්කරෙයිපත්තු,"රත්නපුර, සියඹලාණ්ඩුව, පොතුවිල් හරහා",196,0,OSRM road route through the route's stops in stage order,196,0,,0
+098-004/881-001,659;660,2,title_pattern,කොළඹ - කල්මුණේ,"රත්නපුර, සියඹලාණ්ඩුව, පොතුවිල් හරහා",207,0,OSRM road route through the route's stops in stage order,207,0,,0
+098-005,661;662,2,title_pattern,කොළඹ - වැල්ලවාය,"උඩවලව, තණමල්විල හරහා",119,0,OSRM road route through the route's stops in stage order,119,0,,0
+098-006,663,1,title_pattern,කොළඹ - බලංගොඩ,ලෝ ලෙවල් (පරණ පාර) හරහා,69,0,OSRM road route through the route's stops in stage order,69,0,,0
+098-006/469,664,1,title_pattern,කොළඹ - කුඹල්ගම,"ලෝලෙවල් පාර, බලංගොඩ හරහා",84,0,OSRM road route through the route's stops in stage order,84,0,,0
+098-007,665;666,2,title_pattern,කොළඹ - බදුල්ල,පරණ පාර හරහා,123,0,OSRM road route through the route's stops in stage order,123,0,,0
+098-008,667;668,2,title_pattern,කොළඹ - පානම,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,181,0,OSRM road route through the route's stops in stage order,181,0,,0
+098-009,669,1,title_pattern,මොණරාගල - කල්මුණේ,ඉඟිනියාගල හරහා,63,0,OSRM road route through the route's stops in stage order,63,0,,0
+098-010,670,1,title_pattern,මොණරාගල - අක්කරෙයිපත්තු,ඉඟිනියාගල හරහා,63,0,OSRM road route through the route's stops in stage order,63,0,,0
+098-011,671;672,2,title_pattern,කොළඹ - බඩල්කුඹුර,බෙරගල හරහා,131,1,OSRM road route through the route's stops in stage order,131,0,,0
+098-013,673;674,2,title_pattern,කොළඹ - අම්පාර,"කඩුවෙල,බෙරගල,වැල්ලවාය හරහා",179,1,OSRM road route through the route's stops in stage order,179,0,,0
+098-014,675;676,2,title_pattern,කොළඹ - මොණරාගල,"කඩුවෙල,බෙරගල,වැල්ලවාය හරහා",131,1,OSRM road route through the route's stops in stage order,131,0,,0
+098-015,677;678,2,title_pattern,කොළඹ - වැල්ලවාය,"කඩුවෙල,බෙරගල හරහා",115,0,OSRM road route through the route's stops in stage order,115,0,,0
+098-016,679;680,2,title_pattern,කොළඹ - අක්කරෙයිපත්තු,බෙරගල හරහා,188,1,OSRM road route through the route's stops in stage order,188,0,,0
+098-017,681;682,2,title_pattern,කොළඹ - අක්කරෙයිපත්තු,"උඩවලව, තණමල්විල, හිඟුරාන හරහා",198,0,OSRM road route through the route's stops in stage order,198,0,,0
+098-019,683;684,2,title_pattern,කොළඹ - කල්මුණේ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,193,0,OSRM road route through the route's stops in stage order,193,0,,0
+098/486-001,685,1,title_pattern,කොළඹ - වේලිඔය,"පරණ පාර, බලංගොඩ හරහා",88,0,OSRM road route through the route's stops in stage order,88,0,,0
+098/487,686,1,title_pattern,කොළඹ - වැලිපතයාය,"පරණ පාර,කඩුවෙල,බලංගොඩ,වැලිගෙපොල හරහා",92,0,OSRM road route through the route's stops in stage order,84,8,estimated beyond the last located stop (position too uncertain),0
+099,687;688,2,title_pattern,කොළඹ - බදුල්ල,හයිලෙවල් හරහා,131,0,OSRM road route through the route's stops in stage order,131,0,,0
+099-004,689,1,title_pattern,කොළඹ - බලංගොඩ,හයිලෙවල් හරහා,77,0,OSRM road route through the route's stops in stage order,77,0,,0
+099-008,690;691,2,title_pattern,කොළඹ - පස්සර,"හයිලෙවල්,බලංගොඩ,බදුල්ල හරහා",143,0,OSRM road route through the route's stops in stage order,143,0,,0
+099-009,692;693,2,title_pattern,කොළඹ - ලුණුගල,"හයිලෙවල්,බලංගොඩ,බදුල්ල,පස්සර හරහා",156,0,OSRM road route through the route's stops in stage order,156,0,,0
+099-010,694;695,2,title_pattern,කොළඹ - වැලිමඩ,"හයිලෙවල් පාර,බණ්ඩාරවෙල හරහා",127,0,OSRM road route through the route's stops in stage order,127,0,,0
+099/314,696;697,2,title_pattern,කොළඹ - මීගහකිවුල,බදුල්ල හරහා,146,0,OSRM road route through the route's stops in stage order,146,0,,0
+099/318,698;699,2,title_pattern,කොළඹ - මඩොල්සීම,"කුඹල්වෙල, නමුණුකුල හරහා",151,0,OSRM road route through the route's stops in stage order,151,0,,0
+122,700,1,title_pattern,කොළඹ - රත්නපුර,හයිලෙවල් හරහා,53,0,OSRM road route through the route's stops in stage order,53,0,,0
+122-005,701,1,title_pattern,කොස්ගම - රත්නපුර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,29,0,OSRM road route through the route's stops in stage order,29,0,,0
+122-006,702,1,title_pattern,නවම් මාවත - රත්නපුර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,54,0,OSRM road route through the route's stops in stage order,50,4,estimated beyond the last located stop (position too uncertain),0
+122/069/045,703;704,2,title_pattern,කොළඹ - ත්‍රිකූණාමලය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,165,0,OSRM road route through the route's stops in stage order,165,0,,0
+122/098-019,705;706,2,title_pattern,කොළඹ - ඔබ්බේගොඩ,"උඩවලව, තණමල්විල හරහා",147,0,OSRM road route through the route's stops in stage order,147,0,,0
+122/098/199-002,707;708,2,title_pattern,කොළඹ - මැදගම,"හයිලෙවල්,මොණරාගල,බොල්ගොල්ල හරහා",157,0,OSRM road route through the route's stops in stage order,157,0,,0
+122/173,709,1,title_pattern,රත්නපුර - නාරාහේන්පිට,"නුගේගොඩ,නාවල පාර හරහා",50,0,OSRM road route through the route's stops in stage order,50,0,,0
+122/174,710,1,title_pattern,රත්නපුර - බත්තරමුල්ල,"පන්නිපිටිය, තලවතුගොඩ හරහා",48,0,OSRM road route through the route's stops in stage order,48,0,,0
+122/210,711,1,title_pattern,කොළඹ - ඇඹිලිපිටිය,හයිලෙවල් හරහා,93,0,OSRM road route through the route's stops in stage order,93,0,,0
+122/210-001,712;713,2,title_pattern,කොළඹ - සූරියවැව,"ඇඹිලිපිටිය,පදලංගල හරහා",106,0,OSRM road route through the route's stops in stage order,106,0,,0
+122/210-002,714,1,title_pattern,කොළඹ - මිද්දෙණිය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,104,0,OSRM road route through the route's stops in stage order,104,0,,0
+122/210-003,715;716,2,title_pattern,කොළඹ - වලස්මුල්ල,"පැල්මඩුල්ල,පනාමුර,මිද්දෙනිය හරහා",116,0,OSRM road route through the route's stops in stage order,116,0,,0
+122/210-004,717;718,2,title_pattern,කොළඹ - අඟුණුකොලපෑලැස්ස,හයිලෙවල් හරහා,113,0,OSRM road route through the route's stops in stage order,113,0,,0
+122/210-005,719,1,title_pattern,කොළඹ - සෙවනගල,"හයිලෙවල්, ඇඹිලිපිටිය හරහා",98,0,OSRM road route through the route's stops in stage order,98,0,,0
+122/210-006,720;721,2,title_pattern,කොළඹ - කොළොන්න,"හයිලෙවල්, පනාමුරේ හරහා",106,0,OSRM road route through the route's stops in stage order,106,0,,0
+122/210/168,722;723,2,title_pattern,කොළඹ - ඌරුබොක්ක,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,111,0,OSRM road route through the route's stops in stage order,111,0,,0
+122/210/211,724;725,2,title_pattern,කොළඹ - හම්බන්තොට,"හයිලෙවල්, ඇඹිලිපිටිය හරහා",117,0,OSRM road route through the route's stops in stage order,117,0,,0
+122/210/497,726,1,title_pattern,කොළඹ - සූරියවැව,"හයිලෙවල්, ඇඹිලිපිටිය හරහා",104,0,OSRM road route through the route's stops in stage order,104,0,,0
+122/467,727,1,title_pattern,කොළඹ - රක්වාන,"හයිලෙවල්,මාදම්පෙ හරහා",80,0,OSRM road route through the route's stops in stage order,80,0,,0
+122/750,728;729,2,title_pattern,කොළඹ - හම්බන්තොට,"හයිලෙවල්,පදලංගල,සූරියවැව,මිරිජ්ජවිල හරහා",121,0,OSRM road route through the route's stops in stage order,121,0,,0
+126/069,730,1,title_pattern,පානදුර - මාතලේ,"ඉංගිරිය,මීපේ,අවිස්සාවේල්ල,කෑගල්ල හරහා",99,0,OSRM road route through the route's stops in stage order,99,0,,0
+168/002,731,1,title_pattern,ඌරුබොක්ක - කෑල්ල,"කැකුන්දෙනිය,දාපනය හරහා",12,0,OSRM road route through the route's stops in stage order,12,0,,0
+211,732,1,title_pattern,ඇඹිලිපිටිය - හම්බන්තොට,නෝනගම හරහා,28,0,OSRM road route through the route's stops in stage order,28,0,,0
+211/069/045,733;734;735,3,title_pattern,හම්බන්තොට - ත්‍රිකූණාමලය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,229,0,OSRM road route through the route's stops in stage order,229,0,,1
+217/022-004,736,1,title_pattern,දෙහිඅත්තකණ්ඩිය - අම්පාර,මහියංගනය හරහා,82,0,OSRM road route through the route's stops in stage order,82,0,,0
+218,737,1,title_pattern,මහියංගනය - දෙහිඅත්තකණ්ඩිය,ගිරාඳුරුකෝට්ටේ හරහා,22,0,OSRM road route through the route's stops in stage order,22,0,,0
+218-002,738,1,title_pattern,මහියංගනය - කඳුරුවෙල,සිරිපුර හරහා,47,0,OSRM road route through the route's stops in stage order,47,0,,0
+218-003,739,1,title_pattern,මහියංගනය - වැලිකන්ද,"අරලගංවිල ,සෙවනපිටිය හරහා",49,0,OSRM road route through the route's stops in stage order,49,0,,0
+218-003-001,740,1,title_pattern,මහියංගනය - කුරුළුබැද්ද,"අරලගංවිල ,සෙවනපිටිය හරහා",58,0,OSRM road route through the route's stops in stage order,52,6,estimated beyond the last located stop (position too uncertain),0
+218-003-002,741,1,title_pattern,මහියංගනය - රන්සලතැන්න,"අරලගංවිල ,සෙවනපිටිය හරහා",61,0,OSRM road route through the route's stops in stage order,52,9,estimated beyond the last located stop (position too uncertain),0
+218-004,742,1,title_pattern,බදුල්ල - වෙහෙරගල,"කරමැටිය, මහියංගනය හරහා",70,0,OSRM road route through the route's stops in stage order,70,0,,0
+218-005,743;744,2,title_pattern,කුරුණෑගල - මහියංගනය,"කදුරුවෙල, සිරිපුර හරහා",112,0,OSRM road route through the route's stops in stage order,112,0,,0
+218-006,745,1,title_pattern,බදුල්ල - සිරිපුර,මහියංගනය හරහා,64,0,OSRM road route through the route's stops in stage order,64,0,,0
+218-007,746,1,title_pattern,දෙහිඅත්තකණ්ඩිය - කඳුරුවෙල,මනම්පිටිය හරහා,26,0,OSRM road route through the route's stops in stage order,26,0,,0
+218-008,747,1,title_pattern,මහියංගනය - මින්නේරිය,කඳුරුවෙල හරහා,58,0,OSRM road route through the route's stops in stage order,58,0,,0
+218-009,748,1,title_pattern,මහියංගනය - වෙහෙරගල,දෙහිඅත්තකණ්ඩිය හරහා,32,0,OSRM road route through the route's stops in stage order,32,0,,0
+218-010,749,1,title_pattern,මහියංගනය - අරලගංවිල,දෙහිඅත්තකණ්ඩිය හරහා,35,0,OSRM road route through the route's stops in stage order,35,0,,0
+218-011,750,1,title_pattern,සිරිපුර - දෙහිඅත්තකණ්ඩිය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,5,0,OSRM road route through the route's stops in stage order,5,0,,0
+218-011-001,751,1,title_pattern,ඉහළ ඇල්ලෙවැව - දෙහිඅත්තකණ්ඩිය,කළුකැලේ හරහා,12,0,OSRM road route through the route's stops in stage order,8,4,estimated beyond the last located stop (position too uncertain),0
+218-011/283,752,1,title_pattern,යක්කුරේ - දෙහිඅත්තකණ්ඩිය,"නුවරගල, සිරිපුර හරහා",12,0,OSRM road route through the route's stops in stage order,10,2,estimated beyond the last located stop (position too uncertain),0
+218-012,753,1,title_pattern,මුවපැටිකේවෙල - මහියංගනය,නිකවතලන්ද හරහා,30,0,OSRM road route through the route's stops in stage order,30,0,,0
+218-013,754,1,title_pattern,දෙහිඅත්තකණ්ඩිය - අරලගංවිල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,14,0,OSRM road route through the route's stops in stage order,14,0,,0
+218-013-001,755,1,title_pattern,සේරුපිටිය - අරලගංවිල,"සඳුන්පුර, දෙහිඅත්තකණ්ඩිය හරහා",20,0,OSRM road route through the route's stops in stage order,20,0,,0
+218-013-002,756,1,title_pattern,සල්පිටිගම - අරලගංවිල,"සඳුන්පුර, දෙහිඅත්තකණ්ඩිය හරහා",20,0,OSRM road route through the route's stops in stage order,20,0,,0
+218/022,757,1,title_pattern,අරලගංවිල - අම්පාර,"දෙහිඅත්තකණ්ඩිය,මහියංගනය,මහඔය හරහා",95,0,OSRM road route through the route's stops in stage order,95,0,,0
+218/022/892,758,1,title_pattern,දෙහිඅත්තකණ්ඩිය - පන්නල්ගම,"මහියංගණය, අම්පාර හරහා",103,0,OSRM road route through the route's stops in stage order,91,12,estimated beyond the last located stop (position too uncertain),0
+218/068,759,1,title_pattern,දෙහිඅත්තකණ්ඩිය - මොණරාගල,"මහියංගනය,බිබිල හරහා",64,0,OSRM road route through the route's stops in stage order,64,0,,1
+218/247,760,1,title_pattern,සිරිපුර - මහඔය,මහියංගනය හරහා,54,0,OSRM road route through the route's stops in stage order,54,0,,0
+218/247-001,761,1,title_pattern,සිරිපුර - පදියතලාව,මහියංගනය හරහා,44,0,OSRM road route through the route's stops in stage order,44,0,,0
+218/283,762,1,title_pattern,නුවරගල - මහියංගනය,සිරිපුර හරහා,31,0,OSRM road route through the route's stops in stage order,31,0,,0
+218/283-001,763,1,title_pattern,ඉහළ යක්කුරේ - මහියංගනය,"නුවරගල, සිරිපුර හරහා",33,0,OSRM road route through the route's stops in stage order,31,2,estimated beyond the last located stop (position too uncertain),0
+218/314,764,1,title_pattern,බදුල්ල - කඳුරුවෙල,"කරමැටිය, මහියංගනය, සිරිපුර හරහා",85,0,OSRM road route through the route's stops in stage order,85,0,,0
+218/685,765,1,title_pattern,දෙහිඅත්තකණ්ඩිය - හඟුරන්කෙත,"මහියංගනය,මිනිපේ,කීර්තිබණ්ඩාරපුර හරහා",64,0,OSRM road route through the route's stops in stage order,64,0,,0
+218/685-001,766,1,title_pattern,දෙහිඅත්තකණ්ඩිය - මහනුවර,රන්දෙණිගල වේල්ල හරහා,75,0,OSRM road route through the route's stops in stage order,75,0,,0
+221-001,767,1,title_pattern,මහියංගනය - සිරිපුර,දෙහිඅත්තකණ්ඩිය හරහා,26,0,OSRM road route through the route's stops in stage order,26,0,,0
+221-001/022,768,1,title_pattern,ගිරාඳුරුකෝට්ටේ - අම්පාර,මහියංගනය හරහා,70,0,OSRM road route through the route's stops in stage order,70,0,,0
+226,769,1,title_pattern,බලංගොඩ - බණ්ඩාරවෙල,දියතලාව හරහා,38,0,OSRM road route through the route's stops in stage order,38,0,,0
+234/580/015,770;771,2,title_pattern,මොණරාගල - වව්නියාව,"මහියංගනය,හෙට්ටිපොල,දඹුල්ල,මරදන්කඩවල හරහා",149,0,OSRM road route through the route's stops in stage order,149,0,,1
+234/580/084,772;773,2,title_pattern,මොණරාගල - මන්නාරම,"මහියංගනය,හෙට්ටිපොළ,බකමූණ,දඹුල්ල හරහා",193,0,OSRM road route through the route's stops in stage order,193,0,,0
+245-001/182/018,774,1,title_pattern,මීගමුව - හැටන්,"කටුණායක, නිට්ටඹුව, හංවැල්ල හරහා",86,0,OSRM road route through the route's stops in stage order,86,0,,0
+255/098-008,775;776,2,title_pattern,පානදුර - ආරුගම්බේ,"කටුබැද්ද,කොට්ටාව,පැල්මඩුල්ල,මොනරාගල හරහා",184,0,OSRM road route through the route's stops in stage order,183,1,estimated beyond the last located stop (position too uncertain),0
+270-017-002,777;778,2,title_pattern,මීගමුව - මාතර,"ගම්පහ, කඩුවෙල හරහා",113,0,OSRM road route through the route's stops in stage order,113,0,,0
+270/228/003,779;780,2,title_pattern,මීගමුව - කතරගම,"ගම්පහ, කඩුවෙල හරහා",156,0,OSRM road route through the route's stops in stage order,156,0,,0
+285/001,781,1,title_pattern,මතුගම - මහනුවර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,92,0,OSRM road route through the route's stops in stage order,92,0,,0
+285/015,782;783,2,title_pattern,මතුගම - අනුරාධපුර,"හොරණ,හංවැල්ල,පස්යාල,මරදන්කඩවල හරහා",143,0,OSRM road route through the route's stops in stage order,143,0,,0
+300-010,784,1,title_pattern,සූරියවැව - තණමල්විල,රන්මුදුවැව හරහා,16,0,OSRM road route through the route's stops in stage order,16,0,,0
+301/218,785,1,title_pattern,බිබිල - කඳුරුවෙල,"මහියංගනය, සිරිපුර හරහා",67,0,OSRM road route through the route's stops in stage order,67,0,,1
+303,786,1,title_pattern,මොණරාගල - පොතුවිල්,"සියඹලාන්ඩුව, ලාහුගල හරහා",37,0,OSRM road route through the route's stops in stage order,37,0,,0
+303-001,787,1,title_pattern,මොණරාගල - පානම,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,46,0,OSRM road route through the route's stops in stage order,46,0,,0
+311,788,1,title_pattern,නුවරඑළිය - බදුල්ල,"වැලිමඩ,ඇටැම්පිටිය හරහා",36,0,OSRM road route through the route's stops in stage order,36,0,,0
+311-002,789,1,title_pattern,නුවරඑළිය - වැලිමඩ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,17,0,OSRM road route through the route's stops in stage order,17,0,,0
+311/099,790,1,title_pattern,නුවරඑළිය - බලංගොඩ,"වැලිමඩ,ඇටම්පිටිය,හාලිඇල හරහා",82,0,OSRM road route through the route's stops in stage order,82,0,,0
+311/099/062,791;792,2,title_pattern,නුවරඑළිය - ගාල්ල,"වැලිමඩ,හාලිඇල,බලංගොඩ,මාදම්පේ,අකුරැස්ස හරහා",187,0,OSRM road route through the route's stops in stage order,187,0,,0
+311/310,793,1,title_pattern,නුවරඑළිය - බණ්ඩාරවෙල,වැලිමඩ හරහා,30,0,OSRM road route through the route's stops in stage order,30,0,,0
+311/488/098,794;795,2,title_pattern,නුවරඑළිය - අම්පාර,"වැලිමඩ,හාලිඇල,වැල්ලවාය,මොණරාගල හරහා",124,0,OSRM road route through the route's stops in stage order,124,0,,0
+312/218,796,1,title_pattern,ගලඋඩ - සුරියපොකුණ,"කන්දකැටිය,මහියංගනය,දෙහිඅත්තකණ්ඩිය හරහා",61,0,OSRM road route through the route's stops in stage order,59,2,estimated beyond the last located stop (position too uncertain),0
+314/022-004,797,1,title_pattern,බදුල්ල - අම්පාර,මහියංගනය හරහා,99,0,OSRM road route through the route's stops in stage order,99,0,,0
+314/218-007,798,1,title_pattern,බදුල්ල - සුරියපොකුණ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,67,0,OSRM road route through the route's stops in stage order,65,2,estimated beyond the last located stop (position too uncertain),0
+314/218-009,799,1,title_pattern,බදුල්ල - වැලිකන්ද,දෙහිඅත්තකණ්ඩිය හරහා,87,0,OSRM road route through the route's stops in stage order,87,0,,0
+314/580(I)/042,800;801,2,title_first_token,බදුල්ල - අනුරාධපුර,"මහියංගනය,හෙට්ටිපොල,දඹුල්ල හරහා",137,0,OSRM road route through the route's stops in stage order,137,0,,0
+314/580-001/043,802;803,2,title_pattern,බදුල්ල - අනුරාධපුර,"ගිරාඳුරුකෝට්ටේ, දඹුල්ල, මරදන්කඩවල හරහා",129,0,OSRM road route through the route's stops in stage order,129,0,,0
+314/580/015-007,804;805,2,title_pattern,බණ්ඩාරවෙල - වව්නියාව,"මහියංගනය,හෙට්ටිපොළ,බකමූණ,දඹුල්ල හරහා",162,0,OSRM road route through the route's stops in stage order,162,0,,0
+314/580/042,806;807,2,title_pattern,බදුල්ල - අනුරාධපුර,"මහියංගනය,හෙට්ටිපොළ,බකමූණ,දඹුල්ල හරහා",130,0,OSRM road route through the route's stops in stage order,130,0,,0
+314/580/087,808;809;810,3,title_pattern,බදුල්ල - යාපනය,"මහියංගන,හෙට්ටිපොල,බකමූණ,දඹුල්ල,මරදන්කඩව හරහා",221,0,OSRM road route through the route's stops in stage order,221,0,,0
+315/001,811,1,title_pattern,හොරණ - මහනුවර,හංවැල්ල හරහා,70,0,OSRM road route through the route's stops in stage order,70,0,,0
+315/001-30,812;813,2,title_pattern,හොරණ - වාකරෙයි,"මහනුවර, දඹුල්ල,හබරන හරහා",186,0,OSRM road route through the route's stops in stage order,185,1,estimated beyond the last located stop (position too uncertain),0
+333,814,1,title_pattern,මාතර - කතරගම,බෙලිඅත්ත හරහා,70,0,OSRM road route through the route's stops in stage order,70,0,,0
+335-001,815,1,title_pattern,තිස්ස බස් නැවතුම්පොල - තණමල්විල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,16,0,OSRM road route through the route's stops in stage order,16,0,,0
+335-002,816,1,title_pattern,තණමල්විල - වේලිඔය,හම්බෙගමුව හරහා,25,0,OSRM road route through the route's stops in stage order,25,0,,1
+345-001,817,1,title_pattern,බෙලිඅත්ත - කතරගම,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,53,0,OSRM road route through the route's stops in stage order,53,0,,0
+345-002,818,1,title_pattern,තිහගොඩ - කතරගම,"හක්මන,තංගල්ල,බෙලිඅත්ත හරහා",66,0,OSRM road route through the route's stops in stage order,66,0,,0
+348,819,1,title_pattern,නිට්ටඹුව - රුවන්වැල්ල,ඌරාපොල හරහා,17,0,OSRM road route through the route's stops in stage order,17,0,,0
+363-002,820,1,title_pattern,පීල්ල - සූරියවැව,"හක්මන, වලස්මුල්ල,මිද්දෙනිය,ඇඹිලිපිටිය හරහා",47,0,OSRM road route through the route's stops in stage order,45,2,estimated beyond the last located stop (position too uncertain),0
+363-002-001,821,1,title_pattern,හක්මන - සූරියවැව,"වලස්මුල්ල, ඇඹිලිපිටිය හරහා",41,0,OSRM road route through the route's stops in stage order,41,0,,0
+363-005,822,1,title_pattern,කඹුරුපිටිය - විහාරගල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,51,0,OSRM road route through the route's stops in stage order,48,3,estimated beyond the last located stop (position too uncertain),0
+363-011,823,1,title_pattern,වලස්මුල්ල - ඇඹිලිපිටිය,"මිද්දෙනිය,තෝරකොළයාය හංදිය,නව නගරය හරහා",23,0,OSRM road route through the route's stops in stage order,23,0,,0
+363-012,824,1,title_pattern,ඇඹිලිපිටිය - මාතර,"තලාව,වීරකැටිය,තංගල්ල හරහා",47,0,OSRM road route through the route's stops in stage order,47,0,,0
+363-013,825,1,title_pattern,ඇඹිලිපිටිය - කරාපිටිය,"තෝරකොලයාය,මිද්දෙනිය.හක්මන හරහා",67,0,OSRM road route through the route's stops in stage order,67,0,,0
+363-014,826,1,title_pattern,මිද්දෙණිය - ඇඹිලිපිටිය,තෝරකොලයාය හංදිය හරහා,10,0,OSRM road route through the route's stops in stage order,10,0,,0
+363-018,827,1,title_pattern,වලස්මුල්ල - වැලිආර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,36,0,OSRM road route through the route's stops in stage order,27,9,estimated beyond the last located stop (position too uncertain),0
+363/001,828,1,title_pattern,මිද්දෙණිය - වේලිඔය,"ඇඹිලිපිටිය, මහවැව පාර, හම්බෙගමුව හරහා",43,0,OSRM road route through the route's stops in stage order,43,0,,0
+377-002,829,1,title_pattern,කොළඹ - උඩුගම,"ගාල්ල,නාකියාදෙනිය හරහා",77,0,OSRM road route through the route's stops in stage order,77,0,,0
+393,830,1,title_pattern,කොළඹ - යක්කලමුල්ල,හික්කඩුව හරහා,68,0,OSRM road route through the route's stops in stage order,68,0,,0
+393-002,831,1,title_pattern,කොළඹ - බද්දේගම,"අම්බලන්ගොඩ,බටපොල හරහා",56,0,OSRM road route through the route's stops in stage order,56,0,,0
+399,832,1,title_pattern,මතුගම - පිටිගල,"පැලවත්ත,උතුරු පිටිගල හරහා",19,0,OSRM road route through the route's stops in stage order,19,0,,0
+401,833,1,title_pattern,කොළඹ - ඇල්පිටිය,බෙන්තොට (කහඹිලියාකන්ද) හරහා,46,0,OSRM road route through the route's stops in stage order,46,0,,0
+401-001,834,1,title_pattern,අළුත්ගම - ඇල්පිටිය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,16,0,OSRM road route through the route's stops in stage order,16,0,,0
+401/141,835,1,title_pattern,ඇල්පිටිය - නාරාහේන්පිට,"වැල්ලවත්ත, කිරුලපන හරහා",44,0,OSRM road route through the route's stops in stage order,44,0,,0
+403,836,1,title_pattern,නෙළුව - මතුගම,මෝරගල හන්දිය හරහා,32,0,OSRM road route through the route's stops in stage order,32,0,,0
+449,837,1,title_pattern,හොරණ - කරඳන,ඉංගිරිය හරහා,18,0,OSRM road route through the route's stops in stage order,18,0,,0
+450,838,1,title_pattern,පානදුර - රත්නපුර,ඉංගිරිය හරහා,36,0,OSRM road route through the route's stops in stage order,36,0,,0
+450-000,839,1,title_pattern,ගල්කිස්ස - රත්නපුර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,43,0,OSRM road route through the route's stops in stage order,43,0,,0
+458/001,840,1,title_pattern,මතුගම - මහනුවර,"හොරණ, හංවැල්ල, පස්යාල හරහා",87,0,OSRM road route through the route's stops in stage order,87,0,,0
+458/015,841;842,2,title_pattern,මතුගම - අනුරාධපුර,"හොරණ,හංවැල්ල,පස්යාල,මරදන්කඩවල හරහා",138,0,OSRM road route through the route's stops in stage order,138,0,,0
+458/015/087,843;844;845,3,title_pattern,මතුගම - යාපනය,"හොරන.පස්යාල,කුරුණෑගල,මරදන්කඩවල,වවුනියා හරහා",233,0,OSRM road route through the route's stops in stage order,233,0,,0
+470,846,1,title_pattern,අවිස්සාවේල්ල - ඇහැළියගොඩ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,8,0,OSRM road route through the route's stops in stage order,8,0,,0
+470-002,847,1,title_pattern,අවිස්සාවේල්ල - රත්නපුර,ඇහැළියගොඩ හරහා,23,0,OSRM road route through the route's stops in stage order,23,0,,0
+473/007,848,1,title_pattern,කොළඹ - කලවාන,හොරණ අයගම හරහා,56,0,OSRM road route through the route's stops in stage order,56,0,,0
+482,849,1,title_pattern,මතුගම - කලවාන,අගලවත්ත හරහා,23,0,OSRM road route through the route's stops in stage order,23,0,,0
+488,850,1,title_pattern,බලංගොඩ - හැටන්,"පින්නවල,බගවන්තලාව හරහා",39,0,OSRM road route through the route's stops in stage order,39,0,,0
+493-001,851,1,title_pattern,බෙලිඅත්ත - ඇඹිලිපිටිය,රන්න හරහා,28,0,OSRM road route through the route's stops in stage order,28,0,,0
+493-002,852,1,title_pattern,මාතර - කිරිබ්බන්ආර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,50,0,OSRM road route through the route's stops in stage order,50,0,,0
+493-003,853,1,title_pattern,හක්මන - ඇඹිලිපිටිය,"බෙලිඅත්ත,අඟුනුකොළපැලැස්ස හරහා",34,0,OSRM road route through the route's stops in stage order,34,0,,0
+493-004,854,1,title_pattern,ඇඹිලිපිටිය - ගාල්ල,"බරවාකුඔුක,අඟුණකොළපැලැස්ස,මහවෙල හරහා",65,0,OSRM road route through the route's stops in stage order,65,0,,0
+497,855,1,title_pattern,ඇඹිලිපිටිය - සූරියවැව,මොරකැටිය හරහා,12,0,OSRM road route through the route's stops in stage order,12,0,,0
+497-006,856,1,title_pattern,සූරියවැව - සෙවනගල,"නුගේගලයාය, දිවුලාන හරහා",12,0,OSRM road route through the route's stops in stage order,12,0,,0
+507,857,1,title_pattern,කුරුණෑගල - කෑගල්ල,පොල්ගහවෙල හරහා,18,0,OSRM road route through the route's stops in stage order,18,0,,0
+508,858,1,title_pattern,කුරුණෑගල - රඹුක්කන,දම්බොක්ක හරහා,14,0,OSRM road route through the route's stops in stage order,14,0,,0
+509,859,1,title_pattern,කුරුණෑගල - රඹුක්කන,බුළුගොල්ල හරහා,15,0,OSRM road route through the route's stops in stage order,15,0,,0
+548,860,1,title_pattern,කුරුණෑගල - කැකිරාව,ගලේවෙල (කලාවැව හන්දිය) හරහා,34,0,OSRM road route through the route's stops in stage order,34,0,,0
+548-005,861,1,title_pattern,ගලේවෙල - කැකිරාව,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,20,0,OSRM road route through the route's stops in stage order,20,0,,0
+549,862,1,title_pattern,කුරුණෑගල - දඹුල්ල,ගලේවෙල හරහා,30,0,OSRM road route through the route's stops in stage order,30,0,,0
+549-001,863,1,title_pattern,කුරුණෑගල - වෑවල වැව,දඹුල්ල හරහා,41,0,OSRM road route through the route's stops in stage order,38,3,estimated beyond the last located stop (position too uncertain),0
+549-004,864,1,title_pattern,කුරුණෑගල - ගල්කිරියාගම,දඹුල්ල හරහා,42,0,OSRM road route through the route's stops in stage order,42,0,,0
+549/499,865,1,title_pattern,කුරුණෑගල - සීගිරිය,"දඹුල්ල,ඉනාමළුව හරහා",40,0,OSRM road route through the route's stops in stage order,40,0,,0
+549/580,866,1,title_pattern,කුරුණෑගල - හදුන්ගමුව,දඹුල්ල හරහා,76,0,OSRM road route through the route's stops in stage order,76,0,,0
+556,867,1,title_pattern,කුරුණෑගල - මාතලේ,දොඩම්ගස්ලන්ද හරහා,29,0,OSRM road route through the route's stops in stage order,29,0,,0
+564-006,868,1,title_pattern,කුරුණෑගල - මිරිස්සල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,25,0,OSRM road route through the route's stops in stage order,25,0,,0
+566,869,1,title_pattern,මාවතගම - රඹුක්කන,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,10,0,OSRM road route through the route's stops in stage order,10,0,,0
+580/69/122,870;871,2,title_pattern,ලග්ගල - මහරගම,"මාතලේ, මහනුවර, ගලිගමුව, අවිස්සාවේල්ල හරහා",130,1,OSRM road route through the route's stops in stage order,130,0,,0
+581,872,1,title_pattern,මහනුවර - කඳුරුවෙල,"මාතලේ,ඇලහැර,දියබෙදුම හරහා",71,1,OSRM road route through the route's stops in stage order,71,0,,0
+581-001,873,1,title_pattern,මාතලේ - කඳුරුවෙල,"ඇලහැර,දියබෙදුම හරහා",58,1,OSRM road route through the route's stops in stage order,58,0,,0
+581-003,874,1,title_pattern,මාතලේ - කඳුරුවෙල,"දඹුල්ල,බකමූණ හරහා",61,0,OSRM road route through the route's stops in stage order,61,0,,0
+581-004,875,1,title_pattern,මාතලේ - වාලච්චේන,"දඹුල්ල, බකමූණ, කදුරුවෙල හරහා",91,0,OSRM road route through the route's stops in stage order,91,0,,0
+602,876,1,title_pattern,කුරුණෑගල - මහනුවර,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,23,0,OSRM road route through the route's stops in stage order,23,0,,0
+609,877,1,title_pattern,අවිස්සාවේල්ල - දයිගල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,7,0,OSRM road route through the route's stops in stage order,4,3,estimated beyond the last located stop (position too uncertain),0
+609-001,878,1,title_pattern,අවිස්සාවේල්ල - නාපාවල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,4,0,OSRM road route through the route's stops in stage order,4,0,,0
+626/043/087,879;880;881,3,title_pattern,නුවරඑළිය - යාපනය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,224,0,OSRM road route through the route's stops in stage order,224,0,,0
+662,882,1,title_pattern,මහනුවර - කෑගල්ල,මාවනැල්ල හරහා,21,0,OSRM road route through the route's stops in stage order,21,0,,0
+662-001,883,1,title_pattern,මහනුවර - මාවනැල්ල,කඩුගන්නාව හරහා,14,0,OSRM road route through the route's stops in stage order,14,0,,0
+662-001/402,884,1,title_pattern,මහනුවර - හෙම්මාතගම,මාවනැල්ල හරහා,25,0,OSRM road route through the route's stops in stage order,25,0,,0
+670,885,1,title_pattern,නිට්ටඹුව - වරකාපොල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,9,0,OSRM road route through the route's stops in stage order,9,0,,0
+674-001,886,1,title_pattern,කොළඹ - කොටියාකුඹුර,අවිස්සාවේල්ල හරහා,38,0,OSRM road route through the route's stops in stage order,38,0,,0
+674-003,887,1,title_pattern,අවිස්සාවේල්ල - කෑගල්ල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,27,0,OSRM road route through the route's stops in stage order,27,0,,0
+677,888,1,title_pattern,කොළඹ - බුලත්කොහුපිටිය,"කඩුවෙල,කරවනැල්ල හරහා",40,0,OSRM road route through the route's stops in stage order,40,0,,0
+677-004,889,1,title_pattern,අවිස්සාවේල්ල - බුලත්කොහුපිටිය,කරවනැල්ල හරහා,18,0,OSRM road route through the route's stops in stage order,18,0,,0
+725/043/087,890;891,2,title_pattern,හැටන් - යාපනය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,204,0,OSRM road route through the route's stops in stage order,204,0,,0
+750/003,892,1,title_pattern,ඇඹිලිපිටිය - හම්බන්තොට,සූරියවැව හරහා,28,0,OSRM road route through the route's stops in stage order,28,0,,1
+819-004,893,1,title_pattern,ත්‍රිකූණාමලය - මුලතිව්,"පුල්මුඩේ, බෝගස් හන්දිය හරහා",87,0,OSRM road route through the route's stops in stage order,87,0,,0
+819-004/730-001,894,1,title_pattern,ත්‍රිකූණාමලය - විශ්වමඩු හන්දිය,"පුල්මුඩේ, මුලතිවු හරහා",104,0,OSRM road route through the route's stops in stage order,104,0,,0
+819-004/863/887,895;896,2,title_pattern,මුලතිව් - අම්පාර,"පදවිය, ත්‍රිකුණාමලය, වාකරේ, කාත්තන්කුඩි හරහා",195,0,OSRM road route through the route's stops in stage order,195,0,,0
+819-005/867,897,1,title_pattern,මුලතිව් - ත්‍රිකූණාමලය,"සිංහපුර, පුල්මුඩේ හරහා",67,0,OSRM road route through the route's stops in stage order,67,0,,0
+825,898,1,title_pattern,මහනුවර - දුටුවැව,"මාතලේ, කැකිරාව, ගලෙන්බිඳුනුවැව හරහා",73,0,OSRM road route through the route's stops in stage order,73,0,,0
+835,899,1,title_pattern,අනුරාධපුර - ත්‍රිකූණාමලය,හොරොව්පතාන හරහා,58,0,OSRM road route through the route's stops in stage order,55,3,estimated beyond the last located stop (position too uncertain),0
+835-001,900,1,title_pattern,හොරොව්පතාන - ත්‍රිකූණාමලය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,27,0,OSRM road route through the route's stops in stage order,24,3,estimated beyond the last located stop (position too uncertain),0
+842,901,1,title_pattern,අනුරාධපුර - පුල්මුඩේ,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,57,0,OSRM road route through the route's stops in stage order,56,1,estimated beyond the last located stop (position too uncertain),0
+857,902,1,title_pattern,අනුරාධපුර - වව්නියාව,මැදවච්චිය හරහා,28,0,OSRM road route through the route's stops in stage order,28,0,,0
+901/943,903,1,title_pattern,කල්පිටිය - මන්නාරම,"පුත්තලම,එළුවන්කුලම,සිලාවතුර,මුරුන්කන් හරහා",93,1,OSRM road route through the route's stops in stage order,93,0,,0
+907,904,1,title_pattern,මීගමුව - හලාවත,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,22,0,OSRM road route through the route's stops in stage order,22,0,,0
+909,905,1,title_pattern,මොණරාගල - අම්පාර,ඉඟිනියාගල හරහා,49,0,OSRM road route through the route's stops in stage order,49,0,,0
+929-001,906,1,title_pattern,මීගමුව - එළිවිල,දංකොටුව හරහා,16,0,OSRM road route through the route's stops in stage order,16,0,,0

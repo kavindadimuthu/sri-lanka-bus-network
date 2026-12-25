@@ -25,6 +25,7 @@ TYPE_PREF = {"bus_stand": {"bus_station", "transit_station"}, "depot": {"bus_sta
              "hospital": {"hospital", "doctor", "health"}, "police": {"police"}, "post_office": {"post_office"},
              "railway_station": {"train_station", "transit_station"}, "junction": {"transit_station", "bus_station", "route", "intersection"}}
 
+PASS = os.path.splitext(os.environ.get("GGROUPS", "google_groups.json"))[0].replace("google_groups", "text_search").strip("_") or "text_search"
 lock = threading.Lock()
 stats = collections.Counter()
 
@@ -74,9 +75,20 @@ def check(c, g, paths):
             "proj": proj[2] if proj else p}
 
 
+def query_text(g, sku):
+    """the exact text sent for a search group (also used to document older results in dataset/provenance/)"""
+    if sku == "places_textsearch_legacy":
+        return g["name_si"]
+    if sku == "geocoding":
+        return romanise(g["core_si"]) + ", Sri Lanka"
+    if sku == "places_textsearch_pro":
+        return romanise(g["core_si"]) + (" " + g["en_suffix"] if g.get("en_suffix") else "")
+    return None
+
+
 def q_textsearch_legacy(g):
     url = "https://maps.googleapis.com/maps/api/place/textsearch/json?" + urllib.parse.urlencode(
-        {"query": g["name_si"], "location": f'{g["pos"][0]:.6f},{g["pos"][1]:.6f}',
+        {"query": query_text(g, "places_textsearch_legacy"), "location": f'{g["pos"][0]:.6f},{g["pos"][1]:.6f}',
          "radius": int(g["radius_km"] * 1000), "language": "si", "region": "lk"})
     d = google("places_textsearch_legacy", url)
     return [{"lat": r["geometry"]["location"]["lat"], "lon": r["geometry"]["location"]["lng"], "name": r.get("name", ""),
@@ -88,7 +100,7 @@ def q_geocode(g):
     span = max(0.02, g["radius_km"] / 111)
     lat, lon = g["pos"]
     url = "https://maps.googleapis.com/maps/api/geocode/json?" + urllib.parse.urlencode(
-        {"address": romanise(g["core_si"]) + ", Sri Lanka", "bounds": f"{lat-span},{lon-span}|{lat+span},{lon+span}",
+        {"address": query_text(g, "geocoding"), "bounds": f"{lat-span},{lon-span}|{lat+span},{lon+span}",
          "language": "en", "region": "lk"})
     d = google("geocoding", url)
     out = []
@@ -104,7 +116,7 @@ def q_geocode(g):
 
 
 def q_textsearch_new(g):
-    q = romanise(g["core_si"]) + (" " + g["en_suffix"] if g.get("en_suffix") else "")
+    q = query_text(g, "places_textsearch_pro")
     body = {"textQuery": q, "languageCode": "en", "regionCode": "lk",
             "locationBias": {"circle": {"center": {"latitude": g["pos"][0], "longitude": g["pos"][1]},
                                         "radius": min(50000.0, g["radius_km"] * 1000)}}}
@@ -143,7 +155,9 @@ def solve(g, paths):
                 stats["found_" + sku] += 1
             return {"src": c["src"], "lat": v["proj"][0], "lon": v["proj"][1], "raw_lat": c["lat"], "raw_lon": c["lon"], "name": c["name"], "place_id": c.get("place_id"),
                     "types": c.get("types", [])[:6], "address": c.get("address", ""), "cat": "google:" + (c.get("types") or ["?"])[0],
-                    "sim": v["sim"], "compat": v["compat"], "off_m": v["off_m"], "d_exp_km": v["d_exp_km"], "via": sku}
+                    "sim": v["sim"], "compat": v["compat"], "off_m": v["off_m"], "d_exp_km": v["d_exp_km"], "via": sku,
+                    "query": query_text(g, sku), "pass": PASS, "searched": tried[:], "n_results": len(res),
+                    "search_center": [round(g["pos"][0], 5), round(g["pos"][1], 5)], "search_radius_km": round(g["radius_km"], 2)}
         # geocode is only worth trying when text search gave nothing usable; new text search last
     with lock:
         stats["not_found"] += 1

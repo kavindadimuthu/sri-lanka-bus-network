@@ -69,7 +69,9 @@ def main():
         return nm, {"src": "google_places", "lat": loc[0], "lon": loc[1], "raw_lat": loc[0], "raw_lon": loc[1],
                     "name": p.get("displayName", {}).get("text", ""), "place_id": p.get("id"), "types": p.get("types", [])[:6],
                     "address": p.get("formattedAddress", ""), "cat": "google:bus_station", "sim": 0.95, "compat": 0.5,
-                    "off_m": 0, "d_exp_km": round(dist, 2), "via": "terminal_bus_stand"}, "found"
+                    "off_m": 0, "d_exp_km": round(dist, 2), "via": "terminal_bus_stand",
+                    "query": f"{en} bus stand", "pass": "terminal", "n_results": len(d.get("places", [])),
+                    "search_center": [round(ref[0], 5), round(ref[1], 5)], "search_radius_km": 8.0}, "found"
 
     with cf.ThreadPoolExecutor(max_workers=8) as ex:
         for nm, res, st in ex.map(solve, groups.items()):

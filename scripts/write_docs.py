@@ -86,6 +86,7 @@ Every stop carries `loc_method` and `loc_confidence`, so you can filter by quali
 | `sri_lanka_bus_network.gpkg` | GeoPackage with layers `stops`, `route_shapes`, `route_stops` |
 | `gtfs_subset/` | GTFS-compatible `agency.txt`, `stops.txt`, `routes.txt`, `shapes.txt` (the source has no timetables, so no trips/stop_times) |
 | `network_map.html` | interactive map (open in a browser) |
+| `provenance/` | decision log: why each route stop, stop and route looks the way it does (see DATA_DICTIONARY.md) |
 | `DATA_DICTIONARY.md` | every field explained |
 | `QA_REPORT.md` | verification results and known limitations |
 
@@ -239,6 +240,73 @@ dd = """# Data dictionary
 |---|---|
 | stages_travelled | number of fare stages between boarding and alighting |
 | fare_lkr | normal fare (LKR) |
+
+## provenance/ (decision log)
+
+These tables record the decisions behind every position, merge and name, so any row can be traced and challenged.
+Appearance keys are `route_id|stage`.
+
+### provenance/route_stop_decisions.csv (one row per route stop)
+
+| field | description |
+|---|---|
+| route_id, stage, stop_id, name_si_source | the route stop (as printed in the PDF) and the stop it belongs to |
+| decision | `matched`: own candidate accepted after the route checks; `borrowed_from_other_route`: no own match, took the position of the same-named stop found on another route after checking it lies on this route's road; `estimated_between_neighbours`: placed on the road in proportion to fare stages between the located stops before and after it; `estimated_beyond_last_found_stop`: no located stop on one side, placed at the nearest located stop with a large uncertainty; `not_located` |
+| row_loc_method, row_confidence | this appearance's own method and confidence (the stop as a whole may use a better appearance) |
+| candidate_layer | where the accepted candidate came from: `google`, `osm_local` (relaxed OSM match), `osm_route_match` (OSM matching along the route) |
+| found_by | the search that found it, in words |
+| candidate_id, candidate_name | OSM object or Google place accepted, and its name |
+| candidate_name_score | name similarity 0-1 between the PDF name and the candidate |
+| candidate_road_offset_m | distance from the candidate to the route's road |
+| candidate_dist_from_expected_km | distance from where the fare stage predicted the stop |
+| search_pass | Google pass: `text_search_pass1/2/3`, `nearby`, `nearby_refine_place`, `terminal` |
+| search_query | text sent to Google |
+| search_query_note | `saved at search time`, or `rebuilt from the saved search group` for results saved before release r2 |
+| search_center_lat/lon, search_radius_km | where Google was asked to look |
+| osm_route_match_id, osm_route_match_name, osm_route_match_score | the OSM matching result for this stage (kept even when a Google result replaced it) |
+| osm_candidates_considered | OSM candidates scored for this stage |
+| n_rejected, rejected_candidates | candidates refused, each with reason (`leg_distance`: road distance to the next located stop does not fit the fare stages; `stage_residual`: too far from where the stage number predicts) |
+| placed_by_projection_detour | the candidate made the road path detour, so it was projected onto the path instead |
+| borrowed_from, borrowed_dist_m | appearance whose position was borrowed, and how far it was from this stop's estimate |
+| estimated_between_stages | the two located stages an estimated position lies between |
+| estimated_from_stage | the located stage an edge estimate was taken from |
+| reestimated_after_borrowing | estimate redone after a neighbour got a borrowed position |
+| stop_representative, is_stop_representative | appearance the stop takes its position from; whether this is it |
+| dist_to_stop_m | distance from this appearance's own position to the final stop position |
+
+### provenance/stop_decisions.csv (one row per stop)
+
+| field | description |
+|---|---|
+| stop_id, name_si, stop_type, core_name_si | the stop and its name without the type word |
+| position_from, position_from_reason | appearance whose position the stop uses (the highest-confidence one) |
+| n_route_appearances, n_merge_links | appearances joined into the stop and links that joined them |
+| name_en, name_en_source | English name and its source: `town_name_table` (fixed table of major towns), `matched_place_name` (name of the matched OSM/Google place), `osm_name_pairs` (OSM objects with both Sinhala and English names), `osm_name_pairs_word_by_word`, `km_post_rule`, `transliterated` |
+| nearest_same_name_stop, nearest_same_name_dist_m | closest other stop with the same name that was kept separate (possible duplicate if close) |
+
+### provenance/stop_merges.csv (one row per merge link)
+
+Only the links that joined two separate groups are listed (one fewer than the stop's appearances), so following them
+connects every appearance of the stop.
+
+| field | description |
+|---|---|
+| stop_id | stop the two appearances became |
+| appearance_a, appearance_b | the two route appearances |
+| distance_m | distance between their positions |
+| rule | `both_located_within_500m`, `both_estimated_within_2500m`, `located_and_estimated_within_600m`, `same_source_within_1500m` (same OSM object or Google place) |
+
+### provenance/route_decisions.csv (one row per route)
+
+| field | description |
+|---|---|
+| route_id, source_pages, n_pages_joined | PDF pages the route was read from |
+| route_number_read_by | `title_pattern` (number at the start of the title), `title_first_token` (fallback for numbers with brackets), `header` |
+| title_decoded_si, via_decoded_si | title and via line after decoding from the Thibus font |
+| n_stages_listed, source_stage_gaps | stages in the PDF and stage numbers the PDF skips |
+| shape_method, shape_stops_used | how the road shape was drawn and through how many stops |
+| shape_stops_left_out, shape_left_out_reason | stops not used for the shape and why |
+| leg_distance_outliers | route stops flagged `leg_distance_outlier` |
 """
 
 # pilot comparison (route 122 located independently earlier with Google Places/Geocoding)

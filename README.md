@@ -13,6 +13,7 @@ located stops, road shapes and quality flags, ready for mapping and analysis.
 | Path | In git | Contents |
 |---|---|---|
 | `dataset/*.csv`, `stops.geojson`, docs | yes | the dataset tables |
+| `dataset/provenance/` | yes | decision log: why each route stop, stop and route looks the way it does |
 | `dataset/*.gpkg`, `route_shapes.geojson`, `gtfs_subset/`, `network_map.html` | no (too large) | attached to each GitHub Release |
 | `registry/stop_ids.csv` | yes | permanent stop ID history; never edit by hand except to fix a match |
 | `scripts/` | yes | the full pipeline, PDF to dataset; run it with `scripts/run_pipeline.sh` |

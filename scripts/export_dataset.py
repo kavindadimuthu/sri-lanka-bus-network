@@ -30,6 +30,19 @@ def write_csv(name, rows, cols):
             w.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in cols})
 
 
+# decision log
+PROV = D.get("provenance", {})
+os.makedirs(os.path.join(OUT, "provenance"), exist_ok=True)
+for name, rows_ in PROV.items():
+    if name == "route_stop_decisions":
+        rows_.sort(key=lambda r: (r["route_id"], r["stage"]))
+    elif name == "stop_merges":
+        rows_.sort(key=lambda r: (r["stop_id"], r["appearance_a"], r["appearance_b"]))
+    else:
+        rows_.sort(key=lambda r: r.get("stop_id") or r.get("route_id"))
+    if rows_:
+        write_csv(os.path.join("provenance", name + ".csv"), rows_, list(rows_[0].keys()))
+
 rs.sort(key=lambda r: (r["route_id"], r["stage"]))
 routes.sort(key=lambda r: r["route_id"])
 write_csv("stops.csv", stops, STOP_COLS)

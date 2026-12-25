@@ -83,7 +83,11 @@ def main():
         return "found", {"src": "google_places", "lat": v["proj"][0], "lon": v["proj"][1], "raw_lat": c["lat"], "raw_lon": c["lon"],
                          "name": c["name"], "place_id": c.get("place_id"), "types": c["types"][:6], "address": c.get("address", ""),
                          "cat": "google:" + (c["types"] or ["?"])[0], "sim": v["sim"], "compat": v["compat"], "off_m": v["off_m"],
-                         "d_exp_km": v["d_exp_km"], "via": "nearby_search_pro"}
+                         "d_exp_km": v["d_exp_km"], "via": "nearby_search_pro",
+                         "query": "nearby places of type " + ",".join(TRANSIT if os.environ.get("REFINE_PLACES") else TYPES.get(g["stop_type"], TRANSIT)),
+                         "pass": "nearby_refine_place" if os.environ.get("REFINE_PLACES") else "nearby", "n_results": len(res),
+                         "search_center": [round(g["pos"][0], 5), round(g["pos"][1], 5)],
+                         "search_radius_km": round(min(3000, max(800, g["radius_km"] * 700)) / 1000, 2)}
 
     with cf.ThreadPoolExecutor(max_workers=10) as ex:
         for g, (st, res) in zip(groups, ex.map(solve, groups)):

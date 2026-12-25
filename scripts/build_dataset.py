@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, WORK, hav, Line, osrm_route, google, BudgetExceeded
 from sinhala_text import parse_stop, romanise, key_si, key_lat, core_en, normalise_si
 from stop_ids import Registry, release_label
+import provenance
 
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(ROOT, "dataset")
@@ -148,37 +149,42 @@ def build_si2en(feats):
 
 
 def english_name(name_si, core_si, stop_type, src_latin):
-    """common-spelling English name: map name (OSM/Google) core + type suffix; else romanised."""
+    return english_name_src(name_si, core_si, stop_type, src_latin)[0]
+
+
+def english_name_src(name_si, core_si, stop_type, src_latin):
+    """common-spelling English name: map name (OSM/Google) core + type suffix; else romanised.
+    Returns (name, source) - source says where the base name came from (published in dataset/provenance/)."""
     bracket = ""
     m = re.search(r"\((.*?)\)", name_si)
     if m:
         bracket = " (" + romanise(m.group(1)) + ")"
     if stop_type == "km_post":
         num = re.findall(r"\d+(?:/\d+)?", name_si)
-        return (f"{num[0]} km Post" if "කි.මී" in name_si else f"{num[0]} Post") if num else romanise(name_si)
-    base = EXONYM.get(core_si)
+        return ((f"{num[0]} km Post" if "කි.මී" in name_si else f"{num[0]} Post") if num else romanise(name_si)), "km_post_rule"
+    base, src = EXONYM.get(core_si), "town_name_table"
     if not base and src_latin:
         c = core_en(src_latin)
         if c and fuzz_ok(core_si, c):
-            base = title_case(c)
+            base, src = title_case(c), "matched_place_name"
     if key_si(core_si) in {key_si(k) for k in EXONYM} and not base:
-        base = EXONYM.get(core_si) or SI2EN.get(key_si(core_si))
+        base, src = EXONYM.get(core_si) or SI2EN.get(key_si(core_si)), "town_name_table"
     if not base and key_si(core_si) in SI2EN:
-        base = SI2EN[key_si(core_si)]
+        base, src = SI2EN[key_si(core_si)], "osm_name_pairs"
     if not base:
         # multi-word core: translate word by word where known (e.g. "<town> <place>")
         parts = core_si.split()
         if len(parts) > 1 and any(key_si(p) in SI2EN for p in parts):
-            base = " ".join(SI2EN.get(key_si(p), romanise(p)) for p in parts)
+            base, src = " ".join(SI2EN.get(key_si(p), romanise(p)) for p in parts), "osm_name_pairs_word_by_word"
     if not base:
-        base = romanise(core_si)
+        base, src = romanise(core_si), "transliterated"
     suf = EN_SUFFIX.get(stop_type)
     if suf and suf.lower() not in base.lower():
         base = f"{base} {suf}"
     if "/" in name_si and "(" not in name_si:
         alt = name_si.split("/", 1)[1]
         base += " / " + romanise(alt)
-    return (base + bracket).strip()
+    return (base + bracket).strip(), src
 
 
 def fuzz_ok(core_si, latin):
@@ -235,6 +241,7 @@ def main():
         if best:
             c, pos = best
             o["adopted_from"] = f'{c["route"]}|{c["stage"]}'
+            o["adopted_dist_m"] = round(hav(o["pos"], c["pos"]))
             o["anchor"] = c["anchor"]
             o["method"] = c["method"]
             o["conf"] = round(c["conf"] - 0.05, 2)
@@ -271,6 +278,7 @@ def main():
             t = (o["stage"] - prev["stage"]) / (nxt["stage"] - prev["stage"])
             o["pos"] = L.at(t * L.length)
             o["bracket"] = [prev["stage"], nxt["stage"]]
+            o["reestimated"] = True
             o["method"] = "route_interpolated"
             o["geo"] = "interpolated"
             o["conf"] = confidence(o, "route_interpolated")
@@ -287,6 +295,7 @@ def main():
         return i
 
     byname = collections.defaultdict(list)
+    merge_edges = []
     for i, o in enumerate(occ):
         if "pos" in o:
             byname[o["name_si"]].append(i)
@@ -300,7 +309,13 @@ def main():
                 same_src = la and lb and oa["anchor"].get("id", oa["anchor"].get("place_id")) == ob["anchor"].get("id", ob["anchor"].get("place_id"))
                 thr = 500 if (la and lb) else 2500 if (not la and not lb) else 600
                 if d <= thr or (same_src and d <= 1500):
-                    parent[find(idx[a])] = find(idx[b])
+                    rule = ("same_source_within_1500m" if d > thr else
+                            "both_located_within_500m" if (la and lb) else "both_estimated_within_2500m" if (not la and not lb)
+                            else "located_and_estimated_within_600m")
+                    ra, rb = find(idx[a]), find(idx[b])
+                    if ra != rb:  # log only links that join two separate groups (a spanning tree per stop)
+                        merge_edges.append((idx[a], idx[b], round(d), rule))
+                    parent[ra] = rb
     clusters = collections.defaultdict(list)
     for i, o in enumerate(occ):
         if "pos" in o:
@@ -313,8 +328,9 @@ def main():
     occ_stop = {}
     for key, idx in clusters.items():
         mem = [occ[i] for i in idx]
-        rep = max(mem, key=lambda o: (o["conf"], o["method"] in BASE_CONF))
-        s = {"members": idx, "rep": rep}
+        rep_idx = max(idx, key=lambda i: (occ[i]["conf"], occ[i]["method"] in BASE_CONF))
+        rep = occ[rep_idx]
+        s = {"members": idx, "rep": rep, "rep_idx": rep_idx}
         stops.append(s)
     # permanent ids from registry/stop_ids.csv (see stop_ids.py); rows are written in id order
     stops.sort(key=lambda s: (s["rep"]["name_si"], round(s["rep"].get("pos", (0, 0))[0], 3), round(s["rep"].get("pos", (0, 0))[1], 3)))
@@ -331,6 +347,7 @@ def main():
     for s in stops:
         sid = s["sid"]
         rep = s["rep"]
+        rep_idx = s["rep_idx"]
         mem = [occ[i] for i in s["members"]]
         for i in s["members"]:
             occ_stop[i] = sid
@@ -371,6 +388,7 @@ def main():
         route_ids = sorted({o["route"] for o in mem})
         rows.append({
             "stop_id": sid, "name_si": name_si, "name_en": english_name(name_si, core_si, typ, src_latin),
+            "_name_en_source": english_name_src(name_si, core_si, typ, src_latin)[1], "_rep": rep_idx,
             "name_ta": name_ta or "", "name_si_source_variants": " | ".join(variants), "stop_type": typ,
             "lat": round(pos[0], 6) if pos else None, "lon": round(pos[1], 6) if pos else None,
             "loc_method": rep["method"], "loc_source_id": src_id or "", "loc_source_name": src_name or "",
@@ -458,11 +476,13 @@ def main():
     for i, o in enumerate(occ):
         by_route[o["route"]].append((o, occ_stop.get(i)))
     stop_by_id = {r["stop_id"]: r for r in rows}
-    rs_rows, route_rows, shapes = [], [], {}
+    rs_rows, route_rows, shapes, shape_info = [], [], {}, {}
     for code, r in routes.items():
         lst = sorted(by_route[code], key=lambda t: t[0]["stage"])
         located = [(o, sid) for o, sid in lst if stop_by_id[sid]["lat"] is not None and o["method"] != "route_extrapolated"
                    and stop_by_id[sid]["loc_method"] != "route_extrapolated"]
+        shape_info[code] = {"used": len(located), "left_out": sum(1 for o, sid in lst if stop_by_id[sid]["lat"] is not None) - len(located),
+                            "outliers": 0}
         legs_by_stage = {}
         cum_by_stage = {}
         length = None
@@ -495,6 +515,7 @@ def main():
                     g2 = o["stage"] - max(prevs)
                     if leg > 4.5 * g2 + 2 or (g2 >= 3 and leg < 0.4 * g2):
                         flags.append("leg_distance_outlier")
+                        shape_info[code]["outliers"] += 1
             rs_rows.append({"route_id": code, "stage": o["stage"], "stop_id": sid, "name_si": o["name_si"],
                             "name_si_source": o["name_si_source"], "name_en": st["name_en"], "fare_lkr": o["fare"],
                             "cum_km": round(cum_by_stage[o["stage"]], 2) if o["stage"] in cum_by_stage else None,
@@ -543,7 +564,12 @@ def main():
         for x in r["rows"]:
             scale[x["stage"]] = x["fare"]
 
-    json.dump({"stops": rows, "route_stops": rs_rows, "routes": route_rows, "shapes": {k: [[round(a, 6), round(b, 6)] for a, b in v] for k, v in shapes.items()},
+    # decision log (dataset/provenance/)
+    prov = provenance.build(occ, occ_stop, rows, merge_edges, routes, route_rows, shape_info, EXONYM)
+    for r in rows:
+        r.pop("_rep", None); r.pop("_name_en_source", None)
+    print("provenance", {k: len(v) for k, v in prov.items()}, file=sys.stderr)
+    json.dump({"provenance": prov, "stops": rows, "route_stops": rs_rows, "routes": route_rows, "shapes": {k: [[round(a, 6), round(b, 6)] for a, b in v] for k, v in shapes.items()},
                "fare_scale": scale}, open(os.path.join(WORK, "dataset_build.json"), "w"), ensure_ascii=False)
     # only a completed build updates the permanent id history
     id_reg.save()

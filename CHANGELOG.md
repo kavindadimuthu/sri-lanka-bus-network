@@ -15,3 +15,8 @@ First release.
 - Stop location confidence: 1,574 high, 1,138 medium, 2,571 low (estimated on the road between found stops).
 - Route 122 checked against an independent hand-located pilot: median difference 70 m.
 - Stop IDs: 5,283 new (LK00001-LK05283), registry created.
+- Decision log in `dataset/provenance/`: for every route stop the accepted candidate and the search that found it,
+  refused candidates with reasons, borrowed positions, estimate neighbours and the stop it was merged into; per stop
+  the position source, English name source and nearest same-name stop kept separate; every merge link; per route
+  the pages joined and how the shape was drawn. Google search text for this release is rebuilt from the saved search
+  groups (the scripts now save it at search time).

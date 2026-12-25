@@ -24,6 +24,14 @@ def anchor_strength(o):
     return s
 
 
+def log_rejection(o, reason, detail):
+    """keep every refused candidate with its reason (published in dataset/provenance/)"""
+    a = o["anchor"]
+    o.setdefault("rej_log", []).append({
+        "layer": o.get("anchor_layer"), "src": a.get("src"), "id": a.get("place_id") or (f'{a.get("type")}/{a.get("id")}' if a.get("id") else None),
+        "name": a.get("name"), "reason": reason, "detail": detail})
+
+
 def process(route_occ, _depth=0):
     occ = sorted(route_occ, key=lambda o: o["stage"])
     anchors = [o for o in occ if o.get("anchor")]
@@ -44,12 +52,16 @@ def process(route_occ, _depth=0):
         if not bad:
             break
         # for each bad leg, drop the weaker endpoint (never drop both in one go)
-        drop = set()
+        drop = {}
         for k in bad:
             a, b = anchors[k], anchors[k + 1]
-            drop.add(id(a) if anchor_strength(a) < anchor_strength(b) else id(b))
+            weak, other = (a, b) if anchor_strength(a) < anchor_strength(b) else (b, a)
+            if id(weak) not in drop:
+                drop[id(weak)] = (f"road distance {r['legs'][k] / 1000:.1f} km to stage {other['stage']} does not fit "
+                                  f"{abs(b['stage'] - a['stage'])} fare stage(s); the other end was the stronger match")
         for o in anchors:
             if id(o) in drop:
+                log_rejection(o, "leg_distance", drop[id(o)])
                 o["rejected"] = o.pop("anchor"); flags["rejected_anchor"] += 1
         anchors = [o for o in anchors if o.get("anchor")]
     # ---- spur removal: anchors that make the road path detour
@@ -134,6 +146,8 @@ def process(route_occ, _depth=0):
                and o["anchor"].get("cat") not in ("bus_stop", "bus_station")]
         if bad:
             for o in bad:
+                log_rejection(o, "stage_residual", f"{o['resid_km']:.1f} km off the position its stage number predicts "
+                                                    f"from the located stops before and after it")
                 o["rejected"] = o.pop("anchor")
             for o in occ:
                 for k in ("ch", "pos", "geo", "uncert_km", "bracket", "ref_stage", "snap_m", "resid_km", "spur", "resid_two_sided"):
@@ -153,16 +167,18 @@ def main():
     local = json.load(open(lpath)) if (os.path.exists(lpath) and os.environ.get("USE_LOCAL")) else {}
     by = collections.defaultdict(list)
     for o in occ:
-        for k in ("anchor", "rejected", "spur", "ch", "pos", "geo", "uncert_km", "bracket", "ref_stage", "snap_m", "resid_km", "resid_two_sided"):
+        for k in ("anchor", "rejected", "spur", "ch", "pos", "geo", "uncert_km", "bracket", "ref_stage", "snap_m", "resid_km",
+                  "resid_two_sided", "rej_log", "anchor_layer"):
             o.pop(k, None)
         gk = f'{o["route"]}|{o["stage"]}'
+        # one candidate per stage, by priority: Google result > relaxed local OSM match > OSM route matching
         if gk in google:
-            o["anchor"] = google[gk]
+            o["anchor"], o["anchor_layer"] = google[gk], "google"
         elif gk in local:
-            o["anchor"] = local[gk]
+            o["anchor"], o["anchor_layer"] = local[gk], "osm_local"
         elif "osm" in o:
             a = dict(o["osm"]); a["src"] = "osm"
-            o["anchor"] = a
+            o["anchor"], o["anchor_layer"] = a, "osm_route_match"
         by[o["route"]].append(o)
     import concurrent.futures as cf
     out, paths, flags = [], {}, collections.Counter()

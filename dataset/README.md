@@ -34,6 +34,7 @@ Every stop carries `loc_method` and `loc_confidence`, so you can filter by quali
 | `sri_lanka_bus_network.gpkg` | GeoPackage with layers `stops`, `route_shapes`, `route_stops` |
 | `gtfs_subset/` | GTFS-compatible `agency.txt`, `stops.txt`, `routes.txt`, `shapes.txt` (the source has no timetables, so no trips/stop_times) |
 | `network_map.html` | interactive map (open in a browser) |
+| `provenance/` | decision log: why each route stop, stop and route looks the way it does (see DATA_DICTIONARY.md) |
 | `DATA_DICTIONARY.md` | every field explained |
 | `QA_REPORT.md` | verification results and known limitations |
 

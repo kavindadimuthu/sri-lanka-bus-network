@@ -20,16 +20,19 @@ CODE_RX = re.compile(r"^\s*([0-9][0-9A-Za-z/\-\. ]*?)\s+(?=[^0-9A-Za-z/\-\. ])(.
 
 def split_code(p):
     if p.get("code"):
+        p["code_rule"] = "header"
         return
     t = p["title_enc"] or ""
     m = CODE_RX.match(t)
     if m:
         p["code"], p["title_enc"] = re.sub(r"\s+", "", m.group(1)).rstrip("."), m.group(2)
+        p["code_rule"] = "title_pattern"
         return
     m = re.match(r"^\s*(\S+)\s+(.*)$", t)
     if not m:
         sys.exit(f"page {p['page']}: no route code in title {t!r}")
     p["code"], p["title_enc"] = m.group(1), m.group(2)
+    p["code_rule"] = "title_first_token"
 
 
 def main():
@@ -42,7 +45,7 @@ def main():
             routes[-1]["pages"].append(p["page"])
             routes[-1]["rows"] += p["rows"]
         else:
-            routes.append({"code": p["code"], "pages": [p["page"]], "title": decode(p["title_enc"] or ""),
+            routes.append({"code": p["code"], "code_rule": p["code_rule"], "pages": [p["page"]], "title": decode(p["title_enc"] or ""),
                            "via": decode(p["via_enc"] or ""), "rows": list(p["rows"])})
     for r in routes:
         r["rows"].sort(key=lambda x: x["stage"])
