@@ -1,7 +1,7 @@
 # Pathfinder LK: web platform
 
 Public site for the Sri Lanka bus network dataset: route finder, route and stop directories, and a contribution
-system. Live: https://lanka-bus-routes.vercel.app
+system. Live: https://pathfinder-lk.vercel.app (the old lanka-bus-routes.vercel.app redirects here)
 
 - **Guests** browse every route and stop and search origin → destination (direct buses and one-change trips; fares
   from the NTC fare scale).
@@ -43,12 +43,12 @@ npm run dev
 
 ## Deploy
 
-The site deploys itself from GitHub through Vercel's Git integration (project `lanka-bus-routes`, Root Directory
+The site deploys itself from GitHub through Vercel's Git integration (project `pathfinder-lk`, Root Directory
 `web`, region `sin1`):
 
 | push to | result |
 |---|---|
-| `main` | production: https://lanka-bus-routes.vercel.app |
+| `main` | production: https://pathfinder-lk.vercel.app |
 | any other branch / pull request | a preview deployment with its own URL (shown on the PR); uses the preview env vars and the same database |
 
 A push only builds when something under `web/` changed (`ignoreCommand` in `vercel.json`); dataset-only commits are
@@ -62,7 +62,7 @@ git add web/public/data && git commit -m "Web data for <version>" && git push   
 ```
 
 **Deploy by hand** (no code change): Vercel dashboard → Deployments → ⋯ → Redeploy, or
-`npx vercel redeploy lanka-bus-routes.vercel.app --target production`. Changing an environment variable needs a
+`npx vercel redeploy pathfinder-lk.vercel.app --target production`. Changing an environment variable needs a
 redeploy to take effect. To deploy the current local code, run `npx --prefix web vercel deploy --prod` from the repository root (the
 project's Root Directory is `web`; the root `.vercelignore` uploads only `web/`, never `cache/` or `.env`).
 
