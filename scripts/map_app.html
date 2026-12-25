@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Sri Lanka inter-provincial bus network · NTC routes & stops</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--soft:#f3f4f6;--hi:#0f766e;--md:#d97706;--lo:#6366f1;--bad:#dc2626;--ok:#16a34a;--top:52px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,"Noto Sans Sinhala",system-ui,sans-serif;color:var(--ink);font-size:15px}
+#map{position:fixed;inset:0;background:#e5e7eb}
+button{font:inherit;color:inherit}
+.si{font-family:"Noto Sans Sinhala",Inter,sans-serif}
+.mut{color:var(--muted);font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;flex:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;height:calc(100dvh - var(--top));background:#fff;border-radius:16px 16px 0 0;
+ box-shadow:0 -4px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;z-index:1000;transition:transform .25s ease;will-change:transform}
+#sheet.drag{transition:none}
+#grab{touch-action:none;flex:none;cursor:grab}
+.handle{width:40px;height:5px;border-radius:3px;background:#d1d5db;margin:8px auto 4px}
+#head{padding:0 14px 8px}
+#body{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:900px){
+ #sheet{top:0;bottom:0;left:0;right:auto;width:420px;height:100%;border-radius:0;transform:none!important;box-shadow:2px 0 12px rgba(0,0,0,.12)}
+ .handle{display:none}#grab{cursor:default;padding-top:10px}
+ #map{left:420px}
+}
+.search{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:0 12px;height:44px}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;outline:none;min-width:0}
+.search .x{border:0;background:none;font-size:20px;color:var(--muted);padding:4px;display:none}
+.tabs{display:flex;gap:5px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;height:38px;padding:0 11px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:13.5px;font-weight:500;white-space:nowrap}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 4px}
+.chip{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:#fff;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.chip.off{opacity:.4;text-decoration:line-through}
+.chip.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+select.chip{appearance:none;-webkit-appearance:none;padding-right:26px;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%236b7280'/></svg>") no-repeat right 10px center}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{padding:11px 14px;border-bottom:1px solid var(--soft);display:flex;gap:10px;align-items:center;min-height:56px;cursor:pointer}
+ul.list li:active{background:#f0fdfa}
+ul.list li .main{flex:1;min-width:0}
+ul.list li .main>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ul.list li .main>div.wrap{white-space:normal}
+ul.list li .side{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.code{font-weight:600}
+.qbar{display:flex;height:5px;border-radius:3px;overflow:hidden;background:var(--soft);margin-top:5px;width:100%}
+.qbar i{display:block;height:100%}
+.more{display:block;width:calc(100% - 28px);margin:12px 14px;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.badge{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:8px;background:var(--soft);color:var(--muted);margin:2px 4px 0 0;white-space:nowrap}
+.badge.warn{background:#fef2f2;color:var(--bad)}
+.badge.ok{background:#ecfdf5;color:var(--hi)}
+.badge.amber{background:#fffbeb;color:#b45309}
+.sec{padding:14px 14px 6px;font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.card{margin:0 14px 10px;border:1px solid var(--line);border-radius:12px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid b{display:block;font-size:17px}
+.grid span{font-size:12px;color:var(--muted)}
+table.kv{width:100%;border-collapse:collapse;font-size:14px}
+table.kv td{padding:7px 0;border-bottom:1px solid var(--soft);vertical-align:top;word-break:break-word}
+table.kv td:first-child{color:var(--muted);width:36%;padding-right:8px}
+table.dt{width:100%;border-collapse:collapse;font-size:13.5px}
+table.dt td,table.dt th{padding:6px 4px;border-bottom:1px solid var(--soft);text-align:right}
+table.dt td:first-child,table.dt th:first-child{text-align:left}
+table.dt th{color:var(--muted);font-weight:500;font-size:12px}
+.row{display:flex;align-items:center;gap:8px}
+.iconbtn{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+.iconbtn:disabled{opacity:.3}
+.ttl{flex:1;min-width:0}
+.ttl .a{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttl .b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.step{display:flex;align-items:center;gap:8px;margin-top:8px;background:var(--soft);border-radius:12px;padding:6px}
+.step .iconbtn{border:0;background:#fff}
+.step .mid{flex:1;min-width:0;text-align:center;cursor:pointer}
+.step .mid div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stg{display:inline-block;min-width:28px;text-align:center;font-size:12px;font-weight:600;color:#fff;border-radius:7px;padding:2px 5px}
+li.sel{background:#f0fdfa;box-shadow:inset 3px 0 0 var(--hi)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.links a{flex:1;min-width:30%;text-align:center;height:40px;line-height:40px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}
+.note{font-size:12px;color:var(--muted);padding:10px 14px 0;line-height:1.45}
+.legend{display:flex;gap:12px;font-size:12.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.mapbtns{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:900;display:flex;flex-direction:column;gap:8px}
+.mapbtns button{width:44px;height:44px;border-radius:12px;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:18px}
+.mapbtns button.on{background:var(--ink);color:#fff}
+.leaflet-control-zoom{display:none}
+@media(min-width:900px){.leaflet-control-zoom{display:block}}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:10px;font-size:13.5px;z-index:2000;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:.94}
+/* review */
+.verdicts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.verdicts button{height:46px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.verdicts button b{font-size:17px}
+.verdicts .v{border-color:#bbf7d0;background:#f0fdf4;color:#166534}
+.verdicts .s{border-color:#fde68a;background:#fffbeb;color:#92400e}
+.verdicts .g{border-color:#bfdbfe;background:#eff6ff;color:#1e40af}
+.rstat{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:8px}
+.rstat.r1{background:#dcfce7;color:#166534}.rstat.r4{background:#e0e7ff;color:#3730a3}.rstat.r2{background:#fef3c7;color:#92400e}.rstat.r3{background:#dbeafe;color:#1e40af}.rstat.p{background:#f3f4f6;color:#374151}
+textarea,.inp{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:16px;margin-top:6px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+label.f{display:block;font-size:13px;color:var(--muted);margin-top:12px}
+.primary{width:100%;height:48px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;margin-top:14px}
+.secondary{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:500;margin-top:8px}
+.secondary.on{background:#eff6ff;border-color:#93c5fd;color:#1e40af}
+.why{font-size:13px;line-height:1.45}
+.why b{font-weight:600}
+.chart{width:100%;height:130px;display:block}
+.swatch{width:14px;height:14px;border-radius:4px;flex:none}
+.pickbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:1500;background:#1e40af;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;display:none;gap:10px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.pickbar button{border:0;background:#fff;color:#1e40af;border-radius:8px;padding:6px 10px;font-weight:600}
+</style></head><body>
+<div id="map"></div>
+<div class="mapbtns">
+ <button id="bFit" title="Whole island">⤢</button>
+ <button id="bStops" title="Show all stops">●</button>
+ <button id="bCorr" title="Corridors">≋</button>
+ <button id="bSat" title="Satellite">🛰</button>
+</div>
+<div class="pickbar" id="pickbar"><span id="pickmsg">Tap a stop on the map</span><button id="pickcancel">Cancel</button></div>
+<div id="sheet"><div id="grab"><div class="handle"></div><div id="head"></div></div><div id="body"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA=__DATA__;
+const {S,R,SEQ,QA,EDGES,QUEUE,SAMPLE,VERSION,TYPES,REASONS}=DATA;
+const I={id:0,lat:1,lon:2,si:3,en:4,cls:5,m:6,nr:7,dist:8,type:9,conf:10,ta:11,ds:12,gn:13,off:14,chk:15,src:16,elev:17,routes:18,term:19,prov:20,rv:21,rvd:22};
+const COL=['#6366f1','#d97706','#0f766e'], CLSN=['low','medium','high'];
+const FITCOL=['#16a34a','#f59e0b','#dc2626'];
+const PAL=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#42d4f4','#f032e6','#9a6324','#800000','#469990','#000075','#808000','#bfef45','#fabed4'];
+const RVN=['','verified','suspect','corrected','fix suggested'], RVI=['','✓','⚠','✔︎','✎'];
+const METHOD={google_place:'Google Maps place',google_geocode:'Google geocode',osm_bus_stop:'OSM bus stop',osm_bus_station:'OSM bus station',
+ osm_feature:'OSM named feature',osm_poi:'OSM point of interest',osm_place:'OSM village / town centre',manual_review:'Manual review',
+ route_interpolated:'Estimated on road (between neighbours)',route_extrapolated:'Estimated on road (beyond last found stop)'};
+const CHK={on_route_road:'on route road',off_road_snapped:'snapped to road',route_order_ok:'order ok',stage_distance_ok:'stage distance ok',
+ stage_distance_outlier:'stage distance outlier',multi_route_agree:'routes agree',located_via_named_poi:'via nearby named place',manual_review:'manually reviewed'};
+const ROUTE_REASONS=['wrong_road','missing_stop','wrong_order','other'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId={};S.forEach(s=>byId[s[0]]=s);
+const RC=Object.keys(R).sort();
+const FAM={};RC.forEach(c=>(FAM[R[c].fam]=FAM[R[c].fam]||[]).push(c));
+const FAMS=Object.keys(FAM).sort();
+const SAMPLESET=new Set(SAMPLE);
+const wide=()=>matchMedia('(min-width:900px)').matches;
+const $=id=>document.getElementById(id);
+const head=$('head'), body=$('body'), sheet=$('sheet');
+function toast(t,ms=1900){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms)}
+const fold=t=>t.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'');
+function hav(a,b){const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742000*Math.asin(Math.sqrt(x))}
+
+/* ---------- map ---------- */
+const rend=L.canvas({tolerance:12,padding:.5});
+const map=L.map('map',{preferCanvas:true,renderer:rend,zoomSnap:.5}).setView([7.75,80.7],7.5);
+const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+const sat=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'}),
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18})]);
+map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+const lineR=L.canvas({padding:.5});
+const base=L.layerGroup().addTo(map), lines={}, RB={};
+for(const c of RC){if(!R[c].g.length)continue;lines[c]=L.polyline(R[c].g,{renderer:lineR,color:'#334155',weight:1.6,opacity:.4,interactive:false}).addTo(base);RB[c]=lines[c].getBounds();}
+const allStops=L.layerGroup(), mk={};
+S.forEach(s=>{const m=L.circleMarker([s[1],s[2]],{radius:4,weight:1,color:'#fff',fillOpacity:.9,fillColor:COL[s[5]]});
+ m.on('click',e=>{L.DomEvent.stop(e);if(pick){pickStop(s[0]);return}go('#stop/'+s[0])});mk[s[0]]=m;});
+let clsOn=[true,true,true], stopsForced=false;
+function refreshAllStops(){allStops.clearLayers();S.forEach(s=>{if(clsOn[s[5]])allStops.addLayer(mk[s[0]])});}
+refreshAllStops();
+function updateStopsVis(){const show=(view.t!=='route'&&view.t!=='fam')&&(stopsForced||pick||map.getZoom()>=10.5);
+ if(show&&!map.hasLayer(allStops))allStops.addTo(map);if(!show&&map.hasLayer(allStops))map.removeLayer(allStops);
+ $('bStops').classList.toggle('on',stopsForced);}
+map.on('zoomend',updateStopsVis);
+$('bStops').onclick=()=>{stopsForced=!stopsForced;updateStopsVis();toast(stopsForced?'Showing all stops':'Stops shown when zoomed in')};
+$('bFit').onclick=()=>{const l=hl||famBounds;if((view.t==='route'||view.t==='fam')&&l)map.fitBounds(l.getBounds?l.getBounds():l,pad());else map.fitBounds([[5.9,79.65],[9.85,81.9]],pad())};
+let satOn=false;$('bSat').onclick=()=>{satOn=!satOn;if(satOn){map.removeLayer(osm);sat.addTo(map)}else{map.removeLayer(sat);osm.addTo(map)}$('bSat').classList.toggle('on',satOn);toast(satOn?'Satellite imagery (Esri)':'Street map')};
+/* corridors: stop-to-stop links used by 2+ route families */
+const corr=L.layerGroup();let corrOn=false;
+function corrStyle(n){return n>=12?{color:'#7f1d1d',weight:7}:n>=6?{color:'#dc2626',weight:5}:n>=3?{color:'#f97316',weight:3.5}:{color:'#facc15',weight:2.2}}
+function buildCorr(){if(corr.getLayers().length)return;EDGES.sort((a,b)=>a[2]-b[2]).forEach(([a,b,n])=>{const A=byId[a],B=byId[b];if(!A||!B)return;
+ corr.addLayer(L.polyline([[A[1],A[2]],[B[1],B[2]]],{renderer:lineR,...corrStyle(n),opacity:.85,interactive:false}))});}
+$('bCorr').onclick=()=>{corrOn=!corrOn;if(corrOn){buildCorr();corr.addTo(map);base.eachLayer(l=>l.setStyle({opacity:.12}))}else{map.removeLayer(corr);if(view.t==='home'||view.t==='stop')base.eachLayer(l=>l.setStyle({opacity:.4}))}
+ $('bCorr').classList.toggle('on',corrOn);toast(corrOn?'Corridors: yellow 2 · orange 3–5 · red 6–11 · dark red 12+ route families':'Corridors off',3200)};
+const routeLayer=L.layerGroup().addTo(map), famLayer=L.layerGroup().addTo(map), editLayer=L.layerGroup().addTo(map);
+let hl=null, selRing=null, famBounds=null;
+
+map.on('click',e=>{if(pick||view.t==='route'||view.t==='fam'||view.t==='form')return;const p=map.latLngToLayerPoint(e.latlng),tol=map.getZoom()<10?9:14,hits=[];
+ const bb=L.latLngBounds(map.layerPointToLatLng(p.subtract([tol,tol])),map.layerPointToLatLng(p.add([tol,tol])));
+ for(const c of RC){if(!RB[c]||!RB[c].intersects(bb))continue;const g=R[c].g;let best=1e9,prev=map.latLngToLayerPoint(g[0]);
+  for(let i=1;i<g.length;i++){const q=map.latLngToLayerPoint(g[i]);const d=L.LineUtil.pointToSegmentDistance(p,prev,q);if(d<best)best=d;prev=q;}
+  if(best<tol)hits.push([best,c]);}
+ if(!hits.length){toast('No route here — tap closer to a line');return;}
+ hits.sort((a,b)=>a[0]-b[0]);if(hits.length===1){go(rh(hits[0][1]));return;}
+ hereList=hits.map(h=>h[1]);go('#here');});
+let hereList=[];
+
+/* ---------- bottom sheet ---------- */
+const PEEK=150;let snap='half';
+function sheetH(){return sheet.getBoundingClientRect().height}
+function visH(st=snap){if(wide())return 0;const H=sheetH();return st==='peek'?PEEK:st==='half'?Math.round(innerHeight*.48):H}
+function setSnap(st){snap=st;if(wide()){sheet.style.transform='';return}sheet.style.transform=`translateY(${sheetH()-visH(st)}px)`;}
+function pad(){return wide()?{paddingTopLeft:[440,30],paddingBottomRight:[30,30]}:{paddingTopLeft:[24,24],paddingBottomRight:[60,visH()+16]}}
+function centerOn(ll,z){z=z??map.getZoom();let pt=map.project(ll,z);
+ if(wide())pt=pt.subtract([210,0]);else pt=pt.add([0,visH()/2]);map.setView(map.unproject(pt,z),z);}
+(function(){const g=$('grab');let y0=null,t0=0,b0=0,moved=false;
+ g.addEventListener('pointerdown',e=>{if(wide()||e.target.closest('input,select,button,a,textarea,.mid'))return;y0=e.clientY;t0=Date.now();moved=false;b0=sheetH()-visH();});
+ g.addEventListener('pointermove',e=>{if(y0==null)return;const dy=e.clientY-y0;
+  if(!moved){if(Math.abs(dy)<6)return;moved=true;sheet.classList.add('drag');try{g.setPointerCapture(e.pointerId)}catch(_){}}
+  sheet.style.transform=`translateY(${Math.max(0,Math.min(sheetH()-PEEK+30,b0+dy))}px)`});
+ const end=e=>{if(y0==null)return;sheet.classList.remove('drag');const dy=e.clientY-y0,v=dy/Math.max(1,Date.now()-t0);y0=null;
+  if(!moved){setSnap(snap==='peek'?'half':snap==='half'?'full':'half');return}
+  const order=['full','half','peek'];let i=order.indexOf(snap);
+  if(v>.45||dy>120)i=Math.min(2,i+(dy>innerHeight*.45?2:1));else if(v<-.45||dy<-120)i=Math.max(0,i-(dy<-innerHeight*.45?2:1));
+  setSnap(order[i]);};
+ g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);})();
+addEventListener('resize',()=>setSnap(snap));
+
+/* ---------- navigation ---------- */
+let view={t:'home'}, tab='R', sortBy='code', q='', rtab='queue';
+let depth=0,mine=false;
+const rh=(c,j)=>'#route/'+encodeURIComponent(c)+(j!=null?'/'+j:'');
+function go(h){if(location.hash===h){route();return}depth++;mine=true;location.hash=h;}
+function back(){if(depth>0){depth--;mine=true;history.back()}else{history.replaceState(null,'',location.pathname);route()}}
+addEventListener('hashchange',()=>{if(!mine)depth=Math.max(0,depth-1);mine=false;route()});
+function route(){cancelPick();clearEdit();const [t,a,b]=location.hash.slice(1).split('/').map(x=>decodeURIComponent(x));
+ if(t==='route'&&R[a])openRoute(a,b!=null&&b!==''?+b:null);else if(t==='stop'&&byId[a])openStop(a);else if(t==='fam'&&FAM[a])openFam(a);
+ else if(t==='here'&&hereList.length)openHere();else if(t==='tab'&&a){tab=a;if(b)rtab=b;openHome()}else openHome();}
+
+/* ---------- helpers ---------- */
+function qbar(qq){return `<div class="qbar"><i style="width:${qq[0]*100}%;background:${COL[2]}"></i><i style="width:${qq[1]*100}%;background:${COL[1]}"></i><i style="width:${qq[2]*100}%;background:${COL[0]}"></i></div>`}
+function rvBadge(st,pending){if(pending)return '<span class="rstat p">⏳ not sent</span>';return st?`<span class="rstat r${st}">${RVI[st]} ${RVN[st]}</span>`:''}
+function routeLi(c,extra=''){const r=R[c];const st=rvOf('route',c);return `<li data-r="${c}"><div class="main"><div><span class="code">${c}</span> ${esc(r.o)} – ${esc(r.d)} ${st?RVI[st]:''}</div><div class="si mut">${esc(r.os)} – ${esc(r.ds)}</div>${extra}${qbar(r.q)}</div><div class="side">${r.km!=null?Math.round(r.km)+' km':''}<div class="mut">${r.n} stops</div></div></li>`}
+function stopLi(s,side){const st=rvOf('stop',s[0]);return `<li data-s="${s[0]}"><span class="dot" style="background:${COL[s[5]]}"></span><div class="main"><div class="si">${esc(s[3])} ${st?RVI[st]:''}</div><div class="mut">${esc(s[4])}${s[8]?' · '+esc(s[8]):''}</div></div><div class="side">${side??s[7]+'<div class="mut">routes</div>'}</div></li>`}
+function bindList(el){el.querySelectorAll('[data-r]').forEach(li=>li.onclick=()=>go(rh(li.dataset.r)));
+ el.querySelectorAll('[data-s]').forEach(li=>li.onclick=()=>go('#stop/'+li.dataset.s));
+ el.querySelectorAll('[data-f]').forEach(li=>li.onclick=()=>go('#fam/'+li.dataset.f));
+ el.querySelectorAll('[data-rs]').forEach(li=>li.onclick=()=>{const [c,i]=li.dataset.rs.split('|');go(rh(c,i))});}
+function clearRoute(){routeLayer.clearLayers();famLayer.clearLayers();hl=null;selRing=null;famBounds=null;
+ for(const c in lines)lines[c].setStyle({opacity:corrOn?.12:.4,weight:1.6,color:'#334155'});}
+function stageIndex(c,stage){return (SEQ[c]||[]).findIndex(x=>x[0]===+stage)}
+function pct(a,b){return Math.round(100*a/Math.max(b,1))+'%'}
+
+/* ---------- review state ---------- */
+const RV={on:false,reviews:[],latest:{},pending:JSON.parse(localStorage.getItem('rvPending')||'[]'),who:localStorage.getItem('rvWho')||'',cursor:null};
+function rebuildLatest(){RV.latest={};const all=RV.reviews.concat(RV.pending.map(p=>({...p,_pending:true})));
+ all.forEach(r=>{(RV.latest[r.target_type+':'+r.target_id]=RV.latest[r.target_type+':'+r.target_id]||[]).push(r)});}
+function verdictCode(r){if(r.verdict==='verified')return 1;if(r.resolution==='accepted')return r.verdict==='suggest'?3:0;if(r.resolution==='rejected')return 0;return r.verdict==='suspect'?2:4}
+function rvOf(tt,id){const l=RV.latest[tt+':'+id];if(l&&l.length){const v=verdictCode(l[l.length-1]);if(v)return v}
+ if(tt==='stop'&&byId[id])return byId[id][21]||0;if(tt==='route'&&R[id])return R[id].rv||0;
+ if(tt==='route_stop'){const [c,st]=id.split('|');const row=(SEQ[c]||[]).find(x=>x[0]===+st);return row?row[7]:0}return 0}
+function hasLive(tt,id){return !!(RV.latest[tt+':'+id]||[]).length}
+function isPending(tt,id){return (RV.latest[tt+':'+id]||[]).some(r=>r._pending)}
+async function rvInit(){try{const r=await fetch('api/status',{cache:'no-store'});if(!r.ok)throw 0;const s=await r.json();if(!s.review_server)throw 0;RV.on=true;
+  RV.reviews=await (await fetch('api/reviews',{cache:'no-store'})).json();rebuildLatest();flushPending();if(view.t==='home')renderHome();}catch(e){RV.on=false}}
+async function sendReview(rec){rec={...rec,reviewer:RV.who||'anonymous'};
+ try{const r=await fetch('api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});
+  const j=await r.json();if(!r.ok){toast('Not saved: '+(j.error||r.status),3500);return false}
+  RV.reviews.push(j);rebuildLatest();toast(`Saved ${j.review_id} · ${rec.verdict}`);return true;}
+ catch(e){RV.pending.push(rec);localStorage.setItem('rvPending',JSON.stringify(RV.pending));rebuildLatest();toast('No connection — saved on this phone, will send later',3000);return true}}
+async function flushPending(){if(!RV.pending.length)return;const left=[];
+ for(const rec of RV.pending){try{const r=await fetch('api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});
+  if(r.ok)RV.reviews.push(await r.json());else if(r.status>=500)left.push(rec);}catch(e){left.push(rec)}}
+ RV.pending=left;localStorage.setItem('rvPending',JSON.stringify(left));rebuildLatest();}
+setInterval(flushPending,20000);addEventListener('online',flushPending);
+function snapOf(sid){const s=byId[sid];return s?{snap_lat:s[1],snap_lon:s[2],snap_name_si:s[3],snap_name_en:s[4],snap_stop_type:s[9],snap_stop_id:s[0]}:{}}
+function stopOfRS(id){const [c,st]=id.split('|');const row=(SEQ[c]||[]).find(x=>x[0]===+st);return row?row[1]:null}
+function verdictBar(tt,id,label){if(!RV.on)return '';const st=rvOf(tt,id);
+ return `<div class="card" style="margin-top:4px"><div class="row" style="justify-content:space-between"><b style="font-size:14px">${label}</b>${rvBadge(st,isPending(tt,id))}</div>
+ <div class="verdicts"><button class="v" data-v="verified" data-tt="${tt}" data-id="${esc(id)}"><b>✓</b>Correct</button><button class="s" data-v="suspect" data-tt="${tt}" data-id="${esc(id)}"><b>⚠</b>Suspect</button>
+ ${tt!=='route'?`<button class="g" data-v="suggest" data-tt="${tt}" data-id="${esc(id)}"><b>✎</b>Fix</button>`:'<button disabled style="opacity:.3"><b>✎</b>Fix</button>'}<button data-v="skip" data-tt="${tt}" data-id="${esc(id)}"><b>»</b>Skip</button></div></div>`}
+function bindVerdicts(el){el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>verdict(b.dataset.v,b.dataset.tt,b.dataset.id))}
+async function verdict(v,tt,id){
+ if(v==='skip'){if(RV.cursor)nextInCursor();else toast('Skipped');return}
+ if(!RV.who){const w=prompt('Your name or handle for the review log (saved on this phone):','');if(w===null)return;RV.who=w.trim()||'anonymous';localStorage.setItem('rvWho',RV.who)}
+ if(v==='verified'){const sid=tt==='stop'?id:tt==='route_stop'?stopOfRS(id):null;
+  const ok=await sendReview({target_type:tt,target_id:id,verdict:'verified',sample:tt==='stop'&&SAMPLESET.has(id)?1:0,...(sid?snapOf(sid):{})});
+  if(ok)afterVerdict(tt,id);return}
+ openForm(v,tt,id);}
+function afterVerdict(tt,id){if(RV.cursor){nextInCursor();return}route()}
+
+/* ---------- home ---------- */
+let homeLimit=150;
+function openHome(){view={t:'home'};clearRoute();updateStopsVis();
+ const ph=tab==='S'?'Stop name (English / සිංහල) or ID':tab==='F'?'Route family number':'Route no., town (English / සිංහල)';
+ head.innerHTML=`<div class="search"><span>🔍</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="${ph}" value="${esc(q)}"><button class="x" id="qx">✕</button></div>
+ <div class="tabs">${[['R','Routes'],['F','Families'],['S','Stops'],['V','Review'],['Q','Quality']].map(([k,l])=>`<button data-t="${k}" class="${tab===k?'on':''}">${l}${k==='V'&&RV.on?' ●':''}</button>`).join('')}</div>`;
+ const qi=$('q'),qx=$('qx');qx.style.display=q?'block':'none';
+ qi.onfocus=()=>{if(snap!=='full')setSnap('full')};
+ qi.oninput=()=>{q=qi.value;qx.style.display=q?'block':'none';homeLimit=150;if((tab==='Q'||tab==='V')&&q){tab='R';openHome();$('q').focus();return}renderHome()};
+ qi.onkeydown=e=>{if(e.key==='Enter')qi.blur()};
+ qx.onclick=()=>{q='';qi.value='';qx.style.display='none';renderHome()};
+ head.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;homeLimit=150;history.replaceState(null,'',tab==='R'?location.pathname:'#tab/'+tab);openHome();if(snap==='peek')setSnap('half')});
+ renderHome();}
+function renderHome(){if(view.t!=='home')return;const t=fold(q.trim());let h='';
+ if(tab==='R'){
+  let list=RC.filter(c=>{if(!t)return true;const r=R[c];return fold(c+' '+r.o+' '+r.d+' '+r.v+' '+r.os+' '+r.ds+' '+r.vs).includes(t)});
+  if(sortBy==='worst')list.sort((a,b)=>R[b].sc-R[a].sc);else if(sortBy==='best')list.sort((a,b)=>R[a].sc-R[b].sc);
+  else if(sortBy==='long')list.sort((a,b)=>(R[b].km||0)-(R[a].km||0));else if(sortBy==='short')list.sort((a,b)=>(R[a].km||0)-(R[b].km||0));
+  h+=`<div class="chips"><select class="chip" id="sort"><option value="code">Sort: route number</option><option value="worst">Sort: needs review first</option><option value="best">Sort: best quality first</option><option value="long">Sort: longest</option><option value="short">Sort: shortest</option></select><span class="chip" style="border:0">${list.length} routes</span></div>`;
+  h+='<ul class="list">'+list.slice(0,homeLimit).map(c=>routeLi(c,sortBy==='worst'&&R[c].iss.length?`<div class="wrap">${R[c].iss.map(x=>`<span class="badge warn">${esc(x)}</span>`).join('')}</div>`:'')).join('')+'</ul>';
+  if(list.length>homeLimit)h+=`<button class="more" id="more">Show more (${list.length-homeLimit} left)</button>`;
+ }else if(tab==='F'){
+  const list=FAMS.filter(f=>!t||fold(f+' '+FAM[f].map(c=>R[c].o+' '+R[c].d+' '+R[c].os+' '+R[c].ds).join(' ')).includes(t));
+  h+=`<div class="note" style="padding-top:8px">A family is a base route number with its variants (e.g. 001, 001-001, 001/245). Open one to see its routes in different colours: variants should share roads and stops.</div><ul class="list">`;
+  h+=list.slice(0,homeLimit).map(f=>{const cs=FAM[f],m=R[f]||R[cs[0]];const bad=cs.filter(c=>R[c].iss.length).length;
+   return `<li data-f="${f}"><div class="main"><div><span class="code">${f}</span> ${esc(m.o)} – ${esc(m.d)}</div><div class="mut">${cs.length} route${cs.length>1?'s':''}${bad?` · <span style="color:var(--bad)">${bad} with issues</span>`:''}</div></div><div class="side">›</div></li>`}).join('')+'</ul>';
+  if(list.length>homeLimit)h+=`<button class="more" id="more">Show more (${list.length-homeLimit} left)</button>`;
+ }else if(tab==='S'){
+  let list=S.filter(s=>clsOn[s[5]]&&(!t||fold(s[3]+' '+s[4]+' '+s[0]+' '+s[8]+' '+s[12]).includes(t)));
+  h+=`<div class="chips">${[2,1,0].map(k=>`<button class="chip ${clsOn[k]?'':'off'}" data-c="${k}"><span class="dot" style="background:${COL[k]}"></span>${CLSN[k]}</button>`).join('')}<span class="chip" style="border:0">${list.length.toLocaleString()} stops</span></div>`;
+  h+='<ul class="list">'+list.slice(0,homeLimit).map(s=>stopLi(s)).join('')+'</ul>';
+  if(list.length>homeLimit)h+=`<button class="more" id="more">Show more (${(list.length-homeLimit).toLocaleString()} left)</button>`;
+ }else if(tab==='V')h+=reviewHome();
+ else h+=qaHtml();
+ body.innerHTML=h;body.scrollTop=0;bindList(body);bindReviewHome();
+ const so=$('sort');if(so){so.value=sortBy;so.onchange=()=>{sortBy=so.value;homeLimit=150;renderHome()}}
+ const mo=$('more');if(mo)mo.onclick=()=>{const y=body.scrollTop;homeLimit+=300;renderHome();body.scrollTop=y};
+ body.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=+b.dataset.c;clsOn[k]=!clsOn[k];refreshAllStops();renderHome()});}
+
+/* ---------- review tab ---------- */
+function queueItems(){return QUEUE.filter(([tt,id])=>!hasLive(tt,id)&&!rvOfBuild(tt,id))}
+function rvOfBuild(tt,id){if(tt==='stop'&&byId[id])return byId[id][21]===1;if(tt==='route'&&R[id])return R[id].rv===1;return false}
+function sampleItems(){return SAMPLE.filter(id=>byId[id])}
+function reviewHome(){
+ if(!RV.on)return `<div class="card" style="margin-top:10px"><b>Review mode is off</b><div class="mut" style="margin-top:6px">Open this map from the review server to review stops: on the computer run <code>python scripts/review_server.py</code>, then open <code>http://&lt;computer address&gt;:8123/network_map.html</code> on a phone in the same Wi-Fi.</div></div>`;
+ const n={verified:0,suspect:0,suggest:0};RV.reviews.forEach(r=>n[r.verdict]=(n[r.verdict]||0)+1);
+ const sdone=SAMPLE.filter(id=>hasLive('stop',id)).length;
+ let h=`<div class="card" style="margin-top:8px"><div class="grid"><div><b style="color:#166534">${n.verified}</b><span>✓ verified</span></div><div><b style="color:#92400e">${n.suspect}</b><span>⚠ suspect</span></div><div><b style="color:#1e40af">${n.suggest}</b><span>✎ fixes</span></div></div>
+  ${RV.pending.length?`<div class="mut" style="margin-top:8px">⏳ ${RV.pending.length} waiting to be sent</div>`:''}
+  <label class="f">Reviewer name (saved on this phone)</label><input class="inp" id="who" value="${esc(RV.who)}" placeholder="name or handle"></div>
+  <div class="chips">${[['queue','Priority list'],['sample',`Random sample ${sdone}/${SAMPLE.length}`],['mine','Reviewed']].map(([k,l])=>`<button class="chip ${rtab===k?'sel':''}" data-rt="${k}">${l}</button>`).join('')}</div>`;
+ if(rtab==='queue'){const it=queueItems();
+  h+=`<div class="note" style="padding-top:2px">Most likely problems first. Tap <b>Start</b> and give a verdict on each; the next item opens automatically.</div>
+  <div style="padding:0 14px"><button class="primary" id="startq" ${it.length?'':'disabled'}>Start (${it.length.toLocaleString()} left)</button></div>
+  <ul class="list">${it.slice(0,homeLimit).map(([tt,id,why,sc],k)=>qItemLi(tt,id,why,k)).join('')}</ul>${it.length>homeLimit?`<button class="more" id="more">Show more</button>`:''}`;}
+ else if(rtab==='sample'){const it=sampleItems();const left=it.filter(id=>!hasLive('stop',id));
+  h+=`<div class="note" style="padding-top:2px">A fixed random sample of ${SAMPLE.length} stops (50 per confidence level). Review all of them to get a measured accuracy figure for the QA report. Check each against satellite / Street View: ✓ if within about 50 m of the real stop, ✎ to drag it to the right place.</div>
+  <div style="padding:0 14px"><button class="primary" id="starts" ${left.length?'':'disabled'}>${left.length?`Continue (${left.length} left)`:'Sample complete'}</button></div>
+  <ul class="list">${it.map((id,k)=>{const s=byId[id];const st=rvOf('stop',id);return `<li data-sk="${k}"><span class="dot" style="background:${COL[s[5]]}"></span><div class="main"><div class="si">${esc(s[3])}</div><div class="mut">${esc(s[4])} · ${CLSN[s[5]]}</div></div><div class="side">${hasLive('stop',id)?rvBadge(st,isPending('stop',id)):'<span class="mut">to do</span>'}</div></li>`}).join('')}</ul>`;}
+ else{const all=RV.reviews.concat(RV.pending.map(p=>({...p,review_id:'⏳',created_utc:''}))).slice().reverse();
+  h+=`<ul class="list">${all.slice(0,300).map(r=>{const v=r.verdict==='verified'?1:r.verdict==='suspect'?2:4;const lbl=targetLabel(r.target_type,r.target_id);const dec=r.resolution?`<div class="mut">${r.resolution==='accepted'?'✔︎ accepted':r.resolution==='rejected'?'✗ rejected':'❓ needs info'}</div>`:'';
+   return `<li data-go="${esc(r.target_type)}|${esc(r.target_id)}"><div class="main"><div>${lbl}</div><div class="mut">${esc(r.review_id)} · ${esc((r.created_utc||'').slice(0,16).replace('T',' '))} · ${esc(r.reviewer||'')}${r.reasons?' · '+esc(r.reasons.split(';').map(x=>REASONS[x]||x).join(', ')):''}</div>${r.note?`<div class="mut wrap">“${esc(r.note)}”</div>`:''}</div><div class="side">${rvBadge(v,r.review_id==='⏳')}${dec}</div></li>`}).join('')||'<li><div class="mut">No reviews yet</div></li>'}</ul>`;}
+ return h;}
+function targetLabel(tt,id){if(tt==='stop'){const s=byId[id];return s?`<span class="si">${esc(s[3])}</span> <span class="mut">${esc(s[4])} · stop ${id}</span>`:esc(id)}
+ if(tt==='route'){const r=R[id];return r?`<span class="code">${id}</span> ${esc(r.o)} – ${esc(r.d)}`:esc(id)}
+ const [c,st]=id.split('|');const sid=stopOfRS(id);const s=byId[sid];return `<span class="code">${esc(c)}</span> stage ${esc(st)} · <span class="si">${s?esc(s[3]):''}</span>`}
+function qItemLi(tt,id,why,k){return `<li data-qk="${k}"><div class="main"><div>${targetLabel(tt,id)}</div><div class="mut wrap">${esc(why)}</div></div><div class="side mut">${tt==='route_stop'?'route stop':tt}</div></li>`}
+function bindReviewHome(){if(!(view.t==='home'&&tab==='V'))return;
+ body.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{rtab=b.dataset.rt;homeLimit=150;history.replaceState(null,'','#tab/V/'+rtab);renderHome()});
+ const w=$('who');if(w)w.onchange=()=>{RV.who=w.value.trim();localStorage.setItem('rvWho',RV.who)};
+ const sq=$('startq');if(sq)sq.onclick=()=>{RV.cursor={list:'queue'};nextInCursor(true)};
+ const ss=$('starts');if(ss)ss.onclick=()=>{RV.cursor={list:'sample'};nextInCursor(true)};
+ body.querySelectorAll('[data-qk]').forEach(li=>li.onclick=()=>{const it=queueItems()[+li.dataset.qk];RV.cursor={list:'queue'};openTarget(it[0],it[1],it[2])});
+ body.querySelectorAll('[data-sk]').forEach(li=>li.onclick=()=>{RV.cursor={list:'sample'};openTarget('stop',sampleItems()[+li.dataset.sk])});
+ body.querySelectorAll('[data-go]').forEach(li=>li.onclick=()=>{const [tt,...rest]=li.dataset.go.split('|');openTarget(tt,rest.join('|'))});}
+let cursorWhy='';
+function openTarget(tt,id,why){cursorWhy=why||'';if(tt==='stop')go('#stop/'+id);else if(tt==='route')go(rh(id));else{const [c,st]=id.split('|');go(rh(c,stageIndex(c,st)))}}
+function nextInCursor(first){const c=RV.cursor;if(!c)return;
+ if(c.list==='queue'){const it=queueItems();if(!it.length){RV.cursor=null;toast('Priority list done 🎉');go('#tab/V');return}openTarget(it[0][0],it[0][1],it[0][2]);}
+ else{const it=sampleItems().filter(id=>!hasLive('stop',id));if(!it.length){RV.cursor=null;toast('Sample complete 🎉');go('#tab/V/sample');return}openTarget('stop',it[0],'random sample');}}
+function cursorBanner(){if(!RV.cursor)return '';const left=RV.cursor.list==='queue'?queueItems().length:sampleItems().filter(id=>!hasLive('stop',id)).length;
+ return `<div class="card" style="margin-top:4px;background:#f8fafc"><div class="row" style="justify-content:space-between"><b style="font-size:13px">${RV.cursor.list==='queue'?'Priority list':'Random sample'} · ${left} left</b><button class="chip" id="stopcur">Stop</button></div>${cursorWhy?`<div class="mut wrap" style="margin-top:4px">Why: ${esc(cursorWhy)}</div>`:''}</div>`}
+function bindCursor(){const b=$('stopcur');if(b)b.onclick=()=>{RV.cursor=null;toast('Stopped');go('#tab/V')}}
+
+/* ---------- quality tab ---------- */
+function qaHtml(){const sc=QA.stopcls,ns=S.length,rc=QA.rowcls;
+ const issues=RC.filter(c=>R[c].iss.length).sort((a,b)=>R[b].sc-R[a].sc);
+ return `<div class="sec">Overview</div><div class="card"><div class="grid">
+  <div><b>${RC.length}</b><span>routes</span></div><div><b>${ns.toLocaleString()}</b><span>stops</span></div><div><b>${QA.rows.toLocaleString()}</b><span>route-stop rows</span></div></div>
+  <div class="legend"><span><span class="dot" style="background:${COL[2]}"></span> high: found on map, checks pass</span><span><span class="dot" style="background:${COL[1]}"></span> medium: village/town centre or looser match</span><span><span class="dot" style="background:${COL[0]}"></span> low: estimated on the road</span></div></div>
+ <div class="card"><table class="dt"><tr><th></th><th>high</th><th>medium</th><th>low</th></tr>
+  <tr><td>Stops</td>${sc.map(v=>`<td class="num">${v.toLocaleString()}<div class="mut">${pct(v,ns)}</div></td>`).join('')}</tr>
+  <tr><td>Route-stop rows</td>${rc.map(v=>`<td class="num">${v.toLocaleString()}<div class="mut">${pct(v,QA.rows)}</div></td>`).join('')}</tr></table></div>
+ <div class="sec">How stops were located</div><div class="card"><table class="dt">${QA.methods.map(([m,n])=>`<tr><td>${esc(METHOD[m]||m)}</td><td class="num">${n.toLocaleString()}</td><td class="num mut">${pct(n,ns)}</td></tr>`).join('')}</table></div>
+ <div class="sec">Routes to review (${issues.length})</div><ul class="list">${issues.slice(0,80).map(c=>routeLi(c,`<div class="wrap">${R[c].iss.map(x=>`<span class="badge warn">${esc(x)}</span>`).join('')}</div>`)).join('')}</ul>
+ <div class="sec">Stop distance outliers (${QA.flags.length})</div>
+ <ul class="list">${QA.flags.map(([c,st,id,leg])=>{const s=byId[id];return s?`<li data-rs="${c}|${stageIndex(c,st)}"><span class="dot" style="background:${COL[s[5]]}"></span><div class="main"><div class="si">${esc(s[3])}</div><div class="mut">${esc(s[4])} · route ${c} · stage ${st}</div></div><div class="side">${leg!=null?leg.toFixed(1)+' km':''}<div class="mut">from prev.</div></div></li>`:''}).join('')}</ul>
+ <div class="sec">Stops by district (worst first)</div><div class="card"><table class="dt"><tr><th>District</th><th>stops</th><th>high</th><th>low</th></tr>
+  ${QA.dist.map(([d,lo,md,hi])=>{const n=lo+md+hi;return `<tr><td>${esc(d)}</td><td class="num">${n}</td><td class="num">${pct(hi,n)}</td><td class="num" style="color:${lo/n>.5?'var(--bad)':'inherit'}">${pct(lo,n)}</td></tr>`}).join('')}</table></div>
+ <div class="note">Tip: tap a line to open its route(s); tap a dot to open the stop. ≋ shows corridors, 🛰 satellite imagery.</div>`;}
+
+/* ---------- routes here ---------- */
+function openHere(){view={t:'here'};clearRoute();updateStopsVis();
+ head.innerHTML=`<div class="row"><button class="iconbtn" id="bk">←</button><div class="ttl"><div class="a">${hereList.length} routes here</div><div class="b mut">Tap one to open it</div></div></div>`;
+ $('bk').onclick=back;body.innerHTML='<ul class="list">'+hereList.map(c=>routeLi(c)).join('')+'</ul>';body.scrollTop=0;bindList(body);
+ for(const c in lines)lines[c].setStyle(hereList.includes(c)?{opacity:.9,weight:3,color:'#0f766e'}:{opacity:.15});
+ if(snap==='peek')setSnap('half');}
+
+/* ---------- family view ---------- */
+let famOff=new Set();
+function openFam(f){view={t:'fam',f};clearRoute();updateStopsVis();const cs=FAM[f];famOff=new Set();
+ for(const k in lines)lines[k].setStyle({opacity:.1,weight:1.2});
+ head.innerHTML=`<div class="row"><button class="iconbtn" id="bk">←</button><div class="ttl"><div class="a">Family ${f} · ${cs.length} route${cs.length>1?'s':''}</div><div class="b mut">Tap a colour to hide/show · tap a name to open</div></div></div>`;
+ $('bk').onclick=back;
+ // same name but different stop ids within the family (variants disagree)
+ const nm={};cs.forEach(c=>(SEQ[c]||[]).forEach(r=>{const s=byId[r[1]];if(!s)return;(nm[s[3]]=nm[s[3]]||new Map()).set(s[0],(nm[s[3]].get(s[0])||[]).concat(c))}));
+ const dis=Object.entries(nm).filter(([n,m])=>m.size>1).map(([n,m])=>{const ids=[...m.keys()];let d=0;for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)d=Math.max(d,hav([byId[ids[i]][1],byId[ids[i]][2]],[byId[ids[j]][1],byId[ids[j]][2]]));return [n,m,d]}).filter(x=>x[2]<5000).sort((a,b)=>a[2]-b[2]);
+ body.innerHTML=`<ul class="list">${cs.map((c,k)=>`<li data-fr="${c}"><span class="swatch" data-sw="${c}" style="background:${PAL[k%PAL.length]}"></span><div class="main"><div><span class="code">${c}</span> ${esc(R[c].o)} – ${esc(R[c].d)}</div><div class="mut">${R[c].n} stops · ${R[c].km!=null?Math.round(R[c].km)+' km':''}${R[c].iss.length?' · <span style="color:var(--bad)">'+esc(R[c].iss[0])+'</span>':''}</div></div><div class="side">›</div></li>`).join('')}</ul>
+  <div class="sec">Same name, different stops in this family (${dis.length})</div>
+  <div class="note" style="padding-top:0">Variants usually share stops. The same name as two stops close together may be a duplicate or one misplaced stop.</div>
+  <ul class="list">${dis.slice(0,60).map(([n,m,d])=>`<li><div class="main"><div class="si">${esc(n)}</div><div class="mut wrap">${[...m.entries()].map(([id,rs])=>`<a href="#stop/${id}">${id}</a> (${rs.length} route${rs.length>1?'s':''})`).join(' · ')}</div></div><div class="side">${Math.round(d)} m</div></li>`).join('')||'<li><div class="mut">None — variants agree.</div></li>'}</ul>`;
+ body.scrollTop=0;
+ body.querySelectorAll('[data-fr]').forEach(li=>li.onclick=e=>{const c=li.dataset.fr;if(e.target.dataset.sw){famOff.has(c)?famOff.delete(c):famOff.add(c);e.target.style.opacity=famOff.has(c)?.25:1;drawFam(f);return}go(rh(c))});
+ drawFam(f,true);if(snap==='peek')setSnap('half');}
+function drawFam(f,fit){famLayer.clearLayers();const cs=FAM[f];let b=null;
+ cs.forEach((c,k)=>{if(famOff.has(c)||!R[c].g.length)return;const col=PAL[k%PAL.length];const l=L.polyline(R[c].g,{renderer:lineR,color:col,weight:5-Math.min(3,k*.4),opacity:.75,interactive:false}).addTo(famLayer);
+  b=b?b.extend(l.getBounds()):l.getBounds();
+  (SEQ[c]||[]).forEach(r=>{const s=byId[r[1]];if(!s)return;const m=L.circleMarker([s[1],s[2]],{radius:5,weight:2,color:col,fillColor:'#fff',fillOpacity:1}).addTo(famLayer);m.on('click',e=>{L.DomEvent.stop(e);go('#stop/'+s[0])})})});
+ famBounds=b;if(fit&&b)map.fitBounds(b,pad());}
+
+/* ---------- route detail ---------- */
+let curR=null, curI=null;
+function openRoute(c,i){const r=R[c],rows=SEQ[c]||[];const fresh=!(view.t==='route'&&curR===c);view={t:'route'};
+ if(fresh){curR=c;clearRoute();updateStopsVis();
+  for(const k in lines)lines[k].setStyle({opacity:k===c?0:.12,weight:1.2});
+  if(r.g.length)hl=L.polyline(r.g,{renderer:lineR,color:'#0f766e',weight:6,opacity:.55,interactive:false}).addTo(routeLayer);
+  // stage chain: straight links coloured by whether the distance fits the fare stages
+  for(let j=1;j<rows.length;j++){const a=byId[rows[j-1][1]],b=byId[rows[j][1]];if(!a||!b||rows[j][6]<0)continue;
+   L.polyline([[a[1],a[2]],[b[1],b[2]]],{renderer:lineR,color:FITCOL[rows[j][6]],weight:rows[j][6]?4:2.5,opacity:.9,dashArray:rows[j][6]?null:'4 4',interactive:false}).addTo(routeLayer);}
+  rows.forEach((row,j)=>{const s=byId[row[1]];if(!s)return;
+   const m=L.circleMarker([s[1],s[2]],{radius:7,weight:2,color:'#fff',fillOpacity:1,fillColor:COL[s[5]]}).addTo(routeLayer);
+   m.on('click',e=>{L.DomEvent.stop(e);if(pick){pickStop(s[0]);return}history.replaceState(null,'',rh(c,j));openRoute(c,j)});});
+  renderRouteBody(c);
+  if(i==null){if(snap==='full')setSnap('half');if(hl)map.fitBounds(hl.getBounds(),pad());}}
+ curI=(i!=null&&rows[i])?i:null;renderRouteHead(c);selectRow(c,curI,i!=null);}
+function renderRouteHead(c){const r=R[c],rows=SEQ[c]||[];let h=`<div class="row"><button class="iconbtn" id="bk">←</button><div class="ttl"><div class="a">${c} · ${esc(r.o)} – ${esc(r.d)}</div><div class="b si mut">${esc(r.os)} – ${esc(r.ds)}</div></div></div>`;
+ if(curI!=null){const [st,id,fare,km,leg,fl,fit]=rows[curI];const s=byId[id];
+  h+=`<div class="step"><button class="iconbtn" id="pv" ${curI<=0?'disabled':''}>◀</button><div class="mid" id="sd"><div><span class="stg" style="background:${COL[s[5]]}">${st}</span> <span class="si" style="font-weight:600">${esc(s[3])}</span> ${rvOf('route_stop',c+'|'+st)?RVI[rvOf('route_stop',c+'|'+st)]:''}</div><div class="mut">${esc(s[4])} · Rs.${fare.toLocaleString()} · ${km!=null?km.toFixed(1)+' km':''}${fit>0?` · <span style="color:${FITCOL[fit]}">●</span>`:''} ›</div></div><button class="iconbtn" id="nx" ${curI>=rows.length-1?'disabled':''}>▶</button></div>`;}
+ else h+=`<div class="step"><button class="iconbtn" id="nx">▶</button><div class="mid" id="st0"><div style="font-weight:500">Walk through stops</div><div class="mut">${rows.length} stops · ${r.km!=null?Math.round(r.km)+' km':''} · Rs.${r.f.toLocaleString()}</div></div></div>`;
+ head.innerHTML=h;$('bk').onclick=()=>{if(RV.cursor){RV.cursor=null}back()};
+ const nx=$('nx'),pv=$('pv'),sd=$('sd'),s0=$('st0');
+ if(nx)nx.onclick=()=>{const j=curI==null?0:curI+1;history.replaceState(null,'',rh(c,j));openRoute(c,j)};
+ if(pv)pv.onclick=()=>{history.replaceState(null,'',rh(c,curI-1));openRoute(c,curI-1)};
+ if(s0)s0.onclick=()=>{history.replaceState(null,'',rh(c,0));openRoute(c,0)};
+ if(sd)sd.onclick=()=>go('#stop/'+rows[curI][1]);}
+function chartSvg(c){const rows=SEQ[c]||[];const r=R[c];if(!rows.length)return '';
+ const pts=[];let est=0,prev=null;rows.forEach((row,j)=>{const s=byId[row[1]];if(!s)return;let y=row[3];
+  if(y==null){if(prev){est+=hav([prev[1],prev[2]],[s[1],s[2]])/1000*1.3}y=est}else est=y;prev=s;pts.push([row[0],y,s[5],j,row[3]==null])});
+ const mx=Math.max(1,r.ms),my=Math.max(1,...pts.map(p=>p[1]),r.km||0),W=360,H=130,L_=30,B=18;
+ const X=v=>L_+(W-L_-6)*v/mx,Y=v=>H-B-(H-B-8)*v/my;
+ let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx*2)}" stroke="#d1d5db" stroke-dasharray="4 3"/>
+  <text x="2" y="12" font-size="10" fill="#6b7280">${Math.round(my)} km</text><text x="${W-60}" y="${H-4}" font-size="10" fill="#6b7280">stage ${mx}</text>
+  <polyline fill="none" stroke="#94a3b8" stroke-width="1.2" points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
+ pts.forEach(p=>{s+=`<circle data-ci="${p[3]}" cx="${X(p[0])}" cy="${Y(p[1])}" r="${p[4]?2.5:3.2}" fill="${COL[p[2]]}" ${p[4]?'fill-opacity=".5"':''}/>`});
+ return s+'</svg>';}
+function renderRouteBody(c){const r=R[c],rows=SEQ[c]||[];
+ let h=cursorBanner()+'<div id="rsv"></div>'+verdictBar('route',c,'Review this whole route')+`<div class="card" style="margin-top:4px"><div class="grid">
+   <div><b>${r.km!=null?r.km.toFixed(0):'–'}</b><span>km by road</span></div><div><b>${r.n}</b><span>stops (${r.ms} stages)</span></div><div><b>Rs.${r.f.toLocaleString()}</b><span>full fare</span></div>
+   <div><b style="color:${r.kps&&(r.kps<1.5||r.kps>2.6)?'var(--bad)':'inherit'}">${r.kps??'–'}</b><span>km / stage</span></div>
+   <div><b>${Math.round(r.q[0]*100)}%</b><span>high-conf. stops</span></div><div><b style="color:${r.nb?'var(--bad)':'inherit'}">${r.nb}</b><span>red links</span></div></div>${qbar(r.q)}
+   ${r.iss.length?`<div style="margin-top:8px">${r.iss.map(x=>`<span class="badge warn">${esc(x)}</span>`).join('')}</div>`:`<div style="margin-top:8px"><span class="badge ok">no route-level issues</span></div>`}</div>
+  <div class="card"><div class="row" style="justify-content:space-between"><b style="font-size:13px">Distance along the route</b><span class="mut">dashed = 2 km per stage</span></div>${chartSvg(c)}
+   <div class="mut">A correct route climbs steadily. A jump or step points at a misplaced stop — tap a dot.</div>
+   <div class="legend"><span><span class="dot" style="background:${FITCOL[0]}"></span> fits stages</span><span><span class="dot" style="background:${FITCOL[1]}"></span> doubtful</span><span><span class="dot" style="background:${FITCOL[2]}"></span> does not fit</span><span>(links on the map)</span></div></div>
+  <div class="card"><table class="kv"><tr><td>Via</td><td>${esc(r.v)||'–'} <span class="si mut">${esc(r.vs)}</span></td></tr><tr><td>Type</td><td>${esc(r.t)} · family <a href="#fam/${esc(r.fam)}">${esc(r.fam)}</a></td></tr>
+   <tr><td>Provinces</td><td>${esc(r.pr)}</td></tr><tr><td>Districts</td><td>${esc(r.dt)}</td></tr><tr><td>Source PDF page</td><td>${esc(r.p)}</td></tr></table></div>
+  <ul class="list" id="rl">`;
+ rows.forEach(([st,id,fare,km,leg,fl,fit],j)=>{const s=byId[id];if(!s)return;const rv=rvOf('route_stop',c+'|'+st)||rvOf('stop',id);
+  h+=`<li data-j="${j}"><span class="stg" style="background:${COL[s[5]]}">${st}</span><div class="main"><div class="si">${esc(s[3])} ${rv?RVI[rv]:''}</div><div class="mut">${esc(s[4])}${fit===2?' <span class="badge warn">distance does not fit</span>':fit===1?' <span class="badge amber">doubtful distance</span>':''}${fl.includes('source_stage_gap')?' <span class="badge">stage skipped in PDF</span>':''}</div></div><div class="side">Rs.${fare.toLocaleString()}<div class="mut">${km!=null?km.toFixed(1)+' km':''}${leg!=null&&j?' (+'+leg.toFixed(1)+')':''}</div></div></li>`;});
+ h+='</ul><div class="note">Dot colours show how each stop was located; map links show whether distances fit the fare stages.</div>';
+ body.innerHTML=h;body.scrollTop=0;bindVerdicts(body);bindCursor();
+ body.querySelectorAll('[data-j]').forEach(li=>li.onclick=()=>{history.replaceState(null,'',rh(c,li.dataset.j));openRoute(c,+li.dataset.j)});
+ body.querySelectorAll('[data-ci]').forEach(el=>el.addEventListener('click',()=>{const j=+el.dataset.ci;history.replaceState(null,'',rh(c,j));openRoute(c,j)}));}
+function selectRow(c,i,move){const rows=SEQ[c]||[];
+ if(selRing){routeLayer.removeLayer(selRing);selRing=null}
+ body.querySelectorAll('li.sel').forEach(x=>x.classList.remove('sel'));
+ const box=$('rsv');if(box)box.innerHTML='';
+ if(i==null)return;const s=byId[rows[i][1]];const key=c+'|'+rows[i][0];
+ selRing=L.circleMarker([s[1],s[2]],{radius:13,weight:3,color:'#111827',fill:false,interactive:false}).addTo(routeLayer);
+ if(box&&RV.on){box.innerHTML=verdictBar('route_stop',key,`Stage ${rows[i][0]} on this route: <span class="si">${esc(s[3])}</span>`)+'<div id="whyrs"></div>';bindVerdicts(box);loadWhy('rs',key,'whyrs')}
+ const li=body.querySelector(`li[data-j="${i}"]`);if(li)li.classList.add('sel');if(RV.on){body.scrollTop=0}else if(li){if(snap!=='peek'){const b=body.getBoundingClientRect(),l=li.getBoundingClientRect();if(l.top<b.top+60||l.bottom>b.top+Math.min(b.height,visH()-140))body.scrollTop+=l.top-b.top-90;}}
+ if(move){if(!wide()&&snap==='full')setSnap('peek');centerOn([s[1],s[2]],Math.max(map.getZoom(),15));}}
+
+/* ---------- decision log ("why is it here?") ---------- */
+async function loadWhy(kind,key,el){if(!RV.on)return;const box=$(el);if(!box)return;
+ try{const r=await fetch(`api/prov?${kind==='rs'?'rs':'stop'}=${encodeURIComponent(key)}`);if(!r.ok)return;const p=await r.json();if(!$(el))return;
+  let h='<div class="card why"><b>Why is it here?</b><div style="margin-top:6px">';
+  if(kind==='rs'){const D={matched:'matched to a map place',borrowed_from_other_route:'borrowed from the same stop on route '+(p.borrowed_from||'').split('|')[0],estimated_between_neighbours:`estimated on the road between stages ${p.estimated_between_stages}`,estimated_beyond_last_found_stop:'estimated from stage '+p.estimated_from_stage,not_located:'not located'};
+   h+=`<div>• ${esc(D[p.decision]||p.decision)}</div>`;
+   if(p.found_by)h+=`<div>• found by ${esc(p.found_by)}${p.search_query?` — searched “${esc(p.search_query)}”`:''}</div>`;
+   if(p.candidate_name)h+=`<div>• accepted <b>${esc(p.candidate_name)}</b> ${p.candidate_id?`<span class="mut">${esc(p.candidate_id)}</span>`:''}${p.candidate_name_score?` · name match ${(+p.candidate_name_score).toFixed(2)}`:''}${p.candidate_road_offset_m?` · ${p.candidate_road_offset_m} m from road`:''}</div>`;
+   if(p.osm_route_match_name&&p.candidate_layer==='google')h+=`<div>• OpenStreetMap had suggested <b>${esc(p.osm_route_match_name)}</b></div>`;
+   if(+p.n_rejected)h+=`<div>• refused: ${esc(p.rejected_candidates)}</div>`;
+   if(p.stop_representative&&p.is_stop_representative!=='True')h+=`<div>• the stop's position comes from route stop ${esc(p.stop_representative)}${p.dist_to_stop_m?` (${p.dist_to_stop_m} m from this one's own position)`:''}</div>`;}
+  else{h+=`<div>• position from route stop ${esc(p.position_from)} (${esc(p.position_from_reason)})</div><div>• English name: ${esc(p.name_en_source.replace(/_/g,' '))}</div>`;
+   if(p.nearest_same_name_stop)h+=`<div>• nearest stop with the same name: <a href="#stop/${esc(p.nearest_same_name_stop)}">${esc(p.nearest_same_name_stop)}</a>, ${p.nearest_same_name_dist_m} m away</div>`;}
+  box.innerHTML=h+'</div></div>';}catch(e){}}
+
+/* ---------- stop detail ---------- */
+function openStop(id){const s=byId[id];view={t:'stop',id};clearRoute();updateStopsVis();
+ L.circleMarker([s[1],s[2]],{radius:13,weight:3,color:'#111827',fill:false,interactive:false}).addTo(routeLayer);
+ const rids=s[18]?s[18].split(';'):[];
+ head.innerHTML=`<div class="row"><button class="iconbtn" id="bk">←</button><div class="ttl"><div class="a si">${esc(s[3])}</div><div class="b mut">${esc(s[4])}${s[11]?' · '+esc(s[11]):''}</div></div></div>
+  <div class="legend" style="margin-top:6px"><span><span class="dot" style="background:${COL[s[5]]}"></span> ${CLSN[s[5]]} confidence (${s[10]??'–'})</span><span>${esc(METHOD[s[6]]||s[6])}</span>${SAMPLESET.has(id)?'<span class="badge amber">in random sample</span>':''}</div>`;
+ $('bk').onclick=()=>{if(RV.cursor){RV.cursor=null}back()};
+ const chk=(s[15]||'').split(';').filter(Boolean).map(k=>`<span class="badge ${/outlier|snapped/.test(k)?'warn':'ok'}">${esc(CHK[k]||k)}</span>`).join('');
+ body.innerHTML=cursorBanner()+verdictBar('stop',id,'Review this stop')+`<div id="whys"></div><div class="card" style="margin-top:4px"><table class="kv">
+  <tr><td>Stop ID</td><td>${s[0]}${s[19]?' · terminal':''}</td></tr><tr><td>Type</td><td>${esc(s[9])}</td></tr>
+  <tr><td>Located by</td><td>${esc(METHOD[s[6]]||s[6])}${s[16]?`<div class="mut">matched “${esc(s[16])}”</div>`:''}</td></tr>
+  <tr><td>Checks</td><td>${chk||'<span class="mut">none (estimated)</span>'}</td></tr>
+  ${s[14]!=null?`<tr><td>Moved to road</td><td>${s[14]} m</td></tr>`:''}
+  <tr><td>Review</td><td>${rvBadge(rvOf('stop',id),isPending('stop',id))||'<span class="mut">not reviewed</span>'}${s[22]?` <span class="mut">${s[22]}</span>`:''}</td></tr>
+  <tr><td>Area</td><td>${esc(s[13])}${s[13]?', ':''}${esc(s[12])}<div class="mut">${esc(s[8])} · ${esc(s[20])}</div></td></tr>
+  <tr><td>Elevation</td><td>${s[17]!=null?s[17]+' m':'–'}</td></tr><tr><td>Coordinates</td><td class="num">${s[1]}, ${s[2]}</td></tr></table>
+  <div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${s[1]},${s[2]}">Google Maps</a>
+  <a target="_blank" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${s[1]},${s[2]}">Street View</a>
+  <a target="_blank" href="https://www.openstreetmap.org/?mlat=${s[1]}&mlon=${s[2]}#map=18/${s[1]}/${s[2]}">OSM</a></div></div>
+  <div class="sec">Routes using this stop (${rids.length})</div><ul class="list">${rids.filter(c=>R[c]).map(c=>{const j=(SEQ[c]||[]).findIndex(x=>x[1]===id);const row=SEQ[c][j];
+   return `<li data-rs="${c}|${j}"><div class="main"><div><span class="code">${c}</span> ${esc(R[c].o)} – ${esc(R[c].d)}</div><div class="mut">stage ${row?row[0]:'?'} · Rs.${row?row[2].toLocaleString():''}</div></div><div class="side">›</div></li>`}).join('')}</ul>`;
+ body.scrollTop=0;bindList(body);bindVerdicts(body);bindCursor();loadWhy('stop',id,'whys');
+ if(!wide()&&snap==='full')setSnap('half');centerOn([s[1],s[2]],Math.max(map.getZoom(),16));}
+
+/* ---------- verdict forms ---------- */
+let pick=null, editMk=null, form=null;
+function clearEdit(){editLayer.clearLayers();editMk=null}
+function cancelPick(){pick=null;$('pickbar').style.display='none';updateStopsVis()}
+$('pickcancel').onclick=cancelPick;
+function startPick(msg,cb){pick=cb;$('pickmsg').textContent=msg;$('pickbar').style.display='flex';stopsForced||updateStopsVis();setSnap('peek');toast('Tap the stop on the map')}
+function pickStop(id){const cb=pick;cancelPick();if(cb)cb(id);setSnap('half')}
+function openForm(v,tt,id){const sid=tt==='stop'?id:tt==='route_stop'?stopOfRS(id):null;const s=sid?byId[sid]:null;
+ form={v,tt,id,sid,reasons:new Set(),lat:null,lon:null,same:null,separate:false};view={t:'form'};
+ head.innerHTML=`<div class="row"><button class="iconbtn" id="fbk">←</button><div class="ttl"><div class="a">${v==='suspect'?'⚠ Mark as suspect':'✎ Suggest a fix'}</div><div class="b mut">${targetLabel(tt,id)}</div></div></div>`;
+ $('fbk').onclick=()=>{clearEdit();cancelPick();route()};
+ const rs=tt==='route'?ROUTE_REASONS:Object.keys(REASONS).filter(k=>!['wrong_road','missing_stop'].includes(k));
+ let h='<div style="padding:4px 14px 14px">';
+ if(v==='suspect')h+=`<label class="f">What looks wrong? (choose any)</label><div class="chips" style="padding:6px 0">${rs.map(k=>`<button class="chip" data-rs="${k}">${esc(REASONS[k])}</button>`).join('')}</div>`;
+ else{
+  h+=`<button class="secondary" id="fmove">📍 Move the pin to the right place</button><div class="mut" id="fmoveinfo" style="margin-top:4px"></div>`;
+  if(tt==='stop')h+=`<label class="f">Sinhala name</label><input class="inp si" id="fsi" placeholder="${esc(s[3])}">
+   <label class="f">English name</label><input class="inp" id="fen" placeholder="${esc(s[4])}">
+   <label class="f">Tamil name</label><input class="inp" id="fta" placeholder="${esc(s[11]||'')}">
+   <label class="f">Stop type</label><select class="inp" id="ftype"><option value="">${esc(s[9])} (unchanged)</option>${TYPES.filter(t=>t!==s[9]).map(t=>`<option>${esc(t)}</option>`).join('')}</select>`;
+  h+=`<button class="secondary" id="fsame">🔗 ${tt==='stop'?'This is the same stop as…':'This route stop is really the stop…'}</button><div class="mut" id="fsameinfo" style="margin-top:4px"></div>`;
+  if(tt==='stop')h+=`<label class="row" style="margin-top:12px;gap:10px;font-size:14px"><input type="checkbox" id="fsep" style="width:20px;height:20px"> Two or more different places were merged into this stop (say which in the note)</label>`;
+  h+=`<label class="f">Reason (optional)</label><div class="chips" style="padding:6px 0">${rs.map(k=>`<button class="chip" data-rs="${k}">${esc(REASONS[k])}</button>`).join('')}</div>`;}
+ h+=`<label class="f">Note ${v==='suspect'?'(what you saw, why you doubt it)':'(how you know, source)'}</label><textarea id="fnote" placeholder="e.g. bus stand is on the other side of the junction, see Street View"></textarea>
+  <button class="primary" id="fsend">${v==='suspect'?'Save as suspect':'Save suggestion'}</button><div class="note" style="padding:8px 0 0">Nothing in the dataset changes now. ${v==='suspect'?'It is looked into at the next release.':'The fix is checked and applied at the next release if accepted.'}</div></div>`;
+ body.innerHTML=h;body.scrollTop=0;if(snap==='peek')setSnap('half');
+ body.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const k=b.dataset.rs;form.reasons.has(k)?form.reasons.delete(k):form.reasons.add(k);b.classList.toggle('sel')});
+ const fm=$('fmove');if(fm)fm.onclick=()=>{if(editMk){clearEdit();form.lat=form.lon=null;fm.classList.remove('on');$('fmoveinfo').textContent='';return}
+  const st=s||{1:map.getCenter().lat,2:map.getCenter().lng};editMk=L.marker([st[1],st[2]],{draggable:true,autoPan:true}).addTo(editLayer);fm.classList.add('on');
+  const upd=()=>{const ll=editMk.getLatLng();form.lat=+ll.lat.toFixed(6);form.lon=+ll.lng.toFixed(6);$('fmoveinfo').textContent=`New position ${form.lat}, ${form.lon} · moved ${Math.round(hav([st[1],st[2]],[ll.lat,ll.lng]))} m`};
+  editMk.on('dragend',upd);map.on('click',function mv(e){if(!editMk){map.off('click',mv);return}editMk.setLatLng(e.latlng);upd()});
+  $('fmoveinfo').textContent='Drag the pin, or tap the map where the stop really is (try 🛰 satellite).';setSnap('peek');centerOn([st[1],st[2]],Math.max(map.getZoom(),17));};
+ const fs=$('fsame');if(fs)fs.onclick=()=>startPick('Tap the stop it is the same as',pid=>{if(pid===sid){toast('That is the same stop');return}form.same=pid;const p=byId[pid];$('fsameinfo').innerHTML=`→ <b class="si">${esc(p[3])}</b> ${esc(p[4])} (${pid}), ${Math.round(hav([s[1],s[2]],[p[1],p[2]]))} m away`;fs.classList.add('on')});
+ const fsep=$('fsep');if(fsep)fsep.onchange=()=>form.separate=fsep.checked;
+ $('fsend').onclick=async()=>{const note=$('fnote').value.trim();
+  const rec={target_type:tt,target_id:id,verdict:v,reasons:[...form.reasons].join(';'),note,sample:tt==='stop'&&SAMPLESET.has(id)?1:0,...(sid?snapOf(sid):{})};
+  if(v==='suspect'){if(!form.reasons.size&&!note){toast('Choose a reason or write a note');return}}
+  else{const g=k=>{const e=$(k);return e?e.value.trim():''};
+   Object.assign(rec,{sug_lat:form.lat??'',sug_lon:form.lon??'',sug_name_si:g('fsi'),sug_name_en:g('fen'),sug_name_ta:g('fta'),sug_stop_type:g('ftype'),sug_same_as:form.same||'',sug_separate:form.separate?1:''});
+   if(!(rec.sug_lat||rec.sug_name_si||rec.sug_name_en||rec.sug_name_ta||rec.sug_stop_type||rec.sug_same_as||rec.sug_separate)){toast('Change at least one thing (pin, name, type, same stop…)');return}}
+  const ok=await sendReview(rec);if(ok){clearEdit();afterVerdict(tt,id)}};}
+
+/* ---------- start ---------- */
+setSnap('half');route();
+if(!location.hash)map.fitBounds([[5.9,79.65],[9.85,81.9]],pad());
+rvInit();
+</script></body></html>

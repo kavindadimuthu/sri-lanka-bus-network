@@ -121,11 +121,40 @@ stage gap): 35 of 62,614.
 | SKU | requests | free cap |
 |---|---:|---:|
 | directions | 10 | 10,000 |
-| elevation | 142 | 10,000 |
+| elevation | 147 | 10,000 |
 | geocoding | 3,113 | 10,000 |
 | nearby_search_pro | 2,565 | 5,000 |
 | place_details_essentials | 5 | 10,000 |
-| place_details_pro | 1,948 | 0 |
+| place_details_pro | 1,948 | 5,000 |
 | places_textsearch_legacy | 3,874 | 5,000 |
 | places_textsearch_pro | 2,751 | 5,000 |
 | routes_essentials | 5 | 10,000 |
+
+## 7. Manual review
+
+Stops can be reviewed by hand in the map's review mode (`scripts/review_server.py`). Verdicts are kept in
+`review/reviews.csv`; suggested fixes are applied only after a decision in `review/resolutions.csv`.
+
+| | count |
+|---|---:|
+| review records | 0 |
+| verified (✓) | 0 |
+| suspect (⚠) | 0 |
+| suggested fixes (✎) | 0 |
+| still open (no decision) | 0 |
+| stops now `verified` | 0 (0.0%) |
+| stops now `corrected` | 0 |
+| stops now `suspect` | 0 |
+
+### Measured accuracy (random sample)
+
+A fixed random sample of 50 stops per confidence class (`review/sample_2026.07.06-r1.csv`) is checked by hand against
+imagery / Street View. ✓ = within about 50 m of the real stop.
+
+| class | in sample | reviewed | ✓ correct | within 200 m | moved by reviewer | median move (m) | suspect |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| high | 50 | 0 | 0 (0%) | 0 (0%) | 0 | - | 0 |
+| medium | 50 | 0 | 0 (0%) | 0 (0%) | 0 | - | 0 |
+| low | 50 | 0 | 0 (0%) | 0 (0%) | 0 | - | 0 |
+
+0 of 150 sample stops reviewed so far. The overall accuracy figure is given once every class has at least 10 reviewed stops.

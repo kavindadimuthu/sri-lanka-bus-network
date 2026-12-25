@@ -26,10 +26,12 @@
 | loc_n_occurrences | int | number of route-stage rows merged into this stop |
 | loc_spread_m | int | largest distance between the merged occurrences' positions |
 | loc_checks | text | checks passed: on_route_road / off_road_snapped, route_order_ok, stage_distance_ok / stage_distance_outlier, multi_route_agree |
-| loc_review | text | `auto` (no manual review yet) |
+| loc_review | text | same as review_status (kept for compatibility) |
 | loc_updated | date | build date |
 | name_si_source_variants | text | the exact spellings found in the PDF (pipe-separated) |
 | route_ids | text | routes serving the stop (semicolon-separated) |
+| review_status | text | manual review: `verified` (checked by hand, still matches), `corrected` (an accepted fix was applied), `suspect` (an open doubt or suggested fix), `auto` (not reviewed) |
+| last_reviewed | date | latest manual review of this stop |
 
 ### loc_method values
 
@@ -45,6 +47,7 @@
 | route_interpolated | not found on any map; placed on the route's road between the nearest located stops, by fare stage |
 | route_extrapolated | not found; beyond the last located stop of its route - position is a rough estimate |
 | unlocated | no position (route had too few located stops) |
+| manual_review | position set by an accepted manual-review fix (`loc_source_id` = `review:<review_id>`) |
 
 ## route_stops.csv (one row per route and fare stage)
 
@@ -62,6 +65,7 @@
 | lat, lon | stop position |
 | loc_method, loc_confidence | provenance of the position used for this row |
 | flags | `source_stage_gap_N` (PDF skips N stage numbers before this row), `leg_distance_outlier` |
+| review_status | manual review of this route stop (`verified`, `corrected`, `suspect`), empty if none |
 
 ## routes.csv
 
@@ -83,6 +87,7 @@
 | share_high_conf, share_located_from_source, share_interpolated | quality of the route's stop positions |
 | source_pages | PDF page numbers |
 | fare_effective_date | 2026-07-06 |
+| review_status | manual review of the whole route: `verified`, `suspect`, `auto` |
 
 ## fare_scale.csv
 
@@ -90,6 +95,18 @@
 |---|---|
 | stages_travelled | number of fare stages between boarding and alighting |
 | fare_lkr | normal fare (LKR) |
+
+## review/ (manual review, in the repository)
+
+| file | contents |
+|---|---|
+| reviews.csv | every verdict, never edited: review_id, created_utc, reviewer, dataset_version, target_type (`stop`, `route_stop`, `route`), target_id, verdict (`verified`, `suspect`, `suggest`), reasons, note, suggested values (`sug_*`), whether it is part of the random sample, and a snapshot of the data as it was seen (`snap_*`) |
+| resolutions.csv | the decision on each suspect / suggestion: `accepted`, `rejected` or `needs_info`, who, when, why, and optional final values that override the suggestion |
+| sample_<version>.csv | the fixed random sample (50 stops per confidence class) used for the measured accuracy in QA_REPORT.md |
+| triage_report.md | open items with automatic checks and research, prepared for the next release (`scripts/review_triage.py`) |
+
+A verification stops counting when the stop later moves more than 25 m or is renamed. Accepted fixes are applied by
+`build_dataset.py` (positions become `loc_method = manual_review`) and recorded in the decision log (`manual_review`).
 
 ## provenance/ (decision log)
 
@@ -123,6 +140,7 @@ Appearance keys are `route_id|stage`.
 | reestimated_after_borrowing | estimate redone after a neighbour got a borrowed position |
 | stop_representative, is_stop_representative | appearance the stop takes its position from; whether this is it |
 | dist_to_stop_m | distance from this appearance's own position to the final stop position |
+| manual_review | review whose accepted fix moved or reassigned this route stop |
 
 ### provenance/stop_decisions.csv (one row per stop)
 
@@ -131,8 +149,9 @@ Appearance keys are `route_id|stage`.
 | stop_id, name_si, stop_type, core_name_si | the stop and its name without the type word |
 | position_from, position_from_reason | appearance whose position the stop uses (the highest-confidence one) |
 | n_route_appearances, n_merge_links | appearances joined into the stop and links that joined them |
-| name_en, name_en_source | English name and its source: `town_name_table` (fixed table of major towns), `matched_place_name` (name of the matched OSM/Google place), `osm_name_pairs` (OSM objects with both Sinhala and English names), `osm_name_pairs_word_by_word`, `km_post_rule`, `transliterated` |
+| name_en, name_en_source | English name and its source: `town_name_table` (fixed table of major towns), `matched_place_name` (name of the matched OSM/Google place), `osm_name_pairs` (OSM objects with both Sinhala and English names), `osm_name_pairs_word_by_word`, `km_post_rule`, `transliterated`, `manual_review` |
 | nearest_same_name_stop, nearest_same_name_dist_m | closest other stop with the same name that was kept separate (possible duplicate if close) |
+| manual_review, review_status | accepted review fixes applied to this stop, and its review status |
 
 ### provenance/stop_merges.csv (one row per merge link)
 
@@ -144,7 +163,7 @@ connects every appearance of the stop.
 | stop_id | stop the two appearances became |
 | appearance_a, appearance_b | the two route appearances |
 | distance_m | distance between their positions |
-| rule | `both_located_within_500m`, `both_estimated_within_2500m`, `located_and_estimated_within_600m`, `same_source_within_1500m` (same OSM object or Google place) |
+| rule | `both_located_within_500m`, `both_estimated_within_2500m`, `located_and_estimated_within_600m`, `same_source_within_1500m` (same OSM object or Google place), `manual_review_<review_id>` (joined by an accepted review); a rule ending in `(undone by manual review)` means a review later separated the two appearances |
 
 ### provenance/route_decisions.csv (one row per route)
 

@@ -16,6 +16,8 @@ from common import ROOT, WORK, hav, Line, osrm_route, google, BudgetExceeded
 from sinhala_text import parse_stop, romanise, key_si, key_lat, core_en, normalise_si
 from stop_ids import Registry, release_label
 import provenance
+import copy
+import review_lib as RL
 
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(ROOT, "dataset")
@@ -46,7 +48,7 @@ def method_of(o):
 
 
 BASE_CONF = {"google_place": 0.88, "google_geocode": 0.78, "osm_bus_stop": 0.9, "osm_bus_station": 0.92,
-             "osm_feature": 0.82, "osm_poi": 0.84, "osm_place": 0.7}
+             "osm_feature": 0.82, "osm_poi": 0.84, "osm_place": 0.7, "manual_review": 1.0}
 
 
 def confidence(o, m):
@@ -332,10 +334,90 @@ def main():
         rep = occ[rep_idx]
         s = {"members": idx, "rep": rep, "rep_idx": rep_idx}
         stops.append(s)
-    # permanent ids from registry/stop_ids.csv (see stop_ids.py); rows are written in id order
-    stops.sort(key=lambda s: (s["rep"]["name_si"], round(s["rep"].get("pos", (0, 0))[0], 3), round(s["rep"].get("pos", (0, 0))[1], 3)))
-    id_reg = Registry.load()
     release = release_label()
+
+    def stop_sort(s):
+        return (s["rep"]["name_si"], round(s["rep"].get("pos", (0, 0))[0], 3), round(s["rep"].get("pos", (0, 0))[1], 3))
+
+    # 3b. accepted manual-review fixes (review/reviews.csv + review/resolutions.csv, see review_lib.py)
+    fixes = RL.accepted_fixes()
+    fix_log = []
+    if fixes:
+        stops.sort(key=stop_sort)
+        dry_ids, _ = copy.deepcopy(Registry.load()).assign([(s["rep"]["name_si"], s["rep"].get("pos")) for s in stops], release)
+        by_sid = {sid: s for s, sid in zip(stops, dry_ids)}
+        key_idx = {f'{o["route"]}|{o["stage"]}': i for i, o in enumerate(occ)}
+
+        def stop_of(i):
+            return next((s for s in stops if i in s["members"]), None)
+
+        def detach(i):
+            s = stop_of(i)
+            if s is not None:
+                s["members"] = [m for m in s["members"] if m != i]
+                if not s["members"]:
+                    stops.remove(s)
+                s["changed"] = True
+
+        for fx in fixes:
+            rid, tt, tid = fx["review_id"], fx["target_type"], fx["target_id"]
+            pos = (float(fx["sug_lat"]), float(fx["sug_lon"])) if fx.get("sug_lat") and fx.get("sug_lon") else None
+            same = by_sid.get(fx.get("sug_same_as")) if fx.get("sug_same_as") else None
+            if fx.get("sug_same_as") and same is None:
+                fix_log.append({"review_id": rid, "applied": False, "what": f"stop {fx['sug_same_as']} not found"})
+                continue
+            if tt == "route_stop":
+                i = key_idx.get(tid)
+                if i is None:
+                    fix_log.append({"review_id": rid, "applied": False, "what": "route stop not found"}); continue
+                if same is not None:
+                    detach(i)
+                    merge_edges.append((i, same["rep_idx"], round(hav(occ[i]["pos"], occ[same["rep_idx"]]["pos"])) if "pos" in occ[i] else 0,
+                                        f"manual_review_{rid}"))
+                    same["members"].append(i); same["changed"] = True
+                    occ[i]["manual_review"] = rid
+                    fix_log.append({"review_id": rid, "applied": True, "what": f"{tid} assigned to stop {fx['sug_same_as']}"})
+                if pos is not None:
+                    if same is None:
+                        detach(i)
+                        occ[i]["pos"], occ[i]["manual_review"] = pos, rid
+                        occ[i]["method"], occ[i]["conf"] = "manual_review", 1.0
+                        stops.append({"members": [i], "rep": occ[i], "rep_idx": i, "manual_pos": pos, "manual": [rid]})
+                        fix_log.append({"review_id": rid, "applied": True, "what": f"{tid} moved to its own position"})
+                    else:
+                        same["manual_pos"] = pos; same.setdefault("manual", []).append(rid)
+                continue
+            s = by_sid.get(tid)
+            if s is None or s not in stops:
+                fix_log.append({"review_id": rid, "applied": False, "what": f"stop {tid} not found (merged or retired)"}); continue
+            s.setdefault("manual", []).append(rid)
+            if same is not None and same is not s:
+                merge_edges.append((s["rep_idx"], same["rep_idx"], round(hav(s["rep"]["pos"], same["rep"]["pos"])) if "pos" in s["rep"] else 0,
+                                    f"manual_review_{rid}"))
+                same["members"] += s["members"]; same["changed"] = True
+                same.setdefault("manual", []).append(rid)
+                stops.remove(s)
+                fix_log.append({"review_id": rid, "applied": True, "what": f"stop {tid} merged into {fx['sug_same_as']}"})
+                s = same
+            if pos is not None:
+                s["manual_pos"] = pos
+                fix_log.append({"review_id": rid, "applied": True, "what": f"stop {tid} moved"})
+            attrs = {k: fx["sug_" + k] for k in ("name_si", "name_en", "name_ta", "stop_type") if fx.get("sug_" + k)}
+            if attrs:
+                s.setdefault("manual_attr", {}).update(attrs)
+                fix_log.append({"review_id": rid, "applied": True, "what": f"stop {tid}: " + ", ".join(attrs)})
+            if fx.get("sug_separate") and not attrs and pos is None and same is None:
+                fix_log.append({"review_id": rid, "applied": False,
+                                "what": "split needs the appearances to separate: resolve with route-stop fixes"})
+        for s in stops:
+            if s.pop("changed", False):
+                s["rep_idx"] = max(s["members"], key=lambda i: (occ[i]["conf"], occ[i]["method"] in BASE_CONF))
+                s["rep"] = occ[s["rep_idx"]]
+        print(f"review fixes: {sum(f['applied'] for f in fix_log)} applied, {sum(not f['applied'] for f in fix_log)} not applied", file=sys.stderr)
+
+    # permanent ids from registry/stop_ids.csv (see stop_ids.py); rows are written in id order
+    stops.sort(key=stop_sort)
+    id_reg = Registry.load()
     ids, id_report = id_reg.assign([(s["rep"]["name_si"], s["rep"].get("pos")) for s in stops], release)
     for s, sid in zip(stops, ids):
         s["sid"] = sid
@@ -401,6 +483,18 @@ def main():
             "n_routes": len(route_ids), "route_ids": ";".join(route_ids),
             "is_terminal": any(o["stage"] == 0 or o["stage"] == routes[o["route"]]["rows"][-1]["stage"] for o in mem),
         })
+        row = rows[-1]
+        row["_manual"] = s.get("manual", [])
+        if s.get("manual_pos"):
+            mp = s["manual_pos"]
+            row.update(lat=round(mp[0], 6), lon=round(mp[1], 6), loc_method="manual_review", loc_confidence=1.0,
+                       loc_confidence_class="high", loc_checks="manual_review", loc_source_id="review:" + s["manual"][-1],
+                       loc_source_name="", loc_name_match=None, loc_offset_road_m=None,
+                       raw_lat=round(mp[0], 6), raw_lon=round(mp[1], 6))
+        for k, v in (s.get("manual_attr") or {}).items():
+            row[k] = v
+            if k == "name_en":
+                row["_name_en_source"] = "manual_review"
     print("stops", len(rows), file=sys.stderr)
 
     # 5a. admin areas
@@ -520,7 +614,8 @@ def main():
                             "name_si_source": o["name_si_source"], "name_en": st["name_en"], "fare_lkr": o["fare"],
                             "cum_km": round(cum_by_stage[o["stage"]], 2) if o["stage"] in cum_by_stage else None,
                             "leg_km": round(leg, 2) if leg is not None else None,
-                            "loc_method": o["method"], "loc_confidence": o["conf"],
+                            "loc_method": "manual_review" if st["loc_method"] == "manual_review" else o["method"],
+                            "loc_confidence": 1.0 if st["loc_method"] == "manual_review" else o["conf"],
                             "lat": st["lat"], "lon": st["lon"], "flags": ";".join(flags)})
             prev_stage = o["stage"]
             if st.get("province") and st["province"] not in provinces:
@@ -564,10 +659,32 @@ def main():
         for x in r["rows"]:
             scale[x["stage"]] = x["fare"]
 
+    # manual review status (verified / suspect / corrected / auto) for stops, route stops and routes
+    reviews, resolutions = RL.load_reviews(), RL.load_resolutions()
+    current = {r["stop_id"]: {"lat": r["lat"], "lon": r["lon"], "name_si": r["name_si"]} for r in rows}
+    for x in rs_rows:
+        current[f'{x["route_id"]}|{x["stage"]}'] = {"lat": x["lat"], "lon": x["lon"], "name_si": stop_by_id[x["stop_id"]]["name_si"]}
+    status = RL.target_status(reviews, resolutions, current)
+    for r in rows:
+        st = status.get(r["stop_id"], {})
+        r["review_status"] = st.get("review_status", "corrected" if r["_manual"] else "auto")
+        if r["_manual"] and r["review_status"] == "auto":
+            r["review_status"] = "corrected"
+        r["loc_review"] = r["review_status"]
+        r["last_reviewed"] = st.get("last_reviewed", "")
+    for x in rs_rows:
+        x["review_status"] = status.get(f'{x["route_id"]}|{x["stage"]}', {}).get("review_status", "")
+    for r in route_rows:
+        r["review_status"] = status.get(r["route_id"], {}).get("review_status", "auto")
+    stale = [{"target_id": k, "review_ids": v["stale"]} for k, v in status.items() if v["stale"]]
+    json.dump({"fixes": fix_log, "stale_verifications": stale, "n_reviews": len(reviews)},
+              open(os.path.join(WORK, "review_applied.json"), "w"), ensure_ascii=False, indent=1)
+    print(f"reviews: {len(reviews)}, stale verifications: {sum(len(s['review_ids']) for s in stale)}", file=sys.stderr)
+
     # decision log (dataset/provenance/)
     prov = provenance.build(occ, occ_stop, rows, merge_edges, routes, route_rows, shape_info, EXONYM)
     for r in rows:
-        r.pop("_rep", None); r.pop("_name_en_source", None)
+        r.pop("_rep", None); r.pop("_name_en_source", None); r.pop("_manual", None)
     print("provenance", {k: len(v) for k, v in prov.items()}, file=sys.stderr)
     json.dump({"provenance": prov, "stops": rows, "route_stops": rs_rows, "routes": route_rows, "shapes": {k: [[round(a, 6), round(b, 6)] for a, b in v] for k, v in shapes.items()},
                "fare_scale": scale}, open(os.path.join(WORK, "dataset_build.json"), "w"), ensure_ascii=False)

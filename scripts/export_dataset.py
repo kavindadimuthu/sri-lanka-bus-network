@@ -12,14 +12,15 @@ stops, rs, routes, shapes, scale = D["stops"], D["route_stops"], D["routes"], D[
 STOP_COLS = ["stop_id", "name_si", "name_en", "name_ta", "name_ta_source", "stop_type", "lat", "lon", "province", "district", "ds_division",
              "gn_division", "elevation_m", "n_routes", "is_terminal", "loc_method", "loc_confidence", "loc_confidence_class",
              "loc_source_id", "loc_source_name", "loc_name_match", "raw_lat", "raw_lon", "loc_offset_road_m",
-             "loc_n_occurrences", "loc_spread_m", "loc_checks", "loc_review", "loc_updated", "name_si_source_variants", "route_ids"]
+             "loc_n_occurrences", "loc_spread_m", "loc_checks", "loc_review", "loc_updated", "name_si_source_variants", "route_ids",
+             "review_status", "last_reviewed"]
 RS_COLS = ["route_id", "stage", "stop_id", "name_si", "name_si_source", "name_en", "fare_lkr", "cum_km", "leg_km",
-           "lat", "lon", "loc_method", "loc_confidence", "flags"]
+           "lat", "lon", "loc_method", "loc_confidence", "flags", "review_status"]
 ROUTE_COLS = ["route_id", "route_base", "route_type", "component_routes", "origin_si", "destination_si", "origin_en",
               "destination_en", "via_si", "via_en", "first_stop_id", "last_stop_id", "n_stops_listed", "max_stage",
               "source_stage_gaps", "full_fare_lkr", "length_km", "km_per_stage", "provinces", "districts", "n_provinces",
               "n_districts", "share_high_conf", "share_located_from_source", "share_interpolated", "source_pages",
-              "fare_effective_date"]
+              "fare_effective_date", "review_status"]
 
 
 def write_csv(name, rows, cols):

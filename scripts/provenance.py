@@ -127,12 +127,16 @@ def build(occ, occ_stop, rows, merge_edges, routes, route_rows, shape_info, exon
             "stop_representative": _key(occ[rep_i]) if rep_i is not None else "",
             "is_stop_representative": rep_i == i,
             "dist_to_stop_m": round(hav(o["pos"], (st["lat"], st["lon"]))) if "pos" in o and st.get("lat") is not None else None,
+            "manual_review": o.get("manual_review", ""),
         })
 
     # ---- merges
-    merges = [{"stop_id": occ_stop.get(a, ""), "appearance_a": _key(occ[a]), "appearance_b": _key(occ[b]),
-               "distance_m": d, "rule": rule} for a, b, d, rule in merge_edges]
-    n_merge = collections.Counter(m["stop_id"] for m in merges)
+    merges = []
+    for a, b, d, rule in merge_edges:
+        sa, sb = occ_stop.get(a, ""), occ_stop.get(b, "")
+        merges.append({"stop_id": sa if sa == sb else f"{sa}/{sb}", "appearance_a": _key(occ[a]), "appearance_b": _key(occ[b]),
+                       "distance_m": d, "rule": rule if sa == sb else rule + " (undone by manual review)"})
+    n_merge = collections.Counter(m["stop_id"] for m in merges if "undone" not in m["rule"])
 
     # ---- stop decisions (+ nearest same-name stop kept separate)
     by_name = collections.defaultdict(list)
@@ -166,6 +170,7 @@ def build(occ, occ_stop, rows, merge_edges, routes, route_rows, shape_info, exon
             "n_route_appearances": r["loc_n_occurrences"], "n_merge_links": n_merge.get(r["stop_id"], 0),
             "name_en": r["name_en"], "name_en_source": r["_name_en_source"],
             "nearest_same_name_stop": nb[1] if nb else "", "nearest_same_name_dist_m": round(nb[0]) if nb else None,
+            "manual_review": ";".join(r.get("_manual") or []), "review_status": r.get("review_status", ""),
         })
 
     # ---- route decisions

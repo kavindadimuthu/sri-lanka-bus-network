@@ -6,6 +6,19 @@ from, `rN` counts corrections and rebuilds of that edition. A new NTC fare table
 Stop IDs (`LKnnnnn`) are permanent: they are kept in `registry/stop_ids.csv` and are never reused. Each
 entry below lists how many stop IDs were added, retired or renamed (from `work/stop_id_changes.json`).
 
+## Unreleased
+
+- Manual review: the map gets a review mode (`scripts/review_server.py`) with a priority list, a fixed random sample of
+  150 stops and four verdicts (verified, suspect, suggested fix, skip) for stops, route stops and routes. Verdicts go to
+  `review/reviews.csv`; decisions to `review/resolutions.csv` (`scripts/review_resolve.py`); `scripts/review_triage.py`
+  prepares open items with automatic checks.
+- The build applies accepted fixes (positions, names, type, merge / separate stops), marks verifications stale when the
+  data changes, and adds `review_status` (stops, route stops, routes) and `last_reviewed` (stops). The QA report gets a
+  manual-review section with accuracy measured on the random sample.
+- Map: route families, corridor view, stage-chain colours, distance chart per route, satellite imagery, "why is it
+  here?" from the decision log; links to combined routes (route numbers with `/`) fixed.
+- No data values changed.
+
 ## 2026.07.06-r1 (2026-12-25)
 
 First release.

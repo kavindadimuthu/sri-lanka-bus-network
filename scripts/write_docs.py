@@ -185,16 +185,19 @@ dd = """# Data dictionary
 | loc_n_occurrences | int | number of route-stage rows merged into this stop |
 | loc_spread_m | int | largest distance between the merged occurrences' positions |
 | loc_checks | text | checks passed: on_route_road / off_road_snapped, route_order_ok, stage_distance_ok / stage_distance_outlier, multi_route_agree |
-| loc_review | text | `auto` (no manual review yet) |
+| loc_review | text | same as review_status (kept for compatibility) |
 | loc_updated | date | build date |
 | name_si_source_variants | text | the exact spellings found in the PDF (pipe-separated) |
 | route_ids | text | routes serving the stop (semicolon-separated) |
+| review_status | text | manual review: `verified` (checked by hand, still matches), `corrected` (an accepted fix was applied), `suspect` (an open doubt or suggested fix), `auto` (not reviewed) |
+| last_reviewed | date | latest manual review of this stop |
 
 ### loc_method values
 
 | value | meaning |
 |---|---|
 """ + "\n".join(f"| {k} | {v} |" for k, v in METHOD_DESC.items()) + """
+| manual_review | position set by an accepted manual-review fix (`loc_source_id` = `review:<review_id>`) |
 
 ## route_stops.csv (one row per route and fare stage)
 
@@ -212,6 +215,7 @@ dd = """# Data dictionary
 | lat, lon | stop position |
 | loc_method, loc_confidence | provenance of the position used for this row |
 | flags | `source_stage_gap_N` (PDF skips N stage numbers before this row), `leg_distance_outlier` |
+| review_status | manual review of this route stop (`verified`, `corrected`, `suspect`), empty if none |
 
 ## routes.csv
 
@@ -233,6 +237,7 @@ dd = """# Data dictionary
 | share_high_conf, share_located_from_source, share_interpolated | quality of the route's stop positions |
 | source_pages | PDF page numbers |
 | fare_effective_date | 2026-07-06 |
+| review_status | manual review of the whole route: `verified`, `suspect`, `auto` |
 
 ## fare_scale.csv
 
@@ -240,6 +245,18 @@ dd = """# Data dictionary
 |---|---|
 | stages_travelled | number of fare stages between boarding and alighting |
 | fare_lkr | normal fare (LKR) |
+
+## review/ (manual review, in the repository)
+
+| file | contents |
+|---|---|
+| reviews.csv | every verdict, never edited: review_id, created_utc, reviewer, dataset_version, target_type (`stop`, `route_stop`, `route`), target_id, verdict (`verified`, `suspect`, `suggest`), reasons, note, suggested values (`sug_*`), whether it is part of the random sample, and a snapshot of the data as it was seen (`snap_*`) |
+| resolutions.csv | the decision on each suspect / suggestion: `accepted`, `rejected` or `needs_info`, who, when, why, and optional final values that override the suggestion |
+| sample_<version>.csv | the fixed random sample (50 stops per confidence class) used for the measured accuracy in QA_REPORT.md |
+| triage_report.md | open items with automatic checks and research, prepared for the next release (`scripts/review_triage.py`) |
+
+A verification stops counting when the stop later moves more than 25 m or is renamed. Accepted fixes are applied by
+`build_dataset.py` (positions become `loc_method = manual_review`) and recorded in the decision log (`manual_review`).
 
 ## provenance/ (decision log)
 
@@ -273,6 +290,7 @@ Appearance keys are `route_id|stage`.
 | reestimated_after_borrowing | estimate redone after a neighbour got a borrowed position |
 | stop_representative, is_stop_representative | appearance the stop takes its position from; whether this is it |
 | dist_to_stop_m | distance from this appearance's own position to the final stop position |
+| manual_review | review whose accepted fix moved or reassigned this route stop |
 
 ### provenance/stop_decisions.csv (one row per stop)
 
@@ -281,8 +299,9 @@ Appearance keys are `route_id|stage`.
 | stop_id, name_si, stop_type, core_name_si | the stop and its name without the type word |
 | position_from, position_from_reason | appearance whose position the stop uses (the highest-confidence one) |
 | n_route_appearances, n_merge_links | appearances joined into the stop and links that joined them |
-| name_en, name_en_source | English name and its source: `town_name_table` (fixed table of major towns), `matched_place_name` (name of the matched OSM/Google place), `osm_name_pairs` (OSM objects with both Sinhala and English names), `osm_name_pairs_word_by_word`, `km_post_rule`, `transliterated` |
+| name_en, name_en_source | English name and its source: `town_name_table` (fixed table of major towns), `matched_place_name` (name of the matched OSM/Google place), `osm_name_pairs` (OSM objects with both Sinhala and English names), `osm_name_pairs_word_by_word`, `km_post_rule`, `transliterated`, `manual_review` |
 | nearest_same_name_stop, nearest_same_name_dist_m | closest other stop with the same name that was kept separate (possible duplicate if close) |
+| manual_review, review_status | accepted review fixes applied to this stop, and its review status |
 
 ### provenance/stop_merges.csv (one row per merge link)
 
@@ -294,7 +313,7 @@ connects every appearance of the stop.
 | stop_id | stop the two appearances became |
 | appearance_a, appearance_b | the two route appearances |
 | distance_m | distance between their positions |
-| rule | `both_located_within_500m`, `both_estimated_within_2500m`, `located_and_estimated_within_600m`, `same_source_within_1500m` (same OSM object or Google place) |
+| rule | `both_located_within_500m`, `both_estimated_within_2500m`, `located_and_estimated_within_600m`, `same_source_within_1500m` (same OSM object or Google place), `manual_review_<review_id>` (joined by an accepted review); a rule ending in `(undone by manual review)` means a review later separated the two appearances |
 
 ### provenance/route_decisions.csv (one row per route)
 
@@ -402,7 +421,71 @@ stage gap): {leg_out:,} of {len(RS):,}.
 
 | SKU | requests | free cap |
 |---|---:|---:|
-""" + "\n".join(f"| {k} | {v:,} | {c:,} |" for k, v, c in [(k, v, {'geocoding': 10000, 'places_textsearch_legacy': 5000, 'places_textsearch_pro': 5000, 'place_details_essentials': 10000, 'nearby_search_pro': 5000, 'directions': 10000, 'routes_essentials': 10000, 'elevation': 10000}.get(k, 0)) for k, v in sorted(list(ledger.values())[-1].items())]) + "\n"
+""" + "\n".join(f"| {k} | {v:,} | {c:,} |" for k, v, c in [(k, v, {'geocoding': 10000, 'places_textsearch_legacy': 5000, 'places_textsearch_pro': 5000, 'place_details_essentials': 10000, 'nearby_search_pro': 5000, 'directions': 10000, 'routes_essentials': 10000, 'elevation': 10000, 'place_details_pro': 5000}.get(k, 0)) for k, v in sorted(list(ledger.values())[-1].items())]) + "\n"
+
+# ---- manual review: coverage + accuracy measured on the fixed random sample
+import review_lib as RL
+from stop_ids import release_label as _rel
+_revs, _res = RL.load_reviews(), RL.load_resolutions()
+_st = collections.Counter(s.get("review_status", "auto") for s in S)
+_vd = collections.Counter(r["verdict"] for r in _revs)
+_open = sum(1 for r in _revs if r["verdict"] != "verified" and (r["review_id"] not in _res or _res[r["review_id"]]["status"] == "needs_info"))
+_sp = os.path.join(RL.REVIEW_DIR, f"sample_{_rel()}.csv")
+_sample = [l.strip().split(",") for l in open(_sp, encoding="utf-8").readlines()[1:]] if os.path.exists(_sp) else []
+_last = {}
+for r in _revs:
+    if r["target_type"] == "stop":
+        _last[r["target_id"]] = r
+_sid = {s["stop_id"]: s for s in S}
+_rows, _tot_w, _ok_w, _near_w, _min_n, _n_rev = [], 0, 0, 0, 10 ** 9, 0
+for cls in ("high", "medium", "low"):
+    ids = [a for a, b in _sample if b == cls]
+    rv = [_last[i] for i in ids if i in _last]
+    ok = sum(1 for r in rv if r["verdict"] == "verified")
+    moves = [_hav((float(r["snap_lat"]), float(r["snap_lon"])), (float(r["sug_lat"]), float(r["sug_lon"])))
+             for r in rv if r["verdict"] == "suggest" and r.get("sug_lat") and r.get("snap_lat")]
+    near = ok + sum(1 for m in moves if m <= 200)
+    sus = sum(1 for r in rv if r["verdict"] == "suspect")
+    share = sum(1 for s in S if s.get("loc_confidence_class") == cls) / max(len(S), 1)
+    _min_n, _n_rev = min(_min_n, len(rv)), _n_rev + len(rv)
+    if rv:
+        _tot_w += share; _ok_w += share * ok / len(rv); _near_w += share * near / len(rv)
+    _rows.append(f"| {cls} | {len(ids)} | {len(rv)} | {ok} ({round(100 * ok / len(rv)) if rv else 0}%) | "
+                 f"{near} ({round(100 * near / len(rv)) if rv else 0}%) | {len(moves)} | "
+                 f"{round(statistics.median(moves)) if moves else '-'} | {sus} |")
+_acc = (f"Weighted by how common each class is, an estimated **{round(100 * _ok_w / _tot_w)}%** of stops are correct as "
+        f"published and **{round(100 * _near_w / _tot_w)}%** are within 200 m ({_n_rev} of {len(_sample)} sample stops reviewed)."
+        if _tot_w and _min_n >= 10 else
+        f"{_n_rev} of {len(_sample)} sample stops reviewed so far. The overall accuracy figure is given once every class "
+        f"has at least 10 reviewed stops.")
+qa += f"""
+## 7. Manual review
+
+Stops can be reviewed by hand in the map's review mode (`scripts/review_server.py`). Verdicts are kept in
+`review/reviews.csv`; suggested fixes are applied only after a decision in `review/resolutions.csv`.
+
+| | count |
+|---|---:|
+| review records | {len(_revs):,} |
+| verified (✓) | {_vd.get("verified", 0):,} |
+| suspect (⚠) | {_vd.get("suspect", 0):,} |
+| suggested fixes (✎) | {_vd.get("suggest", 0):,} |
+| still open (no decision) | {_open:,} |
+| stops now `verified` | {_st.get("verified", 0):,} ({round(100 * _st.get("verified", 0) / max(len(S), 1), 1)}%) |
+| stops now `corrected` | {_st.get("corrected", 0):,} |
+| stops now `suspect` | {_st.get("suspect", 0):,} |
+
+### Measured accuracy (random sample)
+
+A fixed random sample of 50 stops per confidence class (`review/sample_{_rel()}.csv`) is checked by hand against
+imagery / Street View. ✓ = within about 50 m of the real stop.
+
+| class | in sample | reviewed | ✓ correct | within 200 m | moved by reviewer | median move (m) | suspect |
+|---|---:|---:|---:|---:|---:|---:|---:|
+""" + "\n".join(_rows) + f"""
+
+{_acc}
+"""
 
 open(os.path.join(OUT, "README.md"), "w").write(readme)
 open(os.path.join(OUT, "DATA_DICTIONARY.md"), "w").write(dd)
