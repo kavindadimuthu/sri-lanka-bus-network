@@ -43,5 +43,28 @@ npm run dev
 
 ## Deploy
 
-The Vercel project `lanka-bus-routes` has this folder as its root (`vercel.json`, region `sin1`).
-`npx vercel deploy --prod` from `web/`, or connect the GitHub repository with Root Directory `web`.
+The site deploys itself from GitHub through Vercel's Git integration (project `lanka-bus-routes`, Root Directory
+`web`, region `sin1`):
+
+| push to | result |
+|---|---|
+| `main` | production: https://lanka-bus-routes.vercel.app |
+| any other branch / pull request | a preview deployment with its own URL (shown on the PR); uses the preview env vars and the same database |
+
+A push only builds when something under `web/` changed (`ignoreCommand` in `vercel.json`); dataset-only commits are
+skipped, so the free build minutes are not used up.
+
+**Update the site after a dataset release**
+
+```bash
+scripts/run_pipeline.sh --only web      # writes web/public/data from dataset/
+git add web/public/data && git commit -m "Web data for <version>" && git push   # main -> deploys
+```
+
+**Deploy by hand** (no code change): Vercel dashboard → Deployments → ⋯ → Redeploy, or from `web/`
+`npx vercel deploy --prod`. Changing an environment variable needs a redeploy to take effect.
+
+**Roll back**: Vercel dashboard → Deployments → pick a working one → Instant Rollback, or `npx vercel rollback`.
+
+**Admins**: edit `ADMIN_EMAILS` (Settings → Environment Variables), then redeploy. An admin must have registered on
+the site with that email.

@@ -27,7 +27,7 @@ S="$ROOT/scripts"
 export OSRM_URL="${OSRM_URL:-http://127.0.0.1:5000}"
 export NTC_PDF="${NTC_PDF:-$HOME/Downloads/Normal Fares (Effect from 2026-07-06).pdf}"
 
-STAGES=(extract merge ocr osm router locate google local build export map docs triage package)
+STAGES=(extract merge ocr osm router locate google local build export map docs web triage package)
 declare -A DESC=(
   [extract]="PDF -> work/pages_raw.json (Thibus-encoded rows)"
   [merge]="pages -> 630 routes, decoded titles (work/routes_merged.json)"
@@ -41,6 +41,7 @@ declare -A DESC=(
   [export]="CSV, GeoJSON, GeoPackage, GTFS subset -> dataset/"
   [map]="interactive map -> dataset/network_map.html"
   [docs]="README, data dictionary, QA report"
+  [web]="compact data for the web platform -> web/public/data (commit + push to update the site)"
   [triage]="manual-review report for the next release -> review/triage_report.md"
   [package]="release zips + checksums -> releases/<version>/ [--package]"
 )
@@ -128,6 +129,7 @@ run_stage() {
     export)  step export_dataset.py ;;
     map)     step make_map.py ;;
     docs)    step write_docs.py ;;
+    web)     step export_web.py ;;
     triage)  step review_triage.py ;;
     package) step package_release.py ;;
   esac
