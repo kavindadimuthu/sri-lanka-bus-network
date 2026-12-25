@@ -26,10 +26,9 @@ LK00024,10 කණුව (මහකුඹුක්කඩවල පාර),km_post
 LK00025,10 කණුව/15 කි.මී. කණුව,km_post,10,022/756/048|79,highest-confidence of 10 route appearance(s),10,9,10 km Post,km_post_rule,,,,auto
 LK00026,10 කණුව/ඇල්ගිරිය පාර,km_post,10,002/366|79,highest-confidence of 2 route appearance(s),2,1,10 Post,km_post_rule,,,,auto
 LK00027,10 කණුව/නමුණුකුල හන්දිය,km_post,10,099/318|137,only route appearance,1,0,10 Post,km_post_rule,,,,auto
-LK00028,10 කි.මී. කණුව,km_post,10,017/098|110,highest-confidence of 15 route appearance(s),15,14,10 km Post,km_post_rule,LK00029,14762,,auto
-LK00029,10 කි.මී. කණුව,km_post,10,493-002|45,only route appearance,1,0,10 km Post,km_post_rule,LK00028,14762,,auto
-LK00030,10 කි.මී. කණුව,km_post,10,064/098|158,highest-confidence of 6 route appearance(s),6,5,10 km Post,km_post_rule,LK00031,23919,,auto
-LK00031,10 කි.මී. කණුව,km_post,10,017/098|215,highest-confidence of 6 route appearance(s),6,5,10 km Post,km_post_rule,LK00030,23919,,auto
+LK00029,10 කි.මී. කණුව,km_post,10,493-002|45,only route appearance,1,0,10 km Post,km_post_rule,LK05284,18877,,auto
+LK00030,10 කි.මී. කණුව,km_post,10,064/098|158,highest-confidence of 6 route appearance(s),6,5,10 km Post,km_post_rule,LK00031,23966,,auto
+LK00031,10 කි.මී. කණුව,km_post,10,017/098|215,highest-confidence of 6 route appearance(s),6,5,10 km Post,km_post_rule,LK00030,23966,,auto
 LK00032,10 කි.මී. කණුව,km_post,10,581-003|29,highest-confidence of 2 route appearance(s),2,1,10 km Post,km_post_rule,,,,auto
 LK00033,10 කි.මී. කණුව,km_post,10,082|155,highest-confidence of 5 route appearance(s),5,4,10 km Post,km_post_rule,,,,auto
 LK00034,10 කොලනිය හන්දිය,junction,10 කොලනිය,003|118,highest-confidence of 28 route appearance(s),28,27,10 Kolaniya Junction,transliterated,,,,auto
@@ -48,8 +47,7 @@ LK00046,11 ජනවසම (බෝගහ හන්දිය),locality,11 ජන�
 LK00047,112 කි.මී. කණුව,km_post,112,311/099/062|122,only route appearance,1,0,112 km Post,km_post_rule,,,,auto
 LK00048,114 කි.මී. කණුව,km_post,114,004/048|134,highest-confidence of 36 route appearance(s),36,35,114 km Post,km_post_rule,,,,auto
 LK00049,117 කි.මී. කණුව,km_post,117,004/048|71,highest-confidence of 53 route appearance(s),53,52,117 km Post,km_post_rule,,,,auto
-LK00050,118 දුරකථන කණුව,km_post,118 දුරකථන,032-008|118,only route appearance,1,0,118 Post,km_post_rule,LK00051,18691,,auto
-LK00051,118 දුරකථන කණුව,km_post,118 දුරකථන,003|108,highest-confidence of 31 route appearance(s),31,30,118 Post,km_post_rule,LK00050,18691,,auto
+LK00051,118 දුරකථන කණුව,km_post,118 දුරකථන,003|108,highest-confidence of 32 route appearance(s),32,31,118 Post,km_post_rule,,,,auto
 LK00052,12 කණුව,km_post,12,002/004-003|152,highest-confidence of 35 route appearance(s),35,34,12 Post,km_post_rule,,,,auto
 LK00053,12 කණුව (21 කි.මී. කණුව),km_post,12,901/943|35,only route appearance,1,0,12 km Post,km_post_rule,LK00054,23501,,auto
 LK00054,12 කණුව (21 කි.මී. කණුව),km_post,12,004-010|75,only route appearance,1,0,12 km Post,km_post_rule,LK00053,23501,,auto
@@ -70,15 +68,14 @@ LK00068,124 කි.මී. කණුව,km_post,124,017/049|107,highest-confiden
 LK00069,126 කි.මී. කණුව,km_post,126,017/049|108,highest-confidence of 23 route appearance(s),23,22,126 km Post,km_post_rule,,,,auto
 LK00070,127 කි.මී. කණුව,km_post,127,004/048|140,highest-confidence of 36 route appearance(s),36,35,127 km Post,km_post_rule,,,,auto
 LK00071,128 කි.මී. කණුව,km_post,128,015-007|105,highest-confidence of 37 route appearance(s),37,36,128 km Post,km_post_rule,,,,auto
-LK00072,13 කණුව,km_post,13,017/098|117,highest-confidence of 15 route appearance(s),15,14,13 Post,km_post_rule,LK00073,6847,,auto
-LK00073,13 කණුව,km_post,13,025-001|9,highest-confidence of 8 route appearance(s),8,7,13 Post,km_post_rule,LK00072,6847,,auto
+LK00073,13 කණුව,km_post,13,025-001|9,highest-confidence of 8 route appearance(s),8,7,13 Post,km_post_rule,LK05285,4951,,auto
 LK00074,13 කණුව (කෝවිල),km_post,13,099/318|131,only route appearance,1,0,13 Post,km_post_rule,,,,auto
 LK00075,13 කණුව (බණ්ඩාරගම),km_post,13,057-016|69,highest-confidence of 2 route appearance(s),2,1,13 Post,km_post_rule,,,,auto
 LK00076,13 කි.මී. කණුව,km_post,13,025|33,highest-confidence of 2 route appearance(s),2,1,13 km Post,km_post_rule,LK00077,2697,,auto
 LK00077,13 කි.මී. කණුව,km_post,13,363/001|21,only route appearance,1,0,13 km Post,km_post_rule,LK00076,2697,,auto
 LK00078,13 කි.මී. කණුව,km_post,13,010|50,highest-confidence of 8 route appearance(s),8,7,13 km Post,km_post_rule,LK00079,44789,,auto
 LK00079,13 කි.මී. කණුව,km_post,13,013-002|82,only route appearance,1,0,13 km Post,km_post_rule,LK00078,44789,,auto
-LK00080,13 කි.මී. කණුව,km_post,13,017/098|189,highest-confidence of 17 route appearance(s),17,16,13 km Post,km_post_rule,LK00078,54543,,auto
+LK00080,13 කි.මී. කණුව,km_post,13,017/098|189,highest-confidence of 17 route appearance(s),17,16,13 km Post,km_post_rule,LK00078,54544,,auto
 LK00081,13 කි.මී. කණුව,km_post,13,004/827|54,only route appearance,1,0,13 km Post,km_post_rule,,,,auto
 LK00082,134 කි.මී. කණුව,km_post,134,017/049|112,highest-confidence of 23 route appearance(s),23,22,134 km Post,km_post_rule,,,,auto
 LK00083,136 කි.මී. කණුව,km_post,136,045/950|58,highest-confidence of 23 route appearance(s),23,22,136 km Post,km_post_rule,,,,auto
@@ -90,10 +87,9 @@ LK00088,14 කණුව (කඩමණ්ඩිය),km_post,14,901/943|37,only ro
 LK00089,14 කණුව (කඩමණ්ඩිය),km_post,14,004-010|77,only route appearance,1,0,14 Post,km_post_rule,LK00088,30408,,auto
 LK00090,14 කණුව (පහරිය හන්දිය),km_post,14,002/004-003|153,highest-confidence of 35 route appearance(s),35,34,14 Post,km_post_rule,,,,auto
 LK00091,14 කණුව/19 කි.මී. කණුව,km_post,14,099/318|132,only route appearance,1,0,14 km Post,km_post_rule,,,,auto
-LK00092,14 කි.මී. කණුව,km_post,14,017/098|113,highest-confidence of 15 route appearance(s),15,14,14 km Post,km_post_rule,LK00095,60985,,auto
 LK00093,14 කි.මී. කණුව,km_post,14,042/369|52,only route appearance,1,0,14 km Post,km_post_rule,LK00094,5003,,auto
 LK00094,14 කි.මී. කණුව,km_post,14,042/384-002|52,highest-confidence of 3 route appearance(s),3,2,14 km Post,km_post_rule,LK00093,5003,,auto
-LK00095,14 කි.මී. කණුව,km_post,14,488|11,only route appearance,1,0,14 km Post,km_post_rule,LK00094,56398,,auto
+LK00095,14 කි.මී. කණුව,km_post,14,488|11,only route appearance,1,0,14 km Post,km_post_rule,LK05286,44451,,auto
 LK00096,14 කි.මී. කණුව,km_post,14,098-008|178,highest-confidence of 2 route appearance(s),2,1,14 km Post,km_post_rule,,,,auto
 LK00097,14 කි.මී. කණුව,km_post,14,021/910-001|173,highest-confidence of 8 route appearance(s),8,7,14 km Post,km_post_rule,LK00098,14383,,auto
 LK00098,14 කි.මී. කණුව,km_post,14,004/086-010|193,only route appearance,1,0,14 km Post,km_post_rule,LK00097,14383,,auto
@@ -108,7 +104,6 @@ LK00106,15 කණුව,km_post,15,004-008|75,highest-confidence of 35 route app
 LK00107,15 කණුව (ගල්කොටුකන්ද),km_post,15,335-002|10,highest-confidence of 2 route appearance(s),2,1,15 Post,km_post_rule,,,,auto
 LK00108,15 කණුව (බීජ උද්‍යානය),km_post,15,901/943|38,only route appearance,1,0,15 Post,km_post_rule,LK00109,31713,,auto
 LK00109,15 කණුව (බීජ උද්‍යානය),km_post,15,004-010|78,only route appearance,1,0,15 Post,km_post_rule,LK00108,31713,,auto
-LK00110,15 කි.මී. කණුව,km_post,15,122/750|110,only route appearance,1,0,15 km Post,km_post_rule,,,,auto
 LK00111,15 කි.මී. කණුව,km_post,15,042/369|70,only route appearance,1,0,15 km Post,km_post_rule,LK00112,65411,,auto
 LK00112,15 කි.මී. කණුව,km_post,15,488|24,only route appearance,1,0,15 km Post,km_post_rule,LK00113,21912,,auto
 LK00113,15 කි.මී. කණුව,km_post,15,018/727|99,highest-confidence of 2 route appearance(s),2,1,15 km Post,km_post_rule,LK00114,9246,,auto
@@ -120,7 +115,6 @@ LK00118,15 සැතපුම් කණුව,km_post,15 සැතපුම්,0
 LK00119,151 කි.මී. කණුව,km_post,151,017/049|121,highest-confidence of 23 route appearance(s),23,22,151 km Post,km_post_rule,,,,auto
 LK00120,16 කණුව (තවලන්තැන්න පාර),km_post,16,009-001/622-3|76,only route appearance,1,0,16 Post,km_post_rule,,,,auto
 LK00121,16 කණුව/කණවැරැල්ල,km_post,16,099/318|134,only route appearance,1,0,16 Post,km_post_rule,,,,auto
-LK00122,16 කි.මී. කණුව,km_post,16,017/098|114,highest-confidence of 15 route appearance(s),15,14,16 km Post,km_post_rule,,,,auto
 LK00123,16 කි.මී. කණුව,km_post,16,098-008|179,highest-confidence of 2 route appearance(s),2,1,16 km Post,km_post_rule,,,,auto
 LK00124,16 කි.මී. කණුව,km_post,16,099/318|149,only route appearance,1,0,16 km Post,km_post_rule,,,,auto
 LK00125,16 කි.මී. කණුව,km_post,16,082/580/022|113,highest-confidence of 11 route appearance(s),11,10,16 km Post,km_post_rule,,,,auto
@@ -329,9 +323,8 @@ LK00327,30 කි.මී. කණුව,km_post,30,010|123,highest-confidence of 
 LK00328,30 කි.මී. කණුව,km_post,30,025/218/866|162,only route appearance,1,0,30 km Post,km_post_rule,LK00329,18010,,auto
 LK00329,30 කි.මී. කණුව,km_post,30,041-001/962|87,only route appearance,1,0,30 km Post,km_post_rule,LK00328,18010,,auto
 LK00330,30 කි.මී. කණුව,km_post,30,901/943|40,only route appearance,1,0,30 km Post,km_post_rule,,,,auto
-LK00331,30 කි.මී. කණුව (මල් ආර),km_post,30,025|38,highest-confidence of 10 route appearance(s),10,9,30 km Post,km_post_rule,LK00333,10693,,auto
-LK00332,30 කි.මී. කණුව (මල් ආර),km_post,30,017/098|122,highest-confidence of 15 route appearance(s),15,14,30 km Post,km_post_rule,LK00331,10994,,auto
-LK00333,30 කි.මී. කණුව (මල් ආර),km_post,30,335-002|6,only route appearance,1,0,30 km Post,km_post_rule,LK00331,10693,,auto
+LK00331,30 කි.මී. කණුව (මල් ආර),km_post,30,017/098|122,highest-confidence of 25 route appearance(s),25,24,30 km Post,km_post_rule,LK00333,10692,,auto
+LK00333,30 කි.මී. කණුව (මල් ආර),km_post,30,335-002|6,only route appearance,1,0,30 km Post,km_post_rule,LK00331,10692,,auto
 LK00334,30 හන්දිය (දුනුදඹුවැව),junction,30,002/004-003|166,highest-confidence of 34 route appearance(s),34,33,30 Junction (Dunudambuwewa),transliterated,,,,auto
 LK00335,300 කි.මී. කණුව,km_post,300,010|33,highest-confidence of 46 route appearance(s),46,45,300 km Post,km_post_rule,,,,auto
 LK00336,300 කි.මී. කණුව,km_post,300,035-303|128,highest-confidence of 10 route appearance(s),10,9,300 km Post,km_post_rule,,,,auto
@@ -341,9 +334,8 @@ LK00339,31 කි.මී. කණුව,km_post,31,014/021|31,highest-confidence 
 LK00340,31 කි.මී. කණුව,km_post,31,004-012|5,highest-confidence of 8 route appearance(s),8,7,31 km Post,km_post_rule,,,,auto
 LK00341,31 කි.මී. කණුව,km_post,31,901/943|68,only route appearance,1,0,31 km Post,km_post_rule,,,,auto
 LK00342,310 කි.මී. කණුව,km_post,310,035-303|133,highest-confidence of 10 route appearance(s),10,9,310 km Post,km_post_rule,,,,auto
-LK00343,32 කි.මී. කණුව,km_post,32,025|39,highest-confidence of 10 route appearance(s),10,9,32 km Post,km_post_rule,LK00345,7613,,auto
-LK00344,32 කි.මී. කණුව,km_post,32,017/098|123,highest-confidence of 15 route appearance(s),15,14,32 km Post,km_post_rule,LK00343,9654,,auto
-LK00345,32 කි.මී. කණුව,km_post,32,335-002|5,only route appearance,1,0,32 km Post,km_post_rule,LK00343,7613,,auto
+LK00343,32 කි.මී. කණුව,km_post,32,017/098|123,highest-confidence of 25 route appearance(s),25,24,32 km Post,km_post_rule,LK00345,8410,,auto
+LK00345,32 කි.මී. කණුව,km_post,32,335-002|5,only route appearance,1,0,32 km Post,km_post_rule,LK00343,8410,,auto
 LK00346,32 කි.මී. කණුව,km_post,32,025/218/866|163,only route appearance,1,0,32 km Post,km_post_rule,LK00348,20209,,auto
 LK00347,32 කි.මී. කණුව,km_post,32,002/048|171,highest-confidence of 70 route appearance(s),70,69,32 km Post,km_post_rule,LK00348,36128,,auto
 LK00348,32 කි.මී. කණුව,km_post,32,041-001/962|88,only route appearance,1,0,32 km Post,km_post_rule,LK00346,20209,,auto
@@ -359,9 +351,8 @@ LK00357,33 කි.මී. කණුව,km_post,33,082|167,highest-confidence of 
 LK00358,33 බලසේනාව,locality,33 බලසේනාව,086/816-005|158,highest-confidence of 3 route appearance(s),3,2,33 Balasenawa,transliterated,,,,auto
 LK00359,331 කි.මී.කණුව,km_post,331,004/086-010|226,highest-confidence of 5 route appearance(s),5,4,331 km Post,km_post_rule,,,,auto
 LK00360,336කි.මී.කණුව,km_post,336,004/086-010|223,highest-confidence of 5 route appearance(s),5,4,336 km Post,km_post_rule,,,,auto
-LK00361,34 කි.මී. කණුව,km_post,34,025|40,highest-confidence of 10 route appearance(s),10,9,34 km Post,km_post_rule,LK00363,5686,,auto
-LK00362,34 කි.මී. කණුව,km_post,34,017/098|124,highest-confidence of 15 route appearance(s),15,14,34 km Post,km_post_rule,LK00361,6967,,auto
-LK00363,34 කි.මී. කණුව,km_post,34,335-002|4,only route appearance,1,0,34 km Post,km_post_rule,LK00361,5686,,auto
+LK00361,34 කි.මී. කණුව,km_post,34,017/098|124,highest-confidence of 25 route appearance(s),25,24,34 km Post,km_post_rule,LK00363,6540,,auto
+LK00363,34 කි.මී. කණුව,km_post,34,335-002|4,only route appearance,1,0,34 km Post,km_post_rule,LK00361,6540,,auto
 LK00364,34 කි.මී. කණුව,km_post,34,014/021|33,highest-confidence of 9 route appearance(s),9,8,34 km Post,km_post_rule,,,,auto
 LK00365,34 කි.මී. කණුව,km_post,34,025/218/866|164,only route appearance,1,0,34 km Post,km_post_rule,LK00367,20991,,auto
 LK00366,34 කි.මී. කණුව,km_post,34,581|60,highest-confidence of 4 route appearance(s),4,3,34 km Post,km_post_rule,LK00365,28011,,auto
@@ -417,8 +408,7 @@ LK00415,4 සැතපුම් කණුව/ජයතිලක ගම,km_post,4
 LK00416,40 කි.මී. කණුව,km_post,40,022-002|85,highest-confidence of 15 route appearance(s),15,14,40 km Post,km_post_rule,LK00417,50403,,auto
 LK00417,40 කි.මී. කණුව,km_post,40,025/935/819|138,highest-confidence of 4 route appearance(s),4,3,40 km Post,km_post_rule,LK00416,50403,,auto
 LK00418,40 කි.මී.කණුව (පොලිස් මුරපොළ),km_post,40,048/217/029|172,only route appearance,1,0,40 km Post,km_post_rule,,,,auto
-LK00419,40 බෝක්කුව,culvert,40,032-008|119,only route appearance,1,0,40 Culvert,transliterated,LK00420,22565,,auto
-LK00420,40 බෝක්කුව,culvert,40,003|109,highest-confidence of 31 route appearance(s),31,30,40 Culvert,transliterated,LK00419,22565,,auto
+LK00420,40 බෝක්කුව,culvert,40,003|109,highest-confidence of 32 route appearance(s),32,31,40 Culvert,transliterated,,,,auto
 LK00421,40 සැතපුම් කණුව,km_post,40 සැතපුම්,041-001/962|32,highest-confidence of 35 route appearance(s),35,34,40 Post,km_post_rule,,,,auto
 LK00422,41 කි.මී. කණුව,km_post,41,014/021|37,highest-confidence of 9 route appearance(s),9,8,41 km Post,km_post_rule,LK00423,15311,,auto
 LK00423,41 කි.මී. කණුව,km_post,41,014/021|51,highest-confidence of 18 route appearance(s),18,17,41 km Post,km_post_rule,LK00422,15311,,auto
@@ -503,8 +493,7 @@ LK00501,6 කණුව/උ.තැකා,km_post,6,042/369|50,highest-confidence 
 LK00502,6 කනුව (නෝනවත්ත හන්දිය),locality,6 කනුව,018/727|95,highest-confidence of 2 route appearance(s),2,1,6 Kanuwa (Nonawattha Handiya),transliterated,LK00503,5615,,auto
 LK00503,6 කනුව (නෝනවත්ත හන්දිය),locality,6 කනුව,626/043/087|5,only route appearance,1,0,6 Kanuwa (Nonawattha Handiya),transliterated,LK00502,5615,,auto
 LK00504,6 කෑල්ල (වැලිපතයාය උ.තැ.කා),locality,6 කෑල්ල,098/487|91,only route appearance,1,0,6 Kella (Welipathayaya U.the.ka),transliterated,,,,auto
-LK00505,6 කි.මී. කණුව,km_post,6,017/098|108,highest-confidence of 15 route appearance(s),15,14,6 km Post,km_post_rule,,,,auto
-LK00506,6 කි.මී. කණුව,km_post,6,018-006|65,highest-confidence of 2 route appearance(s),2,1,6 km Post,km_post_rule,,,,auto
+LK00506,6 කි.මී. කණුව,km_post,6,018-006|65,highest-confidence of 2 route appearance(s),2,1,6 km Post,km_post_rule,LK05289,55628,,auto
 LK00507,6 කි.මී. කණුව,km_post,6,017/098|217,highest-confidence of 6 route appearance(s),6,5,6 km Post,km_post_rule,,,,auto
 LK00508,6 කි.මී. කණුව,km_post,6,022/217/001|54,only route appearance,1,0,6 km Post,km_post_rule,LK00509,52045,,auto
 LK00509,6 කි.මී. කණුව,km_post,6,082/580/022|108,highest-confidence of 11 route appearance(s),11,10,6 km Post,km_post_rule,LK00508,52045,,auto
@@ -552,7 +541,6 @@ LK00550,7 කි.මී. කණුව,km_post,7,004|118,highest-confidence of 12
 LK00551,7 කි.මී. කණුව,km_post,7,082-006|151,only route appearance,1,0,7 km Post,km_post_rule,LK00552,16208,,auto
 LK00552,7 කි.මී. කණුව,km_post,7,004/082|116,only route appearance,1,0,7 km Post,km_post_rule,LK00551,16208,,auto
 LK00553,7 කි.මී. කණුව-ආයුර්වේද රෝහල,hospital,7 කි.මී. කණුව-ආයුර්වේද,002-012|92,only route appearance,1,0,7 km Kanuwa-ayurweda Hospital,transliterated,,,,auto
-LK00554,7 කි.මී.කණුව -බෝධිය,locality,7 කි.මී.කණුව -බෝධිය,032-008|131,only route appearance,1,0,7 km Kanuwa -bodhiya,transliterated,,,,auto
 LK00555,7 කොළණිය (ශ්‍රි පුෂපාරාමය),locality,7 කොළණිය,032-002|136,only route appearance,1,0,7 Kolaniya (Shri Pushaparamaya),transliterated,,,,auto
 LK00556,7 වංගුව,bend,7,067-001|78,highest-confidence of 2 route appearance(s),2,1,7 Bend,transliterated,,,,auto
 LK00557,71 කි.මී. කණුව,km_post,71,022/218/075|70,highest-confidence of 19 route appearance(s),19,18,71 km Post,km_post_rule,,,,auto
@@ -580,10 +568,10 @@ LK00578,8 කණුව/18 කි.මී. කණුව,km_post,8,122/750|108,only
 LK00579,8 කනුව (කොනකලගල හන්දිය),locality,8 කනුව,002/008|146,highest-confidence of 22 route appearance(s),22,21,8 Kanuwa (Konakalagala Handiya),transliterated,,,,auto
 LK00580,8 කනුව (මල්දම් අඕෙ හන්දිය),locality,8 කනුව,021/910-001|133,highest-confidence of 4 route appearance(s),4,3,8 Kanuwa (Maldam Aoෙ Handiya),transliterated,,,,auto
 LK00581,8 කි.මී. කණුව,km_post,8,126/069|4,only route appearance,1,0,8 km Post,km_post_rule,,,,auto
-LK00582,8 කි.මී. කණුව,km_post,8,017/098|186,highest-confidence of 17 route appearance(s),17,16,8 km Post,km_post_rule,LK00583,23721,,auto
-LK00583,8 කි.මී. කණුව,km_post,8,064/098|157,highest-confidence of 6 route appearance(s),6,5,8 km Post,km_post_rule,LK00582,23721,,auto
+LK00582,8 කි.මී. කණුව,km_post,8,017/098|186,highest-confidence of 17 route appearance(s),17,16,8 km Post,km_post_rule,LK00583,23681,,auto
+LK00583,8 කි.මී. කණුව,km_post,8,064/098|157,highest-confidence of 6 route appearance(s),6,5,8 km Post,km_post_rule,LK00582,23681,,auto
 LK00584,8 කි.මී. කණුව,km_post,8,218/068|35,only route appearance,1,0,8 km Post,km_post_rule,LK00583,44298,,auto
-LK00585,8 කි.මී. කණුව,km_post,8,017/098|216,highest-confidence of 6 route appearance(s),6,5,8 km Post,km_post_rule,LK00583,26215,,auto
+LK00585,8 කි.මී. කණුව,km_post,8,017/098|216,highest-confidence of 6 route appearance(s),6,5,8 km Post,km_post_rule,LK00583,26245,,auto
 LK00586,8 කි.මී. කණුව,km_post,8,581-003|28,highest-confidence of 2 route appearance(s),2,1,8 km Post,km_post_rule,,,,auto
 LK00587,8 කි.මී. කණුව,km_post,8,032/087-003|261,only route appearance,1,0,8 km Post,km_post_rule,LK00588,2852,,auto
 LK00588,8 කි.මී. කණුව,km_post,8,025/935/819|262,highest-confidence of 5 route appearance(s),5,4,8 km Post,km_post_rule,LK00587,2852,,auto
@@ -671,8 +659,7 @@ LK00669,අගුණාවල,locality,අගුණාවල,010|135,highest-con
 LK00670,අගුළුගහ,locality,අගුළුගහ,060|65,highest-confidence of 8 route appearance(s),8,7,Angulugaha,matched_place_name,,,,auto
 LK00671,අඟුණකොලපැලැස්ස,locality,අඟුණකොලපැලැස්ස,363/001|25,only route appearance,1,0,Angunakolapelessa,transliterated,LK00672,3117,,auto
 LK00672,අඟුණකොලපැලැස්ස,locality,අඟුණකොලපැලැස්ස,335-002|7,only route appearance,1,0,Angunakolapelessa,transliterated,LK00671,3117,,auto
-LK00673,අඟුණුකොලපැලැස්ස පාර,road,අඟුණුකොලපැලැස්ස,017/098|121,highest-confidence of 15 route appearance(s),15,14,Angunukolapelessa Road,transliterated,LK00674,10093,,auto
-LK00674,අඟුණුකොලපැලැස්ස පාර,road,අඟුණුකොලපැලැස්ස,025|37,highest-confidence of 10 route appearance(s),10,9,Angunukolapelessa Road,transliterated,LK00673,10093,,auto
+LK00674,අඟුණුකොලපැලැස්ස පාර,road,අඟුණුකොලපැලැස්ස,017/098|121,highest-confidence of 25 route appearance(s),25,24,Angunukolapelessa Road,transliterated,,,,auto
 LK00675,අඟුණුකොලපෑලැස්ස,locality,අඟුණුකොලපෑලැස්ස,011/342|15,highest-confidence of 8 route appearance(s),8,7,Angunakolapelessa,matched_place_name,,,,auto
 LK00676,අඟුරුවාතොට පොලීසිය හන්දිය,junction,අඟුරුවාතොට පොලීසිය,458/001|11,highest-confidence of 3 route appearance(s),3,2,Anguruwathota Poleesiya Junction,transliterated,,,,auto
 LK00677,අඟුරුවැල්ල,locality,අඟුරුවැල්ල,069|35,highest-confidence of 17 route appearance(s),17,16,Anguruwela,matched_place_name,,,,auto
@@ -693,7 +680,6 @@ LK00691,අතුරලිය මහා විහාරය,religious,අතු�
 LK00692,අතුරුවල හන්දිය (සමුපකාරය),junction,අතුරුවල,057/221/420|58,only route appearance,1,0,Athuruwala Junction (Samupakaraya),matched_place_name,,,,auto
 LK00693,අධීකාරිගම,locality,අධීකාරිගම,014/021|18,highest-confidence of 9 route appearance(s),9,8,Adikarigama,matched_place_name,,,,auto
 LK00694,අනයිකොඩ්ඩා හන්දිය,junction,අනයිකොඩ්ඩා,087/782|205,only route appearance,1,0,Aanaikkoddai Junction,matched_place_name,,,,auto
-LK00695,අන්දරගස්යාය හන්දිය,junction,අන්දරගස්යාය,032-008|136,only route appearance,1,0,Andaragasyaya Junction,transliterated,,,,auto
 LK00696,අන්දරවැව හන්දිය,junction,අන්දරවැව,750/003|16,only route appearance,1,0,Andarawewa Junction,transliterated,,,,auto
 LK00697,අන්වාරම,locality,අන්වාරම,001|46,highest-confidence of 56 route appearance(s),56,55,Anwarama,matched_place_name,,,,auto
 LK00698,අනිත්කන්ද (පළාත් මායිම),locality,අනිත්කන්ද,311/099/062|137,only route appearance,1,0,Anithkanda (Palath Mayima),transliterated,,,,auto
@@ -702,11 +688,9 @@ LK00700,අනුරාධපුර නව බස් නැවතුම්පො
 LK00701,අනුරාධපුර පැරණි බස් නැවතුම්පොළ,bus_stand,අනුරාධපුර පැරණි,004-012|60,highest-confidence of 70 route appearance(s),70,69,Anuradhapura Bus Stand,matched_place_name,LK00702,2618,,auto
 LK00702,අනුරාධපුර පැරණි බස් නැවතුම්පොළ,bus_stand,අනුරාධපුර පැරණි,015/182/122|119,highest-confidence of 2 route appearance(s),2,1,Anuradhapura Perani Bus Stand,osm_name_pairs_word_by_word,LK00701,2618,,auto
 LK00703,අනුරාධපුර හන්දිය,junction,අනුරාධපුර,025/218/866|207,highest-confidence of 30 route appearance(s),30,29,Anuradhapura Junction,town_name_table,,,,auto
-LK00704,අනෝදාව පාලම,bridge,අනෝදාව,032/574|109,only route appearance,1,0,Anodawa Bridge,transliterated,,,,auto
 LK00705,අපනයන සැකසුම් කලාපය,locality,අපනයන සැකසුම් කලාපය,015-008|6,highest-confidence of 10 route appearance(s),10,9,Apanayana Sekasum Kalapaya,transliterated,,,,auto
 LK00706,අපනයන සැකසුම් මධ්‍යස්ථානය,locality,අපනයන සැකසුම් මධ්‍යස්ථානය,064/098|14,highest-confidence of 6 route appearance(s),6,5,Apanayana Sekasum Madhyasthanaya,transliterated,,,,auto
 LK00707,අපරැක්ක,locality,අපරැක්ක,002-004|86,only route appearance,1,0,Aparekka,transliterated,,,,auto
-LK00708,අමරදේව වැව,locality,අමරදේව වැව,122/750|114,only route appearance,1,0,Amaradewa Wewa,transliterated,,,,auto
 LK00709,අමරනාගොල්ල (කාර්මික ජනපද පාර),locality,අමරනාගොල්ල,057/221/420|15,highest-confidence of 8 route appearance(s),8,7,Aramanagolla (Karmika Janapada Para),matched_place_name,,,,auto
 LK00710,අමලගොඩ හන්දිය,junction,අමලගොඩ,060|75,highest-confidence of 8 route appearance(s),8,7,Amalagoda Junction,matched_place_name,,,,auto
 LK00711,අමලගොඩ/ගාල්ල පාර,locality,අමලගොඩ,002/366|81,highest-confidence of 2 route appearance(s),2,1,Amalagoda / Galla Para,matched_place_name,,,,auto
@@ -723,8 +707,8 @@ LK00721,අම්බලන් ඔය හන්දිය,junction,අම්බල
 LK00722,අම්බලන් ඔය හන්දිය,junction,අම්බලන් ඔය,017/098|203,highest-confidence of 11 route appearance(s),11,10,Ambalan Oya Junction,transliterated,LK00721,8206,,auto
 LK00723,අම්බලන්ඔය ජලාශය,locality,අම්බලන්ඔය ජලාශය,218/022/892|95,only route appearance,1,0,Ambalanoya Jalashaya,transliterated,,,,auto
 LK00724,අම්බලන්ගොඩ,locality,අම්බලන්ගොඩ,002|42,highest-confidence of 49 route appearance(s),49,48,Ambalangoda,town_name_table,,,,auto
-LK00725,අම්බලන්තොට ඩිපෝව,depot,අම්බලන්තොට,027-002|57,highest-confidence of 35 route appearance(s),35,34,Sltb Bus Ambalantota Depot,matched_place_name,LK00726,4378,,auto
-LK00726,අම්බලන්තොට ඩිපෝව,depot,අම්බලන්තොට,032-000/NEW|34,highest-confidence of 2 route appearance(s),2,1,Ambalantota Depot,matched_place_name,LK00725,4378,,auto
+LK00725,අම්බලන්තොට ඩිපෝව,depot,අම්බලන්තොට,027-002|57,highest-confidence of 36 route appearance(s),36,35,Sltb Bus Ambalantota Depot,matched_place_name,LK00726,4378,,auto
+LK00726,අම්බලන්තොට ඩිපෝව,depot,අම්බලන්තොට,032-000/NEW|34,only route appearance,1,0,Ambalantota Depot,matched_place_name,LK00725,4378,,auto
 LK00727,අම්බලන්තොට බස් නැවතුම්පොළ,bus_stand,අම්බලන්තොට,003|102,highest-confidence of 37 route appearance(s),37,36,Ambalantota Bus Stand,matched_place_name,,,,auto
 LK00728,අම්බලන්වත්ත 12/3 බෝක්කුව,locality,අම්බලන්වත්ත 12,003|62,highest-confidence of 47 route appearance(s),47,46,Ambalanwatta / 3 Bokkuwa,matched_place_name,,,,auto
 LK00729,අම්බලවේලි පාලම,bridge,අම්බලවේලි,002/004-003|134,highest-confidence of 36 route appearance(s),36,35,Ambalaveli Bridge,matched_place_name,,,,auto
@@ -1059,12 +1043,11 @@ LK01057,උඩදෙනිය (වලගම්බා ම.වි),locality,උඩ
 LK01058,උඩප්පුව,locality,උඩප්පුව,004/082|0,only route appearance,1,0,Udappuwa,transliterated,,,,auto
 LK01059,උඩමලල (248/1පාලම),locality,උඩමලල,345-002|45,only route appearance,1,0,Udamalala (248/1palama),transliterated,,,,auto
 LK01060,උඩමලල (අන්දරේ සොහොන),locality,උඩමලල,345-002|44,only route appearance,1,0,Udamalala (Andare Sohona),transliterated,,,,auto
-LK01061,උඩමලල පාසල,school,උඩමලල,032-008|125,only route appearance,1,0,Udamalala School,transliterated,LK01062,39496,,auto
-LK01062,උඩමලල පාසල,school,උඩමලල,003|115,highest-confidence of 29 route appearance(s),29,28,Udamalala School,transliterated,LK01061,39496,,auto
+LK01062,උඩමලල පාසල,school,උඩමලල,003|115,highest-confidence of 29 route appearance(s),29,28,Udamalala School,transliterated,LK05293,15377,,auto
 LK01063,උඩමාදුර (විද්‍යාප්‍රදීප ම.වි),locality,උඩමාදුර,021/742|108,only route appearance,1,0,Udamaadura (Widyapradeepa Ma.wi),matched_place_name,,,,auto
 LK01064,උඩමාදුර 6 කණුව,km_post,උඩමාදුර 6,021/742|109,only route appearance,1,0,6 Post,km_post_rule,,,,auto
 LK01065,උඩමාදුර බෝධිය,locality,උඩමාදුර බෝධිය,021/742|107,only route appearance,1,0,Udamadura,matched_place_name,,,,auto
-LK01066,උඩයාල හන්දිය,junction,උඩයාල,032/574|112,only route appearance,1,0,Udayala Junction,transliterated,,,,auto
+LK01066,උඩයාල හන්දිය,junction,උඩයාල,032/574|112,only route appearance,1,0,Udayala Junction,matched_place_name,,,,auto
 LK01067,උඩලමත්ත තැ.කා,locality,උඩලමත්ත තැ.කා,042|62,only route appearance,1,0,Udalamattha The.ka,transliterated,,,,auto
 LK01068,උඩවත්ත කඩේ,locality,උඩවත්ත කඩේ,026-003|96,only route appearance,1,0,Udawattha Kade,transliterated,,,,auto
 LK01069,උඩවලව හන්දිය,junction,උඩවලව,003|78,highest-confidence of 43 route appearance(s),43,42,Udawalawe Junction,town_name_table,,,,auto
@@ -1221,11 +1204,9 @@ LK01219,ඕලුවැව විදුහල,school,ඕලුවැව,057/904|
 LK01220,ඕලූගංතොට,locality,ඕලූගංතොට,064/098|61,highest-confidence of 17 route appearance(s),17,16,Otuganthota,matched_place_name,,,,auto
 LK01221,කච්චකාරතිව්,locality,කච්චකාරතිව්,049/866|126,highest-confidence of 2 route appearance(s),2,1,Kachchakarathiw,transliterated,LK01222,8266,,auto
 LK01222,කච්චකාරතිව්,locality,කච්චකාරතිව්,049/866-001|126,only route appearance,1,0,Kachchakarathiw,transliterated,LK01221,8266,,auto
-LK01223,කච්චිගල්ආර හන්දිය,junction,කච්චිගල්ආර,493-001|16,highest-confidence of 4 route appearance(s),4,3,Kachchigalara Junction,transliterated,,,,auto
 LK01224,කජ්ජුහේන හන්දිය/5කි.මී. කණුව,junction,කජ්ජුහේන,060-003|81,only route appearance,1,0,Kajju Hena Junction / 5 km Kanuwa,matched_place_name,,,,auto
-LK01225,කජු සංස්ථා නිළ නිවාස,locality,කජු සංස්ථා නිළ නිවාස,032-008|116,only route appearance,1,0,Kaju Sanstha Nila Niwasa,transliterated,LK01226,11161,,auto
-LK01226,කජු සංස්ථා නිළ නිවාස,locality,කජු සංස්ථා නිළ නිවාස,003|106,highest-confidence of 35 route appearance(s),35,34,Kaju Sanstha Nila Niwasa,transliterated,LK01227,4295,,auto
-LK01227,කජු සංස්ථා නිළ නිවාස,locality,කජු සංස්ථා නිළ නිවාස,122/750|118,only route appearance,1,0,Kaju Sanstha Nila Niwasa,transliterated,LK01226,4295,,auto
+LK01226,කජු සංස්ථා නිළ නිවාස,locality,කජු සංස්ථා නිළ නිවාස,003|106,highest-confidence of 36 route appearance(s),36,35,Kaju Sanstha Nila Niwasa,transliterated,LK01227,4577,,auto
+LK01227,කජු සංස්ථා නිළ නිවාස,locality,කජු සංස්ථා නිළ නිවාස,122/750|118,only route appearance,1,0,Kaju Sanstha Nila Niwasa,transliterated,LK01226,4577,,auto
 LK01228,කජුගම,locality,කජුගම,001|23,highest-confidence of 131 route appearance(s),131,130,Kajugama,matched_place_name,,,,auto
 LK01229,කජුවත්ත,locality,කජුවත්ත,022-005/217|5,highest-confidence of 17 route appearance(s),17,16,Kajuwattha,transliterated,LK01230,51943,,auto
 LK01230,කජුවත්ත,locality,කජුවත්ත,025/935/819|144,highest-confidence of 4 route appearance(s),4,3,Kajuwattha,transliterated,LK01229,51943,,auto
@@ -1257,11 +1238,8 @@ LK01255,කටුබැද්ද හන්දිය,junction,කටුබැද�
 LK01256,කටුමාන,locality,කටුමාන,010|92,highest-confidence of 14 route appearance(s),14,13,Katumana,matched_place_name,,,,auto
 LK01257,කටුවන,locality,කටුවන,025/363|16,highest-confidence of 11 route appearance(s),11,10,Katuwana,matched_place_name,,,,auto
 LK01258,කටුවන හන්දිය (ඌරුබොක්ක පාර),junction,කටුවන,363-005|22,only route appearance,1,0,Katuwana Junction (Oorubokka Para),matched_place_name,,,,auto
-LK01259,කටුවැව (ඩි.ඒ. රාජපක්ෂ ම.වි.),locality,කටුවැව,032/574|107,only route appearance,1,0,Katuwewa (Di.e. Rajapaksha Ma.wi.),transliterated,LK01260,4945,,auto
-LK01260,කටුවැව (ඩි.ඒ. රාජපක්ෂ ම.වි.),locality,කටුවැව,011-001-001|26,highest-confidence of 3 route appearance(s),3,2,Katuwewa (Di.e. Rajapaksha Ma.wi.),matched_place_name,LK01259,4945,,auto
-LK01261,කටුවැව ගුවන් පාලම,bridge,කටුවැව ගුවන්,032-008|117,only route appearance,1,0,Katuwewa Guwan Bridge,transliterated,LK01262,11738,,auto
-LK01262,කටුවැව ගුවන් පාලම,bridge,කටුවැව ගුවන්,032-000/NEW|37,only route appearance,1,0,Katuwewa Guwan Bridge,transliterated,LK01263,5918,,auto
-LK01263,කටුවැව ගුවන් පාලම,bridge,කටුවැව ගුවන්,069/015/087|1,highest-confidence of 36 route appearance(s),36,35,Katuwewa Guwan Bridge,transliterated,LK01262,5918,,auto
+LK01260,කටුවැව (ඩි.ඒ. රාජපක්ෂ ම.වි.),locality,කටුවැව,011-001-001|26,highest-confidence of 3 route appearance(s),3,2,Katuwewa (Di.e. Rajapaksha Ma.wi.),matched_place_name,LK05295,595,,auto
+LK01263,කටුවැව ගුවන් පාලම,bridge,කටුවැව ගුවන්,069/015/087|1,highest-confidence of 38 route appearance(s),38,37,Katuwewa Guwan Bridge,transliterated,,,,auto
 LK01264,කඩදාසි කම්හල,factory,කඩදාසි,122/210-002|96,only route appearance,1,0,Kadadasi Factory,transliterated,LK01265,3941,,auto
 LK01265,කඩදාසි කම්හල,factory,කඩදාසි,011/342|4,only route appearance,1,0,Kadadasi Factory,transliterated,LK01264,3941,,auto
 LK01266,කඩදෙනවැව (18 කි.මී. කණුව),locality,කඩදෙනවැව,549-004|40,only route appearance,1,0,Kadadenawewa (18 km Kanuwa),transliterated,,,,auto
@@ -1660,8 +1638,8 @@ LK01658,කුඩගලහේන පාර,road,කුඩගලහේන,042/384
 LK01659,කුඩමාදුව,locality,කුඩමාදුව,255/098-008|10,only route appearance,1,0,Kudamaduwa,transliterated,,,,auto
 LK01660,කුඩා ඉඳිවැව පන්සල,religious,කුඩා ඉඳිවැව,300-010|5,only route appearance,1,0,Kuda Indiwewa Temple,transliterated,,,,auto
 LK01661,කුඩා ඉඳිවැව හන්දිය,junction,කුඩා ඉඳිවැව,300-010|4,only route appearance,1,0,Kuda Indiwewa Junction,transliterated,,,,auto
-LK01662,කුඩා ඔය,locality,කුඩා ඔය,017/098|133,highest-confidence of 15 route appearance(s),15,14,Kuda Oya,transliterated,LK01663,914,,auto
-LK01663,කුඩා ඔය,locality,කුඩා ඔය,010|30,highest-confidence of 31 route appearance(s),31,30,Kuda Oya,matched_place_name,LK01662,914,,auto
+LK01662,කුඩා ඔය,locality,කුඩා ඔය,017/098|133,highest-confidence of 4 route appearance(s),4,3,Kuda Oya,transliterated,LK01663,914,,auto
+LK01663,කුඩා ඔය,locality,කුඩා ඔය,010|30,highest-confidence of 42 route appearance(s),42,41,Kuda Oya,matched_place_name,LK01662,914,,auto
 LK01664,කුඩා ඔය,locality,කුඩා ඔය,013-002|64,highest-confidence of 5 route appearance(s),5,4,Kuda Oya,matched_place_name,,,,auto
 LK01665,කුඩා ඔය සමුපකාරය,locality,කුඩා ඔය සමුපකාරය,010|31,highest-confidence of 44 route appearance(s),44,43,Kuda Oya Samupakaraya,transliterated,,,,auto
 LK01666,කුඩා ඔය සමූපකාරය,locality,කුඩා ඔය සමූපකාරය,027/218/049|29,highest-confidence of 2 route appearance(s),2,1,Kuda Oya Samoopakaraya,transliterated,,,,auto
@@ -1864,8 +1842,7 @@ LK01862,කොහොඹගස්කඩ 3කි.මී.,locality,කොහොඹ�
 LK01863,කොහොඹගස්තලාව හමුදා කඳවුර,military,කොහොඹගස්තලාව,022-002|88,highest-confidence of 15 route appearance(s),15,14,Kohombagastalawa Tank Army Camp,matched_place_name,,,,auto
 LK01864,කොහොඹදෙණිය පාසල,school,කොහොඹදෙණිය,001-004/671|33,only route appearance,1,0,Kohombadeniya School,transliterated,,,,auto
 LK01865,කොහොලන්කල,locality,කොහොලන්කල,060/032|77,only route appearance,1,0,Koholankala,matched_place_name,,,,auto
-LK01866,කොහොලන්කල (කෝසලාරාමය),locality,කොහොලන්කල,032-008|124,only route appearance,1,0,Koholankala (Kosalaramaya),transliterated,LK01867,34543,,auto
-LK01867,කොහොලන්කල (කෝසලාරාමය),locality,කොහොලන්කල,003|114,highest-confidence of 28 route appearance(s),28,27,Koholankala (Kosalaramaya),matched_place_name,LK01866,34543,,auto
+LK01867,කොහොලන්කල (කෝසලාරාමය),locality,කොහොලන්කල,003|114,highest-confidence of 28 route appearance(s),28,27,Koholankala (Kosalaramaya),matched_place_name,LK05296,8958,,auto
 LK01868,කොහොලන්වල,locality,කොහොලන්වල,041-001/962|22,highest-confidence of 37 route appearance(s),37,36,Koholanwala,matched_place_name,,,,auto
 LK01869,කොහොල්දෙනිය (ප්‍රජා ශාලාව),locality,කොහොල්දෙනිය,016/716|85,only route appearance,1,0,Koholdeniya (Praja Shalawa),transliterated,,,,auto
 LK01870,කොළඹ,locality,කොළඹ,001|0,highest-confidence of 245 route appearance(s),245,244,Colombo,town_name_table,,,,auto
@@ -2018,7 +1995,6 @@ LK02016,ගල්වංගුව,locality,ගල්වංගුව,021/910-001|1
 LK02017,ගල්වංගුව,locality,ගල්වංගුව,057/221/420|65,only route appearance,1,0,Galwanguwa,transliterated,,,,auto
 LK02018,ගල්වැටවත්ත හන්දිය,junction,ගල්වැටවත්ත,377-002|61,only route appearance,1,0,Galwetawaththa Junction,matched_place_name,,,,auto
 LK02019,ගල්වැන්වැව,locality,ගල්වැන්වැව,006/558|69,only route appearance,1,0,Galwenwewa,transliterated,,,,auto
-LK02020,ගල්වැව නව මයුර විදුහල,school,ගල්වැව නව මයුර,750/003|20,only route appearance,1,0,Galwewa Nawa Mayura School,transliterated,,,,auto
 LK02021,ගල්වැව හන්දිය,junction,ගල්වැව,003/497|94,highest-confidence of 8 route appearance(s),8,7,Galwewa Junction,matched_place_name,,,,auto
 LK02022,ගලිගමුව,locality,ගලිගමුව,001|37,highest-confidence of 64 route appearance(s),64,63,Galigamuwa,matched_place_name,,,,auto
 LK02023,ගලෙන්බිඳුනුවැව,locality,ගලෙන්බිඳුනුවැව,015-006|105,highest-confidence of 7 route appearance(s),7,6,Galenbindunuwewa,matched_place_name,,,,auto
@@ -2100,7 +2076,6 @@ LK02098,ගොඩගම හන්දිය (සුල්තානාගොඩ �
 LK02099,ගොඩපිටිය මුස්ලිම් පල්ලිය,religious,ගොඩපිටිය මුස්ලිම්,060-003|78,highest-confidence of 2 route appearance(s),2,1,Godapitiya Muslim Palliya Temple,matched_place_name,,,,auto
 LK02100,ගොඩවාන හන්දිය/සියත පෙර පාසල/සිදුජය,junction,ගොඩවාන,032-008|137,only route appearance,1,0,Godawana Junction / Siyatha Pera Pasala/sidujaya,transliterated,,,,auto
 LK02101,ගොඩවානගොඩ ක.වි,school,ගොඩවානගොඩ,011-001-001|21,highest-confidence of 4 route appearance(s),4,3,Godawanagoda School,matched_place_name,,,,auto
-LK02102,ගොඩවිල් පොකුණ,locality,ගොඩවිල් පොකුණ,122/750|115,only route appearance,1,0,Godawil Pokuna,transliterated,,,,auto
 LK02103,ගොඩවෙල,locality,ගොඩවෙල,002/048|117,highest-confidence of 88 route appearance(s),88,87,Godawela,matched_place_name,,,,auto
 LK02104,ගොඩවෙල හන්දිය,junction,ගොඩවෙල,363-002|2,only route appearance,1,0,Godawela Junction,matched_place_name,,,,auto
 LK02105,ගොඩැල්ලවෙල හන්දිය,junction,ගොඩැල්ලවෙල,011|17,highest-confidence of 22 route appearance(s),22,21,Godellewela Junction,matched_place_name,,,,auto
@@ -2269,7 +2244,7 @@ LK02267,තලකිරියාගම,locality,තලකිරියාගම,0
 LK02268,තලකොල වැව,locality,තලකොල වැව,005/057/540|85,highest-confidence of 3 route appearance(s),3,2,Thalakola Wewa,transliterated,,,,auto
 LK02269,තලපත්ආරුව,locality,තලපත්ආරුව,041-001/962|79,highest-confidence of 6 route appearance(s),6,5,Thalapath Aruwa,matched_place_name,,,,auto
 LK02270,තලපලාකන්ද ක.වි,school,තලපලාකන්ද,042/384-002|88,only route appearance,1,0,Thalapalakanda School,transliterated,,,,auto
-LK02271,තලම්පෝරුව හන්දිය,junction,තලම්පෝරුව,032/574|114,only route appearance,1,0,Thalamporuwa Junction,transliterated,,,,auto
+LK02271,තලම්පෝරුව හන්දිය,junction,තලම්පෝරුව,032/574|114,only route appearance,1,0,Talamporuwa Junction,matched_place_name,,,,auto
 LK02272,තලම්මැහැර,locality,තලම්මැහැර,034-003|17,highest-confidence of 3 route appearance(s),3,2,Thalammehera,matched_place_name,,,,auto
 LK02273,තලල්ල (නාඔටුන්න හන්දිය),locality,තලල්ල,011-001-001|6,only route appearance,1,0,Thalalla (Naotunna Handiya),matched_place_name,,,,auto
 LK02274,තලල්ල පාසල,school,තලල්ල,363-013|45,only route appearance,1,0,Thalalla School,transliterated,LK02275,16830,,auto
@@ -2278,7 +2253,6 @@ LK02276,තලවකැලේ බ.නැ,locality,තලවකැලේ බ.න�
 LK02277,තලවතුගොඩ,locality,තලවතුගොඩ,004-011/174|43,highest-confidence of 2 route appearance(s),2,1,Thalawathugoda,matched_place_name,,,,auto
 LK02278,තලවාකැලේ,locality,තලවාකැලේ,018-005|72,highest-confidence of 4 route appearance(s),4,3,Talawakele,osm_name_pairs,,,,auto
 LK02279,තලවිල,locality,තලවිල,007-001-001|76,highest-confidence of 2 route appearance(s),2,1,Thalawila,matched_place_name,,,,auto
-LK02280,තලවිල ආරණ්‍ය පාර,road,තලවිල ආරණ්‍ය,122/750|111,only route appearance,1,0,Thalawila Aranya Road,transliterated,,,,auto
 LK02281,තලහගම සමුපකාරය,locality,තලහගම සමුපකාරය,060-003|80,only route appearance,1,0,Thalahagama Samupakaraya,transliterated,,,,auto
 LK02282,තල්අඩි හන්දිය,junction,තල්අඩි,004-001|154,highest-confidence of 2 route appearance(s),2,1,Thaladi Junction,transliterated,LK02283,7405,,auto
 LK02283,තල්අඩි හන්දිය,junction,තල්අඩි,084/580/314|193,highest-confidence of 15 route appearance(s),15,14,Thaladi Junction,transliterated,LK02282,7405,,auto
@@ -2717,7 +2691,6 @@ LK02715,නයාමුල්ල,locality,නයාමුල්ල,042/384-002|7
 LK02716,නයාරු කලපුව (නාවික හ ක),locality,නයාරු කලපුව,015/819|188,only route appearance,1,0,Nayaru Kalapuwa (Nawika Ha Ka),transliterated,LK02717,4387,,auto
 LK02717,නයාරු කලපුව (නාවික හ ක),locality,නයාරු කලපුව,025/935/819|269,highest-confidence of 7 route appearance(s),7,6,Nayaru Kalapuwa (Nawika Ha Ka),transliterated,LK02716,4387,,auto
 LK02718,නයිකන්ද මුදුන,locality,නයිකන්ද මුදුන,001-001/245|6,highest-confidence of 7 route appearance(s),7,6,Nayikanda Muduna,transliterated,,,,auto
-LK02719,නයිගල පන්සල,religious,නයිගල,032/574|110,only route appearance,1,0,Nayigala Temple,transliterated,,,,auto
 LK02720,නයිනමඩම,locality,නයිනමඩම,002/004-003|103,highest-confidence of 45 route appearance(s),45,44,Nainamadama,matched_place_name,,,,auto
 LK02721,නයිනමඩු,locality,නයිනමඩු,004/082|103,highest-confidence of 2 route appearance(s),2,1,Nayanamadu,matched_place_name,,,,auto
 LK02722,නයිනමඩු කෝවිල,religious,නයිනමඩු,004/082|101,highest-confidence of 2 route appearance(s),2,1,V/nainamadu Gtms Temple,matched_place_name,,,,auto
@@ -2735,7 +2708,6 @@ LK02733,නල්ලුරුව හන්දිය,junction,නල්ලුර�
 LK02734,නව අධිවේගී මාර්ගය,locality,නව අධිවේගී මාර්ගය,032-006|2,only route appearance,1,0,Nawa Adhiwegee Margaya,transliterated,,,,auto
 LK02735,නව නගරය/ආර්ථික මධ්‍යස්ථානය,town,නව,363-018|21,only route appearance,1,0,Nawa Town / Arthika Madhyasthanaya,transliterated,LK02736,4325,,auto
 LK02736,නව නගරය/ආර්ථික මධ්‍යස්ථානය,town,නව,003/363|85,highest-confidence of 3 route appearance(s),3,2,Nawa Town / Arthika Madhyasthanaya,transliterated,LK02735,4325,,auto
-LK02737,නව මයුරපුර ම.වි/ගල්වැව,school,නව මයුරපුර,122/750|113,only route appearance,1,0,Nawa Mayurapura School / Galwewa,transliterated,,,,auto
 LK02738,නව මැදගම,locality,නව මැදගම,022-005/217|20,highest-confidence of 49 route appearance(s),49,48,Nawa Medagama,matched_place_name,,,,auto
 LK02739,නව වතුර ටැංකිය,locality,නව වතුර ටැංකිය,004-009/916/057|98,highest-confidence of 27 route appearance(s),27,26,Nawa Wathura Tenkiya,transliterated,,,,auto
 LK02740,නවගත්තේගම,locality,නවගත්තේගම,004-009/916-001|70,highest-confidence of 3 route appearance(s),3,2,Nawagattegama,matched_place_name,,,,auto
@@ -3049,8 +3021,7 @@ LK03047,පල්ලෙකැලේ හමුදා කඳවුර,military,ප
 LK03048,පල්ලෙගම හන්දිය,junction,පල්ලෙගම,042/384-002|96,only route appearance,1,0,Pallegama Junction,transliterated,,,,auto
 LK03049,පල්ලෙගම හන්දිය,junction,පල්ලෙගම,015-010|21,highest-confidence of 11 route appearance(s),11,10,Pallegama Junction,transliterated,,,,auto
 LK03050,පල්ලෙබැද්ද,locality,පල්ලෙබැද්ද,003|71,highest-confidence of 43 route appearance(s),43,42,Pallebedda,matched_place_name,,,,auto
-LK03051,පල්ලෙමලල බඳගිරිය හන්දිය,junction,පල්ලෙමලල බඳගිරිය,032-008|126,only route appearance,1,0,Pallemalala Bandagiriya Junction,transliterated,LK03052,44438,,auto
-LK03052,පල්ලෙමලල බඳගිරිය හන්දිය,junction,පල්ලෙමලල බඳගිරිය,003|116,highest-confidence of 29 route appearance(s),29,28,Pallemalala Bandagiriya Junction,transliterated,LK03051,44438,,auto
+LK03052,පල්ලෙමලල බඳගිරිය හන්දිය,junction,පල්ලෙමලල බඳගිරිය,003|116,highest-confidence of 29 route appearance(s),29,28,Pallemalala Bandagiriya Junction,transliterated,LK05302,22069,,auto
 LK03053,පල්ලෙමාඔය පාලම,bridge,පල්ලෙමාඔය,014/021|16,highest-confidence of 9 route appearance(s),9,8,Pallemaoya Bridge,transliterated,,,,auto
 LK03054,පල්ලෙවත්ත විද්‍යාලය,school,පල්ලෙවත්ත,014|44,highest-confidence of 25 route appearance(s),25,24,Pallewattha School,transliterated,,,,auto
 LK03055,පල්ලෙවෙල 8 කි.මී. කණුව,km_post,පල්ලෙවෙල 8,047-003/328|65,only route appearance,1,0,8 km Post,km_post_rule,,,,auto
@@ -3191,7 +3162,6 @@ LK03189,පිටබැද්දර,locality,පිටබැද්දර,060|84,
 LK03190,පිටබැද්දර/ඇල්ල 12 කි.මී. කණුව,locality,පිටබැද්දර,002/368|89,only route appearance,1,0,Pitabeddara / Ella 12 km Kanuwa,matched_place_name,,,,auto
 LK03191,පිටවල පාසල,school,පිටවල,013-002|46,highest-confidence of 11 route appearance(s),11,10,Pitawala School,matched_place_name,,,,auto
 LK03192,පිටවල්ගමුව ක.වි,school,පිටවල්ගමුව,363-002|1,only route appearance,1,0,Pitawalgamuwa School,transliterated,,,,auto
-LK03193,පිටවාන,locality,පිටවාන,017/098|109,highest-confidence of 15 route appearance(s),15,14,Pitawana,transliterated,,,,auto
 LK03194,පිටවාන (දිස්ත්‍රික් මායිම),locality,පිටවාන,021/910-001|153,highest-confidence of 4 route appearance(s),4,3,Pitawana (Disthrik Mayima),matched_place_name,,,,auto
 LK03195,පිට්ටුගල අමාවතුර අසපුව,locality,පිට්ටුගල අමාවතුර අසපුව,017|17,highest-confidence of 10 route appearance(s),10,9,Pittugala Amawathura Asapuwa,transliterated,,,,auto
 LK03196,පිටිගල (සණස),locality,පිටිගල,399|17,only route appearance,1,0,Pitigala (Sanasa),transliterated,,,,auto
@@ -3379,9 +3349,8 @@ LK03377,පොල්වත්ත හන්දිය,junction,පොල්වත�
 LK03378,පොල්වත්ත හන්දිය,junction,පොල්වත්ත,064/098|161,highest-confidence of 6 route appearance(s),6,5,Polwatta Junction,matched_place_name,LK03379,884,,auto
 LK03379,පොල්වත්ත හන්දිය,junction,පොල්වත්ත,021/910-001|159,highest-confidence of 4 route appearance(s),4,3,Polwattha Junction,transliterated,LK03378,884,,auto
 LK03380,පොලාඹේගොඩ,locality,පොලාඹේගොඩ,001-002/402|52,highest-confidence of 2 route appearance(s),2,1,Polambegoda,matched_place_name,,,,auto
-LK03381,පොලිස් මුර පොළ,market,පොලිස් මුර,017/098|119,highest-confidence of 15 route appearance(s),15,14,Polis Mura Market,transliterated,LK03382,9952,,auto
-LK03382,පොලිස් මුර පොළ,market,පොලිස් මුර,025|35,highest-confidence of 10 route appearance(s),10,9,Polis Mura Market,transliterated,LK03383,3356,,auto
-LK03383,පොලිස් මුර පොළ,market,පොලිස් මුර,363/001|23,only route appearance,1,0,Polis Mura Market,transliterated,LK03382,3356,,auto
+LK03382,පොලිස් මුර පොළ,market,පොලිස් මුර,017/098|119,highest-confidence of 25 route appearance(s),25,24,Polis Mura Market,transliterated,LK03383,3996,,auto
+LK03383,පොලිස් මුර පොළ,market,පොලිස් මුර,363/001|23,only route appearance,1,0,Polis Mura Market,transliterated,LK03382,3996,,auto
 LK03384,පොලිසිය,locality,පොලිසිය,010|80,highest-confidence of 14 route appearance(s),14,13,Polisiya,transliterated,,,,auto
 LK03385,පොලිසිය වටරවුම,locality,පොලිසිය වටරවුම,015/182/122|120,only route appearance,1,0,Polisiya Watarawuma,transliterated,,,,auto
 LK03386,පොලේගොඩ හන්දිය,junction,පොලේගොඩ,285/001|6,highest-confidence of 2 route appearance(s),2,1,Polegoda Junction,matched_place_name,,,,auto
@@ -3521,16 +3490,13 @@ LK03519,බාලසූරිය මාවත හන්දිය,junction,බා
 LK03520,බාස්වාඩිය,locality,බාස්වාඩිය,018-701|73,only route appearance,1,0,Baswadiya,transliterated,,,,auto
 LK03521,බැද්දෙවැව පන්සල,religious,බැද්දෙවැව,122/750|106,highest-confidence of 2 route appearance(s),2,1,Beddewewa Temple,transliterated,,,,auto
 LK03522,බැදි වැව,locality,බැදි වැව,002/048|187,highest-confidence of 57 route appearance(s),57,56,Po/bendiwewa,matched_place_name,,,,auto
-LK03523,බැදි වැව ම.වි.,school,බැදි වැව,750/003|18,only route appearance,1,0,Bedi Wewa School,transliterated,,,,auto
 LK03524,බැදි වැව ම.වි.,school,බැදි වැව,025/076|148,highest-confidence of 4 route appearance(s),4,3,Bedi Wewa School,transliterated,,,,auto
-LK03525,බැදිගම පුරාණ විහාරය,religious,බැදිගම පුරාණ,032/574|106,only route appearance,1,0,Bedigama Purana Temple,transliterated,LK03526,2771,,auto
-LK03526,බැදිගම පුරාණ විහාරය,religious,බැදිගම පුරාණ,011-001-001|25,highest-confidence of 3 route appearance(s),3,2,Bedigama Purana Temple,transliterated,LK03525,2771,,auto
+LK03526,බැදිගම පුරාණ විහාරය,religious,බැදිගම පුරාණ,011-001-001|25,highest-confidence of 4 route appearance(s),4,3,Bedigama Purana Temple,transliterated,,,,auto
 LK03527,බැබිල හන්දිය (හඳගිරිය උ.තැ.කා.),junction,බැබිල,098/487|82,only route appearance,1,0,Bebila Junction (Handagiriya U.the.ka.),transliterated,,,,auto
 LK03528,බැම්ම ළග,locality,බැම්ම ළග,042/384-002|98,only route appearance,1,0,Bemma Laga,transliterated,,,,auto
 LK03529,බැමිණියන්වල,locality,බැමිණියන්වල,003|98,highest-confidence of 11 route appearance(s),11,10,Beminiyanwala,transliterated,,,,auto
 LK03530,බැරගම හන්දිය,junction,බැරගම,002-006|94,highest-confidence of 4 route appearance(s),4,3,Beragama Junction,matched_place_name,LK03531,889,,auto
 LK03531,බැරගම හන්දිය,junction,බැරගම,060-003|84,only route appearance,1,0,Beragama Junction,matched_place_name,LK03530,889,,auto
-LK03532,බැල්ලගස්වැව හන්දිය (අමරදේව වැව),junction,බැල්ලගස්වැව,750/003|21,only route appearance,1,0,Bellagaswewa Junction (Amaradewa Wewa),transliterated,,,,auto
 LK03533,බැල්ලපිටිය හන්දිය,junction,බැල්ලපිටිය,285/001|20,highest-confidence of 5 route appearance(s),5,4,Bellapitiya Junction,matched_place_name,,,,auto
 LK03534,බැලුන්ගල,locality,බැලුන්ගල,010|85,highest-confidence of 14 route appearance(s),14,13,Balungala,matched_place_name,,,,auto
 LK03535,බැලුන්ගල,locality,බැලුන්ගල,005/057/540|65,highest-confidence of 19 route appearance(s),19,18,Belungala,transliterated,,,,auto
@@ -3557,7 +3523,6 @@ LK03555,බී ඕ පී - 400,locality,බී ඕ පී - 400,041-001/962|80,
 LK03556,බී.ඩබ්.ඩී,locality,බී.ඩබ්.ඩී,018-002/711|66,only route appearance,1,0,Bee.dab.dee,transliterated,,,,auto
 LK03557,බු වැලිකඩ,locality,බු වැලිකඩ,626/043/087|56,only route appearance,1,0,Buwalikada Shed,matched_place_name,,,,auto
 LK03558,බුජ්ජම්පොල පන්සල් හන්දිය,junction,බුජ්ජම්පොල පන්සල්,092/929-001|27,highest-confidence of 2 route appearance(s),2,1,Bujjampola Pansal Junction,transliterated,,,,auto
-LK03559,බුතරංකන්ද (15 කි.මී.කණුව),locality,බුතරංකන්ද,750/003|17,only route appearance,1,0,Butharankanda (15 km Kanuwa),transliterated,,,,auto
 LK03560,බුත්කන්ද,locality,බුත්කන්ද,311/099/062|130,only route appearance,1,0,Buthkanda,transliterated,,,,auto
 LK03561,බුත්කන්ද විද්‍යාලය,school,බුත්කන්ද,311/099/062|129,only route appearance,1,0,Buthkanda School,matched_place_name,,,,auto
 LK03562,බුත්ගමුයාය උපාසක අරාව,locality,බුත්ගමුයාය උපාසක අරාව,122/098/199-002|152,only route appearance,1,0,Buthgamuyaya Upasaka Arawa,transliterated,,,,auto
@@ -3570,11 +3535,7 @@ LK03568,බුදුගේහින්න පන්සල,religious,බුදු
 LK03569,බුදුරුවකන්ද,locality,බුදුරුවකන්ද,004-009/916/057|83,highest-confidence of 19 route appearance(s),19,18,Buduruwakanda,matched_place_name,,,,auto
 LK03570,බුදුරුවගල හන්දිය,junction,බුදුරුවගල,010|40,highest-confidence of 46 route appearance(s),46,45,Buduruwagala Junction,matched_place_name,,,,auto
 LK03571,බුදුරුවයාය (බුදුපිළිමය පාර),locality,බුදුරුවයාය,082/580/022|120,highest-confidence of 10 route appearance(s),10,9,Buduruwayaya (Budupilimaya Para),transliterated,,,,auto
-LK03572,බුන්දල ජාතික උද්‍යාන කාර්යාලය,office,බුන්දල ජාතික උද්‍යාන,032-008|128,only route appearance,1,0,Bundala Jathika Udyana Office,transliterated,,,,auto
-LK03573,බුන්දල ජාතික උද්‍යාන පිවිසුම් දොරටුව,locality,බුන්දල ජාතික උද්‍යාන පිවිසුම් දොරටුව,032-008|129,only route appearance,1,0,Bundala Jathika Udyana Piwisum Doratuwa,transliterated,,,,auto
-LK03574,බුන්දල ලුණු ලේවාය පාර,road,බුන්දල ලුණු ලේවාය,032-008|130,only route appearance,1,0,Bundala Lunu Lewaya Road,transliterated,,,,auto
 LK03575,බුන්දල හන්දිය (කිරින්ද පාර),junction,බුන්දල,345-002|47,only route appearance,1,0,Bundala Junction (Kirinda Para),transliterated,,,,auto
-LK03576,බුන්දල හන්දිය/කිරින්ද පාර,junction,බුන්දල,032-008|127,only route appearance,1,0,Bundala Junction / Kirinda Para,transliterated,,,,auto
 LK03577,බුබුල,locality,බුබුල,014/021|54,highest-confidence of 17 route appearance(s),17,16,Bubula,matched_place_name,LK03578,3570,,auto
 LK03578,බුබුල,locality,බුබුල,038-006|116,only route appearance,1,0,Bubula,transliterated,LK03577,3570,,auto
 LK03579,බුරුත හන්දිය,junction,බුරුත,017/098|152,highest-confidence of 44 route appearance(s),44,43,Burutha Junction,transliterated,,,,auto
@@ -3642,7 +3603,6 @@ LK03640,බොරළුහේන/තවලම පාර,locality,බොරළු
 LK03641,බොරළුහේන/මාපලගම පාර,locality,බොරළුහේන,042-009|47,highest-confidence of 2 route appearance(s),2,1,Boraluhena / Mapalagama Para,matched_place_name,,,,auto
 LK03642,බොරැල්ල,locality,බොරැල්ල,001-002/178|47,highest-confidence of 15 route appearance(s),15,14,Borella,town_name_table,,,,auto
 LK03643,බොල්ගොඩ පන්සල,religious,බොල්ගොඩ,064/098|4,highest-confidence of 3 route appearance(s),3,2,Bolgoda Temple,matched_place_name,,,,auto
-LK03644,බොල්හිද (11 කි.මී. කණුව),locality,බොල්හිද,750/003|19,only route appearance,1,0,Bolhida (11 km Kanuwa),transliterated,,,,auto
 LK03645,බෝකුන්දර,locality,බෝකුන්දර,002-001/425/162|53,highest-confidence of 2 route appearance(s),2,1,Bokundara,matched_place_name,,,,auto
 LK03646,බෝගම්පිටිය,locality,බෝගම්පිටිය,314/580-001/043|51,only route appearance,1,0,Bogampitiya,transliterated,,,,auto
 LK03647,බෝගස් හන්දිය,junction,බෝගස්,022/075|104,highest-confidence of 7 route appearance(s),7,6,Bogas Junction,transliterated,LK03648,2975,,auto
@@ -3807,9 +3767,8 @@ LK03805,මල්වානේගම,locality,මල්වානේගම,004-009
 LK03806,මලේගොඩ/දොඩම්ගොඩ පාර,locality,මලේගොඩ,002|23,highest-confidence of 52 route appearance(s),52,51,Malegoda / Dodamgoda Para,transliterated,,,,auto
 LK03807,මව්අරාව පාලම,bridge,මව්අරාව,025-001|6,highest-confidence of 7 route appearance(s),7,6,Mawarawa Bridge,transliterated,LK03808,4520,,auto
 LK03808,මව්අරාව පාලම,bridge,මව්අරාව,363-018|28,only route appearance,1,0,Mawarawa Bridge,transliterated,LK03807,4520,,auto
-LK03809,මව්ආර පාලම,bridge,මව්ආර,017/098|116,highest-confidence of 15 route appearance(s),15,14,Mawara Bridge,transliterated,LK03810,10123,,auto
 LK03810,මව්ආර පාලම,bridge,මව්ආර,025|30,highest-confidence of 4 route appearance(s),4,3,Mawara Bridge,transliterated,LK03811,5037,,auto
-LK03811,මව්ආර පාලම,bridge,මව්ආර,497-006|10,only route appearance,1,0,Mawara Bridge,transliterated,LK03810,5037,,auto
+LK03811,මව්ආර පාලම,bridge,මව්ආර,497-006|10,only route appearance,1,0,Mawara Bridge,transliterated,LK05312,3389,,auto
 LK03812,මවුන්ට්වෙරන් (කෝවිල),locality,මවුන්ට්වෙරන්,018-701|70,only route appearance,1,0,Mawuntweran (Kowila),transliterated,,,,auto
 LK03813,මහ ඉංගිරිය/මංකඩ පාර,locality,මහ ඉංගිරිය,015-010|1,only route appearance,1,0,Maha Ingiriya / Mankada Para,matched_place_name,LK03814,4742,,auto
 LK03814,මහ ඉංගිරිය/මංකඩ පාර,locality,මහ ඉංගිරිය,126/069|18,only route appearance,1,0,Maha Ingiriya / Mankada Para,osm_name_pairs_word_by_word,LK03813,4742,,auto
@@ -3818,12 +3777,9 @@ LK03816,මහ ඉඳුරුව දුම්රියපොළ,locality,මහ
 LK03817,මහ ඉලුප්පල්ලම,locality,මහ ඉලුප්පල්ලම,015-001|95,highest-confidence of 11 route appearance(s),11,10,Maha Iluppallama,transliterated,,,,auto
 LK03818,මහ කැලේ,locality,මහ කැලේ,014/021|45,highest-confidence of 6 route appearance(s),6,5,Mahakele,matched_place_name,,,,auto
 LK03819,මහ මෝදර රෝහල,hospital,මහ මෝදර,002|56,highest-confidence of 45 route appearance(s),45,44,Mahamodara Hospital,matched_place_name,,,,auto
-LK03820,මහ වැව පාර,road,මහ වැව,017/098|120,highest-confidence of 15 route appearance(s),15,14,Maha Wewa Road,transliterated,LK03821,10397,,auto
-LK03821,මහ වැව පාර,road,මහ වැව,025|36,highest-confidence of 10 route appearance(s),10,9,Maha Wewa Road,transliterated,LK03822,4269,,auto
-LK03822,මහ වැව පාර,road,මහ වැව,363/001|24,only route appearance,1,0,Maha Wewa Road,transliterated,LK03821,4269,,auto
+LK03821,මහ වැව පාර,road,මහ වැව,017/098|120,highest-confidence of 25 route appearance(s),25,24,Maha Wewa Road,transliterated,LK03822,4637,,auto
+LK03822,මහ වැව පාර,road,මහ වැව,363/001|24,only route appearance,1,0,Maha Wewa Road,transliterated,LK03821,4637,,auto
 LK03823,මහ විලච්චිය (ග්‍රාමීය රෝහල),locality,මහ විලච්චිය,057-016|74,highest-confidence of 2 route appearance(s),2,1,Maha Wilachchiya (Grameeya Rohala),matched_place_name,,,,auto
-LK03824,මහආර පාලම,bridge,මහආර,122/750|109,only route appearance,1,0,Mahaara Bridge,transliterated,,,,auto
-LK03825,මහඇල හන්දිය,junction,මහඇල,032/574|116,only route appearance,1,0,Mahaela Junction,transliterated,,,,auto
 LK03826,මහඇල හන්දිය,junction,මහඇල,048-016|136,only route appearance,1,0,Mahaela Junction,transliterated,,,,auto
 LK03827,මහඋල්පත,locality,මහඋල්පත,041-002/686|88,only route appearance,1,0,Mahaulpatha,transliterated,,,,auto
 LK03828,මහඋස්වැව (ශ්‍රී රතනපාල ම.වි),locality,මහඋස්වැව,004-009/916|67,highest-confidence of 3 route appearance(s),3,2,Mahauswewa (Shree Rathanapala Ma.wi),matched_place_name,,,,auto
@@ -3864,8 +3820,7 @@ LK03862,මහයියාව බී.එම්.සී හන්දිය,junctio
 LK03863,මහර හන්දිය,junction,මහර,001|7,highest-confidence of 110 route appearance(s),110,109,Mahara Junction,matched_place_name,,,,auto
 LK03864,මහරගම,locality,මහරගම,099|8,highest-confidence of 28 route appearance(s),28,27,Maharagama,town_name_table,,,,auto
 LK03865,මහරගම හන්දිය (අලව්ව පාර),junction,මහරගම,057/221/420|57,only route appearance,1,0,Maharagama Junction (Alawwa Para),town_name_table,,,,auto
-LK03866,මහලේවාය කාර්යාලය,office,මහලේවාය,032-008|123,only route appearance,1,0,Mahalewaya Office,transliterated,LK03867,30558,,auto
-LK03867,මහලේවාය කාර්යාලය,office,මහලේවාය,003|113,highest-confidence of 29 route appearance(s),29,28,Mahalewaya Office,transliterated,LK03866,30558,,auto
+LK03867,මහලේවාය කාර්යාලය,office,මහලේවාය,003|113,highest-confidence of 29 route appearance(s),29,28,Mahalewaya Office,transliterated,LK05315,5099,,auto
 LK03868,මහවල කඳවුර,military,මහවල,035-303|129,highest-confidence of 10 route appearance(s),10,9,Mahawala Army Camp,transliterated,,,,auto
 LK03869,මහවැලි හන්දිය,junction,මහවැලි,041-001/962|29,highest-confidence of 35 route appearance(s),35,34,Mahaweli Junction,transliterated,,,,auto
 LK03870,මහවැලිගම,locality,මහවැලිගම,018-701|75,only route appearance,1,0,Mahaweligama,transliterated,,,,auto
@@ -3905,7 +3860,6 @@ LK03903,මාකුඹුර,locality,මාකුඹුර,122/069/045|11,high
 LK03904,මාකුඹුර නවීන බස් නැවතුම්පොළ,bus_stand,මාකුඹුර,015/182/122|3,highest-confidence of 28 route appearance(s),28,27,Makumbura Bus Stand,matched_place_name,,,,auto
 LK03905,මාකුඹුර හන්දිය,junction,මාකුඹුර,002/382|67,highest-confidence of 2 route appearance(s),2,1,Makumbura Junction,matched_place_name,,,,auto
 LK03906,මාකුඹුර හන්දිය/යක්කලමුල්ල පාර,junction,මාකුඹුර,377-002|67,only route appearance,1,0,Makumbura Junction / Yakkalamulla Para,matched_place_name,,,,auto
-LK03907,මාගම අක්කර 18 හන්දිය,junction,මාගම අක්කර 18,032-008|135,only route appearance,1,0,Magama Akkara 18 Junction,transliterated,,,,auto
 LK03908,මාගම්මන,locality,මාගම්මන,013-002|29,highest-confidence of 30 route appearance(s),30,29,Magammana,matched_place_name,,,,auto
 LK03909,මාගල්ලෙන,locality,මාගල්ලෙන,002/048|163,highest-confidence of 66 route appearance(s),66,65,Magallena,transliterated,,,,auto
 LK03910,මාගස්තොට/සඳතැන්න පාර,locality,මාගස්තොට,013-004|30,highest-confidence of 14 route appearance(s),14,13,Magasthota / Sandathenna Para,matched_place_name,,,,auto
@@ -4041,7 +3995,6 @@ LK04039,මැල්ලව මධ්‍යම බෙහෙත් ශාලාව
 LK04040,මැල්සිරිපුර,locality,මැල්සිරිපුර,049/950|61,highest-confidence of 97 route appearance(s),97,96,Melsiripura,matched_place_name,,,,auto
 LK04041,මැලැහැගොඩ,locality,මැලැහැගොඩ,060|62,highest-confidence of 8 route appearance(s),8,7,Melehegoda,transliterated,,,,auto
 LK04042,මෑල්ලන්කුලම (කොට්ටුකච්චිය විද්‍යාලය),locality,මෑල්ලන්කුලම,081/048|7,only route appearance,1,0,Mellankulama (Kottukachchiya Widyalaya),transliterated,,,,auto
-LK04043,මිණිකිරුළ පුරාණ විහාරය,religious,මිණිකිරුළ පුරාණ,122/750|112,only route appearance,1,0,Minikirula Purana Temple,transliterated,,,,auto
 LK04044,මිද්දෙණිය,locality,මිද්දෙණිය,003-001/339|96,highest-confidence of 18 route appearance(s),18,17,Middeniya,matched_place_name,,,,auto
 LK04045,මිද්දෙනිය බස්ගාල,locality,මිද්දෙනිය බස්ගාල,011-001-001|33,only route appearance,1,0,Middeniya Basgala,transliterated,,,,auto
 LK04046,මිදිගම,locality,මිදිගම,002|69,highest-confidence of 45 route appearance(s),45,44,Midigama,transliterated,,,,auto
@@ -4060,8 +4013,7 @@ LK04058,මිනෝඩයි කඩ්ඩු,locality,මිනෝඩයි ක
 LK04059,මිරහල් ගමුව (දෙහිවින්න විද්‍යාල පාර),locality,මිරහල් ගමුව,013-004|52,highest-confidence of 5 route appearance(s),5,4,Mirahal Gamuwa (Dehiwinna Widyala Para),transliterated,,,,auto
 LK04060,මිරහවත්ත තැපැල් කාර්යාලය,office,මිරහවත්ත තැපැල්,010|72,highest-confidence of 6 route appearance(s),6,5,Mirahawattha Thepel Office,transliterated,,,,auto
 LK04061,මිරිගම,locality,මිරිගම,057/221/420|50,only route appearance,1,0,Mirigama,matched_place_name,,,,auto
-LK04062,මිරිජ්ජවිල (සූරිය වැව පාර හන්දිය),locality,මිරිජ්ජවිල,032-008|115,only route appearance,1,0,Mirijjawila (Sooriya Wewa Para Handiya),transliterated,LK04063,7308,,auto
-LK04063,මිරිජ්ජවිල (සූරිය වැව පාර හන්දිය),locality,මිරිජ්ජවිල,027-002|58,highest-confidence of 33 route appearance(s),33,32,Mirijjawila (Sooriya Wewa Para Handiya),transliterated,LK04062,7308,,auto
+LK04063,මිරිජ්ජවිල (සූරිය වැව පාර හන්දිය),locality,මිරිජ්ජවිල,027-002|58,highest-confidence of 34 route appearance(s),34,33,Mirijjawila (Sooriya Wewa Para Handiya),transliterated,,,,auto
 LK04064,මිරිජ්ජවිල (සූරියවැව පාර හන්දිය),locality,මිරිජ්ජවිල,032-000/NEW|35,only route appearance,1,0,Mirijjawila (Sooriyawewa Para Handiya),transliterated,LK04065,2760,,auto
 LK04065,මිරිජ්ජවිල (සූරියවැව පාර හන්දිය),locality,මිරිජ්ජවිල,060/032|68,highest-confidence of 2 route appearance(s),2,1,Mirijjawila (Sooriyawewa Para Handiya),transliterated,LK04064,2760,,auto
 LK04066,මිරිජ්ජවිල/ගාලු පාර,locality,මිරිජ්ජවිල,122/750|117,only route appearance,1,0,Mirijjawila / Galu Para,transliterated,,,,auto
@@ -4320,7 +4272,6 @@ LK04318,රංටැඹේ පාලම,bridge,රංටැඹේ,014/021|40,hig
 LK04319,රංවල හන්දිය,junction,රංවල,001|39,highest-confidence of 69 route appearance(s),69,68,Ranwala Junction,matched_place_name,,,,auto
 LK04320,රක්ගහවත්ත තේ පරීක්ෂණායතනය,locality,රක්ගහවත්ත තේ පරීක්ෂණායතනය,042/384-002|95,only route appearance,1,0,Rakgahawattha The Pareekshanayathanaya,transliterated,,,,auto
 LK04321,රක්වාන බස් නැවතුම්පොළ,bus_stand,රක්වාන,067|71,highest-confidence of 4 route appearance(s),4,3,Rakwana Bus Stand,matched_place_name,,,,auto
-LK04322,රකිතවැව පාර,road,රකිතවැව,032-008|132,only route appearance,1,0,Rakithawewa Road,transliterated,,,,auto
 LK04323,රජ ඇල හන්දිය,junction,රජ ඇල,025/076|154,highest-confidence of 57 route appearance(s),57,56,Raja Ela Junction,matched_place_name,,,,auto
 LK04324,රජගලතැන්න/බක්කිඇල,locality,රජගලතැන්න,022-002|93,highest-confidence of 15 route appearance(s),15,14,Rajagalathenna / Bakkiela,matched_place_name,,,,auto
 LK04325,රජදහන (මහේන්ද්‍ර විජේරත්න මාවත),locality,රජදහන,057/221/420|49,only route appearance,1,0,Rajadahana (Mahendra Wijerathna Mawatha),transliterated,,,,auto
@@ -4583,7 +4534,6 @@ LK04581,වලල්ගොඩ,locality,වලල්ගොඩ,025|17,highest-conf
 LK04582,වලල්ගොඩ මහා විද්‍යාලය,school,වලල්ගොඩ,566|7,only route appearance,1,0,Walalgoda School,transliterated,,,,auto
 LK04583,වලල්ගොඩ හන්දිය,junction,වලල්ගොඩ,069/015-001|18,highest-confidence of 3 route appearance(s),3,2,Walalgoda Junction,transliterated,LK04584,4557,,auto
 LK04584,වලල්ගොඩ හන්දිය,junction,වලල්ගොඩ,011-001-001|38,only route appearance,1,0,Walalgoda Junction,transliterated,LK04583,4557,,auto
-LK04585,වලව වන උද්‍යාන හන්දිය,junction,වලව වන උද්‍යාන,017/098|111,highest-confidence of 15 route appearance(s),15,14,Walawa Wana Udyana Junction,transliterated,,,,auto
 LK04586,වලව්කඩේ,locality,වලව්කඩේ,067|64,highest-confidence of 4 route appearance(s),4,3,Walawkade,matched_place_name,,,,auto
 LK04587,වලස්කැලේ 11 කි.මී.,locality,වලස්කැලේ 11 කි.මී.,001/627-005|103,highest-confidence of 2 route appearance(s),2,1,Walaskale,matched_place_name,,,,auto
 LK04588,වලස්ගල හන්දිය,junction,වලස්ගල,011-002|37,highest-confidence of 21 route appearance(s),21,20,Walasgala Junction,transliterated,,,,auto
@@ -4626,9 +4576,8 @@ LK04624,වාන් ඇල හන්දිය,junction,වාන් ඇල,045/
 LK04625,වාන්කාලෙයි හන්දිය,junction,වාන්කාලෙයි,004-001|153,highest-confidence of 2 route appearance(s),2,1,Wankaleyi Junction,transliterated,LK04626,6771,,auto
 LK04626,වාන්කාලෙයි හන්දිය,junction,වාන්කාලෙයි,004|153,highest-confidence of 11 route appearance(s),11,10,Wankaleyi Junction,transliterated,LK04627,2866,,auto
 LK04627,වාන්කාලෙයි හන්දිය,junction,වාන්කාලෙයි,083|37,highest-confidence of 4 route appearance(s),4,3,Wankaleyi Junction,transliterated,LK04626,2866,,auto
-LK04628,වාරිමාර්ග ඇල,locality,වාරිමාර්ග ඇල,017/098|118,highest-confidence of 15 route appearance(s),15,14,Warimarga Ela,transliterated,LK04630,8799,,auto
-LK04629,වාරිමාර්ග ඇල,locality,වාරිමාර්ග ඇල,025|34,highest-confidence of 10 route appearance(s),10,9,Warimarga Ela,transliterated,LK04630,3029,,auto
-LK04630,වාරිමාර්ග ඇල,locality,වාරිමාර්ග ඇල,363/001|22,only route appearance,1,0,Warimarga Ela,transliterated,LK04629,3029,,auto
+LK04629,වාරිමාර්ග ඇල,locality,වාරිමාර්ග ඇල,017/098|118,highest-confidence of 25 route appearance(s),25,24,Warimarga Ela,transliterated,LK04630,3418,,auto
+LK04630,වාරිමාර්ග ඇල,locality,වාරිමාර්ග ඇල,363/001|22,only route appearance,1,0,Warimarga Ela,transliterated,LK04629,3418,,auto
 LK04631,වාරිමාර්ග හන්දිය,junction,වාරිමාර්ග,363-018|33,only route appearance,1,0,Warimarga Junction,transliterated,,,,auto
 LK04632,වාරිමාර්ග හන්දිය,junction,වාරිමාර්ග,017/098|212,highest-confidence of 6 route appearance(s),6,5,Varimarga Junction,matched_place_name,,,,auto
 LK04633,වාරිමාර්ග හන්දිය,junction,වාරිමාර්ග,048-002|111,highest-confidence of 10 route appearance(s),10,9,Warimarga Junction,transliterated,,,,auto
@@ -4723,7 +4672,7 @@ LK04721,විජයපුර ගාමන්ට්,locality,විජයපු�
 LK04722,විජයවර්ධනාරාමය,locality,විජයවර්ධනාරාමය,057/221/420|21,highest-confidence of 8 route appearance(s),8,7,Wijayawardhanaramaya,transliterated,,,,auto
 LK04723,විජේරිය සුමන මහා විද්‍යාලය,school,විජේරිය සුමන,067-001|86,only route appearance,1,0,Wijeriya Sumana School,matched_place_name,,,,auto
 LK04724,විජේසූරිය විදුහල,school,විජේසූරිය,006/558|64,only route appearance,1,0,Wijesooriya School,matched_place_name,,,,auto
-LK04725,විතාරන්දෙනිය හන්දිය,junction,විතාරන්දෙනිය,011-001-001|23,highest-confidence of 4 route appearance(s),4,3,Vitharandeniya Junction,matched_place_name,,,,auto
+LK04725,විතාරන්දෙනිය හන්දිය,junction,විතාරන්දෙනිය,011-001-001|23,highest-confidence of 3 route appearance(s),3,2,Vitharandeniya Junction,matched_place_name,LK05320,1008,,auto
 LK04726,විතිකුලිය,locality,විතිකුලිය,092/929/923-2|61,only route appearance,1,0,Vithikuliya,matched_place_name,,,,auto
 LK04727,විතිකුලිය හන්දිය,junction,විතිකුලිය,081/048|27,only route appearance,1,0,Vithikuliya Junction,matched_place_name,,,,auto
 LK04728,විදුලිවැට,locality,විදුලිවැට,048/217/029|180,only route appearance,1,0,Widuliweta,transliterated,,,,auto
@@ -4745,8 +4694,7 @@ LK04743,විහාරගල,locality,විහාරගල,363-005|50,only rou
 LK04744,විහාරගල,locality,විහාරගල,098-007|94,highest-confidence of 10 route appearance(s),10,9,Viharagala,matched_place_name,LK04743,51024,,auto
 LK04745,වීදියවත්ත හන්දිය,junction,වීදියවත්ත,270-017-002|13,highest-confidence of 2 route appearance(s),2,1,Weediyawatta Junction,matched_place_name,,,,auto
 LK04746,වීරකන්ද විදුහල පාර,road,වීරකන්ද විදුහල,042/369|49,highest-confidence of 4 route appearance(s),4,3,Weerakanda Widuhala Road,transliterated,,,,auto
-LK04747,වීරකැටිය,locality,වීරකැටිය,032/574|108,only route appearance,1,0,Weeraketiya,town_name_table,LK04748,6507,,auto
-LK04748,වීරකැටිය,locality,වීරකැටිය,363-012|19,highest-confidence of 2 route appearance(s),2,1,Weeraketiya,town_name_table,LK04749,883,,auto
+LK04748,වීරකැටිය,locality,වීරකැටිය,363-012|19,highest-confidence of 3 route appearance(s),3,2,Weeraketiya,town_name_table,LK04749,883,,auto
 LK04749,වීරකැටිය,locality,වීරකැටිය,011-001-001|27,highest-confidence of 2 route appearance(s),2,1,Weeraketiya,town_name_table,LK04748,883,,auto
 LK04750,වීරපොකුණ ප්‍රාදේශීය රෝහල,hospital,වීරපොකුණ ප්‍රාදේශීය,004-011/937|4,only route appearance,1,0,Weerapokuna Pradeshiya Sabha Hospital,osm_name_pairs_word_by_word,,,,auto
 LK04751,වීරමුනෙයි හන්දිය,junction,වීරමුනෙයි,021/910-001|177,highest-confidence of 8 route appearance(s),8,7,Veeramunai Junction,matched_place_name,LK04752,5768,,auto
@@ -4883,8 +4831,7 @@ LK04881,සමරුගම ආදර්ශ ගම්මානය,locality,සම
 LK04882,සම්පත්නුවර මහාවිද්‍යාලය,school,සම්පත්නුවර,015-011|170,highest-confidence of 8 route appearance(s),8,7,Sampathnuwara School,transliterated,,,,auto
 LK04883,සම්බෝධි විහාරය,religious,සම්බෝධි,098/486-001|77,only route appearance,1,0,Sambodhi Temple,transliterated,,,,auto
 LK04884,සමුපකාර හන්දිය,junction,සමුපකාර,032-002|129,only route appearance,1,0,Samupakara Junction,transliterated,,,,auto
-LK04885,සර්කිට් හන්දිය,junction,සර්කිට්,363-012|4,only route appearance,1,0,Sarkit Junction,transliterated,LK04886,8935,,auto
-LK04886,සර්කිට් හන්දිය,junction,සර්කිට්,017/098|107,highest-confidence of 15 route appearance(s),15,14,Sarkit Junction,transliterated,LK04885,8935,,auto
+LK04885,සර්කිට් හන්දිය,junction,සර්කිට්,363-012|4,only route appearance,1,0,Sarkit Junction,transliterated,LK05321,12849,,auto
 LK04887,සරෙන්තු කඩේ හන්දිය,junction,සරෙන්තු කඩේ,002/382|58,only route appearance,1,0,Sarentukade Junction,matched_place_name,,,,auto
 LK04888,සලපආර් පාලම,bridge,සලපආර්,025/935/819|208,highest-confidence of 7 route appearance(s),7,6,Salapaar Bridge,transliterated,,,,auto
 LK04889,සල්ගස් හන්දිය,junction,සල්ගස්,064/098|11,highest-confidence of 6 route appearance(s),6,5,Salgas Junction,matched_place_name,,,,auto
@@ -4932,8 +4879,7 @@ LK04930,සින්න මුහත්තුවාරම්,locality,සින�
 LK04931,සින්න සිප්පිකුලම - 1,locality,සින්න සිප්පිකුලම - 1,004/827|77,only route appearance,1,0,Sinnasippikulam,matched_place_name,,,,auto
 LK04932,සින්න සිප්පිකුලම - 2,locality,සින්න සිප්පිකුලම - 2,004/827|78,only route appearance,1,0,Sinnasippikulam,matched_place_name,,,,auto
 LK04933,සින්නපුල්ලුමලේ,locality,සින්නපුල්ලුමලේ,025/935/819|117,highest-confidence of 3 route appearance(s),3,2,Sinnapullumalai,matched_place_name,,,,auto
-LK04934,සිප්පිකුලම,locality,සිප්පිකුලම,032-008|120,only route appearance,1,0,Sippikulama,transliterated,LK04935,24318,,auto
-LK04935,සිප්පිකුලම,locality,සිප්පිකුලම,003|110,highest-confidence of 32 route appearance(s),32,31,Sippikulama,matched_place_name,LK04934,24318,,auto
+LK04935,සිප්පිකුලම,locality,සිප්පිකුලම,003|110,highest-confidence of 33 route appearance(s),33,32,Sippikulama,matched_place_name,,,,auto
 LK04936,සිප්පිකුලම හන්දිය,junction,සිප්පිකුලම,004/827|79,only route appearance,1,0,Sinnasippikulam Junction,matched_place_name,,,,auto
 LK04937,සිප්පිතිරල්,locality,සිප්පිතිරල්,049/866|122,highest-confidence of 3 route appearance(s),3,2,Sippithiral,transliterated,,,,auto
 LK04938,සියඹලාගස් කොටුව,locality,සියඹලාගස් කොටුව,057/221/420|69,only route appearance,1,0,Siyambalagaskotuwa,matched_place_name,,,,auto
@@ -4965,8 +4911,7 @@ LK04963,සිරිපුර,locality,සිරිපුර,022-006|71,highest-
 LK04964,සිරිමංගලපුර,locality,සිරිමංගලපුර,045/950|86,highest-confidence of 3 route appearance(s),3,2,Sirimangalapura,transliterated,,,,auto
 LK04965,සිරිමාගම,locality,සිරිමාගම,015-004|97,highest-confidence of 2 route appearance(s),2,1,Sirimagama,transliterated,,,,auto
 LK04966,සිරිමාපුර හන්දිය,junction,සිරිමාපුර,057/978|93,only route appearance,1,0,Sirimapura Junction,transliterated,,,,auto
-LK04967,සිරියාගම ඇලකර-13 කි.මී.කණුව,km_post,සිරියාගම ඇලකර-13,032-008|134,only route appearance,1,0,13 km Post,km_post_rule,,,,auto
-LK04968,සිරියාගම හන්දිය-සූරිය වැලැන,locality,සිරියාගම හන්දිය-සූරිය වැලැන,032-008|133,only route appearance,1,0,Siriyagama Handiya-sooriya Welena,transliterated,,,,auto
+LK04967,අන්දරගස්යාය හන්දිය,junction,අන්දරගස්යාය,032-008|136,only route appearance,1,0,Andaragasyaya Junction,transliterated,,,,auto
 LK04969,සිරිසදහම් වෙහෙර අක්කර 80,locality,සිරිසදහම් වෙහෙර අක්කර 80,042/384-002|89,only route appearance,1,0,Sirisadaham Wehera Akkara 80,transliterated,,,,auto
 LK04970,සිරිසුමන සේනාසන පාර,road,සිරිසුමන සේනාසන,042/369|55,only route appearance,1,0,Sirisumana Senasana Road,transliterated,LK04971,3951,,auto
 LK04971,සිරිසුමන සේනාසන පාර,road,සිරිසුමන සේනාසන,042/384-002|55,highest-confidence of 3 route appearance(s),3,2,Sirisumana Senasana Road,transliterated,LK04970,3951,,auto
@@ -4988,7 +4933,6 @@ LK04986,සීටීසී හන්දිය,junction,සීටීසී,022/21
 LK04987,සීතාඑළිය,locality,සීතාඑළිය,010|91,highest-confidence of 14 route appearance(s),14,13,Seetha Eliya,matched_place_name,,,,auto
 LK04988,සීදුව,locality,සීදුව,002/004-003|91,highest-confidence of 45 route appearance(s),45,44,Seeduwa,matched_place_name,,,,auto
 LK04989,සීදේ අම්මාන් කෝවිල,religious,සීදේ අම්මාන්,010|90,highest-confidence of 14 route appearance(s),14,13,Seede Amman Temple,transliterated,,,,auto
-LK04990,සීනි කම්හල් හන්දිය,junction,සීනි කම්හල්,017/098|112,highest-confidence of 15 route appearance(s),15,14,Seeni Kamhal Junction,transliterated,,,,auto
 LK04991,සීනි කම්හල් හන්දිය,junction,සීනි කම්හල්,017/049|122,highest-confidence of 23 route appearance(s),23,22,Seeni Kamhal Junction,transliterated,,,,auto
 LK04992,සීනිගම,locality,සීනිගම,002|47,highest-confidence of 46 route appearance(s),46,45,Seenigama,matched_place_name,,,,auto
 LK04993,සීනිමෝදර පාලම,bridge,සීනිමෝදර,011|16,highest-confidence of 21 route appearance(s),21,20,Sinimodara Bridge,matched_place_name,,,,auto
@@ -5035,7 +4979,6 @@ LK05033,සෙල්වකන්ද කඩමණ්ඩිය (තැපැල්
 LK05034,සෙල්වනගර් (අල්නූර් ම.වි),locality,සෙල්වනගර්,045/950|96,highest-confidence of 2 route appearance(s),2,1,Selvanagar (Alnoor Ma.wi),matched_place_name,,,,auto
 LK05035,සෙල්වනගර් සංචාරක බංගලාව,locality,සෙල්වනගර් සංචාරක බංගලාව,819-004/730-001|87,only route appearance,1,0,Selwanagar Sancharaka Bangalawa,transliterated,,,,auto
 LK05036,සෙවනගල,locality,සෙවනගල,122/210-005|97,highest-confidence of 2 route appearance(s),2,1,Sewanagala,matched_place_name,,,,auto
-LK05037,සෙවනගල පාර හන්දිය,junction,සෙවනගල පාර,017/098|115,highest-confidence of 15 route appearance(s),15,14,Sewanagala Para Junction,transliterated,,,,auto
 LK05038,සෙවනපිටිය,locality,සෙවනපිටිය,004/048|124,highest-confidence of 44 route appearance(s),44,43,Sewanapitiya,matched_place_name,,,,auto
 LK05039,සේතපොල හන්දිය,junction,සේතපොල,004-012|18,highest-confidence of 10 route appearance(s),10,9,Sethapola Junction,transliterated,,,,auto
 LK05040,සේදවත්ත,locality,සේදවත්ත,027-002|72,highest-confidence of 19 route appearance(s),19,18,Sedawattha,transliterated,,,,auto
@@ -5086,7 +5029,7 @@ LK05084,හක්බෙල්ලවක,locality,හක්බෙල්ලවක,0
 LK05085,හක්මන,locality,හක්මන,026-001|91,highest-confidence of 9 route appearance(s),9,8,Hakmana,matched_place_name,,,,auto
 LK05086,හකුරුතලේ මුරපොල,locality,හකුරුතලේ මුරපොල,014/021|21,highest-confidence of 9 route appearance(s),9,8,Hakuruthale Murapola,transliterated,,,,auto
 LK05087,හකුරුතලේ හන්දිය,junction,හකුරුතලේ,014/021|20,highest-confidence of 9 route appearance(s),9,8,Hakuruthale Junction,transliterated,,,,auto
-LK05088,හකුරුවෙල හන්දිය,junction,හකුරුවෙල,032/574|113,only route appearance,1,0,Hakuruwela Junction,transliterated,,,,auto
+LK05088,හකුරුවෙල හන්දිය,junction,හකුරුවෙල,032/574|113,only route appearance,1,0,Hakuruwela Junction,matched_place_name,,,,auto
 LK05089,හග්ගල්ල හන්දිය,junction,හග්ගල්ල,015-010|28,highest-confidence of 10 route appearance(s),10,9,Haggalla Junction,matched_place_name,,,,auto
 LK05090,හඟුරන්කෙත,locality,හඟුරන්කෙත,218/685|63,highest-confidence of 2 route appearance(s),2,1,Hanguranketa Sltb Bus,matched_place_name,,,,auto
 LK05091,හඟුරන්කෙත බස් නැවතුම්පොළ,bus_stand,හඟුරන්කෙත,001/627|78,highest-confidence of 4 route appearance(s),4,3,Hanguranketha Bus Stand,matched_place_name,,,,auto
@@ -5117,16 +5060,13 @@ LK05115,හබරණ දුම්රිය ස්ථානය,railway_station,�
 LK05116,හබරාදුව,locality,හබරාදුව,002|63,highest-confidence of 45 route appearance(s),45,44,Habaraduwa,matched_place_name,,,,auto
 LK05117,හබලන්තොට හන්දිය,junction,හබලන්තොට,001-002/402|55,highest-confidence of 2 route appearance(s),2,1,Habalanthota Junction,transliterated,,,,auto
 LK05118,හබුරුගල,locality,හබුරුගල,401|34,highest-confidence of 3 route appearance(s),3,2,Haburugala,transliterated,,,,auto
-LK05119,හම්බන්තොට,locality,හම්බන්තොට,032-008|121,only route appearance,1,0,Hambantota,town_name_table,LK05120,26038,,auto
-LK05120,හම්බන්තොට,locality,හම්බන්තොට,003-004|111,highest-confidence of 37 route appearance(s),37,36,Hambantota,town_name_table,LK05121,2822,,auto
+LK05120,හම්බන්තොට,locality,හම්බන්තොට,003-004|111,highest-confidence of 38 route appearance(s),38,37,Hambantota,town_name_table,LK05121,2822,,auto
 LK05121,හම්බන්තොට,locality,හම්බන්තොට,027-002|61,highest-confidence of 2 route appearance(s),2,1,Hambantota,town_name_table,LK05120,2822,,auto
 LK05122,හම්බන්තොට (වනජීවී කාර්යාලය),locality,හම්බන්තොට,345-002|42,only route appearance,1,0,Hambantota (Wanajeewee Karyalaya),town_name_table,,,,auto
 LK05123,හම්බන්තොට නව රෝහල,hospital,හම්බන්තොට නව,032-000/NEW|39,only route appearance,1,0,Hambantota Nawa Hospital,osm_name_pairs_word_by_word,,,,auto
-LK05124,හම්බන්තොට ප්‍රා:ලේ කාර්යාලය,office,හම්බන්තොට ප්‍රා:ලේ,032-008|122,only route appearance,1,0,Hambantota Pra:le Office,osm_name_pairs_word_by_word,LK05125,28034,,auto
-LK05125,හම්බන්තොට ප්‍රා:ලේ කාර්යාලය,office,හම්බන්තොට ප්‍රා:ලේ,003|112,highest-confidence of 29 route appearance(s),29,28,Hambantota Office,matched_place_name,LK05124,28034,,auto
+LK05125,හම්බන්තොට ප්‍රා:ලේ කාර්යාලය,office,හම්බන්තොට ප්‍රා:ලේ,003|112,highest-confidence of 29 route appearance(s),29,28,Hambantota Office,matched_place_name,LK05326,3099,,auto
 LK05126,හම්බෙගමුව,locality,හම්බෙගමුව,335-002|16,highest-confidence of 2 route appearance(s),2,1,Hambegamuwa,matched_place_name,,,,auto
-LK05127,හම්බෙගමුව 3 කණුව,km_post,හම්බෙගමුව 3,025|41,highest-confidence of 11 route appearance(s),11,10,3 Post,km_post_rule,LK05128,5167,,auto
-LK05128,හම්බෙගමුව 3 කණුව,km_post,හම්බෙගමුව 3,017/098|125,highest-confidence of 15 route appearance(s),15,14,3 Post,km_post_rule,LK05127,5167,,auto
+LK05127,හම්බෙගමුව 3 කණුව,km_post,හම්බෙගමුව 3,017/098|125,highest-confidence of 26 route appearance(s),26,25,3 Post,km_post_rule,,,,auto
 LK05129,හමුදා කඳවුර,military,හමුදා,003|133,highest-confidence of 11 route appearance(s),11,10,Hamuda Army Camp,transliterated,,,,auto
 LK05130,හයහවුල හන්දිය,junction,හයහවුල,042/369|57,only route appearance,1,0,Hayahawula Junction,transliterated,LK05131,4425,,auto
 LK05131,හයහවුල හන්දිය,junction,හයහවුල,042/384-002|57,highest-confidence of 3 route appearance(s),3,2,Hayahawula Junction,transliterated,LK05130,4425,,auto
@@ -5256,7 +5196,6 @@ LK05254,හේරත්ගම,locality,හේරත්ගම,081/048|31,only rou
 LK05255,හේස්වත්ත (කෑලිකන්ද පාර),locality,හේස්වත්ත,311/099/062|133,only route appearance,1,0,Heswattha (Kelikanda Para),transliterated,,,,auto
 LK05256,හේස්වත්ත (ජන උදාන ගම්මාන පාර),locality,හේස්වත්ත,311/099/062|131,only route appearance,1,0,Heswattha (Jana Udana Gammana Para),transliterated,,,,auto
 LK05257,හේස්වත්ත (තේ කම්හල),locality,හේස්වත්ත,311/099/062|132,only route appearance,1,0,Heswattha (The Kamhala),transliterated,,,,auto
-LK05258,හොඬවැල්පොකුණ හන්දිය,junction,හොඬවැල්පොකුණ,750/003|22,only route appearance,1,0,Hondawelpokuna Junction,transliterated,,,,auto
 LK05259,හොඳැල්ල,locality,හොඳැල්ල,002/048|119,highest-confidence of 88 route appearance(s),88,87,Hondella,matched_place_name,,,,auto
 LK05260,හොබරියාව,locality,හොබරියාව,022-005/217|24,highest-confidence of 52 route appearance(s),52,51,Hobariyawa,matched_place_name,,,,auto
 LK05261,හොරකැටිය,locality,හොරකැටිය,064/098|55,highest-confidence of 19 route appearance(s),19,18,Horaketiya,matched_place_name,,,,auto
@@ -5282,3 +5221,47 @@ LK05280,ළිඳවැව පාසල,school,ළිඳවැව,002/004-003|16
 LK05281,ෆාම්ගාඩ්න්,locality,ෆාම්ගාඩ්න්,003|42,highest-confidence of 69 route appearance(s),69,68,Famgadn,transliterated,,,,auto
 LK05282,ෆාල්ම්ස්ටන් කඩමණ්ඩිය,locality,ෆාල්ම්ස්ටන් කඩමණ්ඩිය,018/727|76,only route appearance,1,0,Falmstan Kadamandiya,transliterated,,,,auto
 LK05283,ෆෝඩේස් හන්දිය,junction,ෆෝඩේස්,018-002/711|68,only route appearance,1,0,Fodes Junction,transliterated,,,,auto
+LK05284,10 කි.මී. කණුව,km_post,10,017/098|110,highest-confidence of 15 route appearance(s),15,14,10 km Post,km_post_rule,LK00029,18877,,auto
+LK05285,13 කණුව,km_post,13,017/098|117,highest-confidence of 15 route appearance(s),15,14,13 Post,km_post_rule,LK00073,4951,,auto
+LK05286,14 කි.මී. කණුව,km_post,14,017/098|113,highest-confidence of 15 route appearance(s),15,14,14 km Post,km_post_rule,LK00095,44451,,auto
+LK05287,15 කි.මී. කණුව,km_post,15,122/750|110,only route appearance,1,0,15 km Post,km_post_rule,,,,auto
+LK05288,16 කි.මී. කණුව,km_post,16,017/098|114,highest-confidence of 15 route appearance(s),15,14,16 km Post,km_post_rule,,,,auto
+LK05289,6 කි.මී. කණුව,km_post,6,017/098|108,highest-confidence of 15 route appearance(s),15,14,6 km Post,km_post_rule,LK00506,55628,,auto
+LK05290,7 කි.මී.කණුව -බෝධිය,locality,7 කි.මී.කණුව -බෝධිය,032-008|131,only route appearance,1,0,7 km Kanuwa -bodhiya,transliterated,,,,auto
+LK05291,අනෝදාව පාලම,bridge,අනෝදාව,032/574|109,only route appearance,1,0,Anodawa Bridge,transliterated,,,,auto
+LK05292,අමරදේව වැව,locality,අමරදේව වැව,122/750|114,only route appearance,1,0,Amaradewa Wewa,transliterated,,,,auto
+LK05293,උඩමලල පාසල,school,උඩමලල,032-008|125,only route appearance,1,0,Udamalala School,transliterated,LK01062,15377,,auto
+LK05294,කච්චිගල්ආර හන්දිය,junction,කච්චිගල්ආර,493-001|16,highest-confidence of 4 route appearance(s),4,3,Kachchigalara Junction,transliterated,,,,auto
+LK05295,කටුවැව (ඩි.ඒ. රාජපක්ෂ ම.වි.),locality,කටුවැව,032/574|107,only route appearance,1,0,Katuwawa (Di.e. Rajapaksha Ma.wi.),matched_place_name,LK01260,595,,auto
+LK05296,කොහොලන්කල (කෝසලාරාමය),locality,කොහොලන්කල,032-008|124,only route appearance,1,0,Koholankala (Kosalaramaya),transliterated,LK01867,8958,,auto
+LK05297,ගල්වැව නව මයුර විදුහල,school,ගල්වැව නව මයුර,750/003|20,only route appearance,1,0,Galwewa Nawa Mayura School,transliterated,,,,auto
+LK05298,ගොඩවිල් පොකුණ,locality,ගොඩවිල් පොකුණ,122/750|115,only route appearance,1,0,Godawil Pokuna,transliterated,,,,auto
+LK05299,තලවිල ආරණ්‍ය පාර,road,තලවිල ආරණ්‍ය,122/750|111,only route appearance,1,0,Thalawila Aranya Road,transliterated,,,,auto
+LK05300,නයිගල පන්සල,religious,නයිගල,032/574|110,only route appearance,1,0,Nayigala Temple,transliterated,,,,auto
+LK05301,නව මයුරපුර ම.වි/ගල්වැව,school,නව මයුරපුර,122/750|113,only route appearance,1,0,Nawa Mayurapura School / Galwewa,transliterated,,,,auto
+LK05302,පල්ලෙමලල බඳගිරිය හන්දිය,junction,පල්ලෙමලල බඳගිරිය,032-008|126,only route appearance,1,0,Pallemalala Bandagiriya Junction,transliterated,LK03052,22069,,auto
+LK05303,පිටවාන,locality,පිටවාන,017/098|109,highest-confidence of 15 route appearance(s),15,14,Pitawana,transliterated,,,,auto
+LK05304,බැදි වැව ම.වි.,school,බැදි වැව,750/003|18,only route appearance,1,0,Bedi Wewa School,transliterated,,,,auto
+LK05305,බැල්ලගස්වැව හන්දිය (අමරදේව වැව),junction,බැල්ලගස්වැව,750/003|21,only route appearance,1,0,Bellagaswewa Junction (Amaradewa Wewa),transliterated,,,,auto
+LK05306,බුතරංකන්ද (15 කි.මී.කණුව),locality,බුතරංකන්ද,750/003|17,only route appearance,1,0,Butharankanda (15 km Kanuwa),transliterated,,,,auto
+LK05307,බුන්දල ජාතික උද්‍යාන කාර්යාලය,office,බුන්දල ජාතික උද්‍යාන,032-008|128,only route appearance,1,0,Bundala Jathika Udyana Office,transliterated,,,,auto
+LK05308,බුන්දල ජාතික උද්‍යාන පිවිසුම් දොරටුව,locality,බුන්දල ජාතික උද්‍යාන පිවිසුම් දොරටුව,032-008|129,only route appearance,1,0,Bundala Jathika Udyana Piwisum Doratuwa,transliterated,,,,auto
+LK05309,බුන්දල ලුණු ලේවාය පාර,road,බුන්දල ලුණු ලේවාය,032-008|130,only route appearance,1,0,Bundala Lunu Lewaya Road,transliterated,,,,auto
+LK05310,බුන්දල හන්දිය/කිරින්ද පාර,junction,බුන්දල,032-008|127,only route appearance,1,0,Bundala Junction / Kirinda Para,transliterated,,,,auto
+LK05311,බොල්හිද (11 කි.මී. කණුව),locality,බොල්හිද,750/003|19,only route appearance,1,0,Bolhida (11 km Kanuwa),transliterated,,,,auto
+LK05312,මව්ආර පාලම,bridge,මව්ආර,017/098|116,highest-confidence of 15 route appearance(s),15,14,Mawara Bridge,transliterated,LK03811,3389,,auto
+LK05313,මහආර පාලම,bridge,මහආර,122/750|109,only route appearance,1,0,Mahaara Bridge,transliterated,,,,auto
+LK05314,මහඇල හන්දිය,junction,මහඇල,032/574|116,only route appearance,1,0,Mahaela Junction,transliterated,,,,auto
+LK05315,මහලේවාය කාර්යාලය,office,මහලේවාය,032-008|123,only route appearance,1,0,Mahalewaya Office,transliterated,LK03867,5099,,auto
+LK05316,මාගම අක්කර 18 හන්දිය,junction,මාගම අක්කර 18,032-008|135,only route appearance,1,0,Magama Akkara 18 Junction,transliterated,,,,auto
+LK05317,මිණිකිරුළ පුරාණ විහාරය,religious,මිණිකිරුළ පුරාණ,122/750|112,only route appearance,1,0,Minikirula Purana Temple,transliterated,,,,auto
+LK05318,රකිතවැව පාර,road,රකිතවැව,032-008|132,only route appearance,1,0,Rakithawewa Road,transliterated,,,,auto
+LK05319,වලව වන උද්‍යාන හන්දිය,junction,වලව වන උද්‍යාන,017/098|111,highest-confidence of 15 route appearance(s),15,14,Walawa Wana Udyana Junction,transliterated,,,,auto
+LK05320,විතාරන්දෙනිය හන්දිය,junction,විතාරන්දෙනිය,032/574|104,only route appearance,1,0,Vitarandeniya Junction,matched_place_name,LK04725,1008,,auto
+LK05321,සර්කිට් හන්දිය,junction,සර්කිට්,017/098|107,highest-confidence of 15 route appearance(s),15,14,Sarkit Junction,transliterated,LK04885,12849,,auto
+LK05322,සිරියාගම ඇලකර-13 කි.මී.කණුව,km_post,සිරියාගම ඇලකර-13,032-008|134,only route appearance,1,0,13 km Post,km_post_rule,,,,auto
+LK05323,සිරියාගම හන්දිය-සූරිය වැලැන,locality,සිරියාගම හන්දිය-සූරිය වැලැන,032-008|133,only route appearance,1,0,Siriyagama Handiya-sooriya Welena,transliterated,,,,auto
+LK05324,සීනි කම්හල් හන්දිය,junction,සීනි කම්හල්,017/098|112,highest-confidence of 15 route appearance(s),15,14,Seeni Kamhal Junction,transliterated,,,,auto
+LK05325,සෙවනගල පාර හන්දිය,junction,සෙවනගල පාර,017/098|115,highest-confidence of 15 route appearance(s),15,14,Sewanagala Para Junction,transliterated,,,,auto
+LK05326,හම්බන්තොට ප්‍රා:ලේ කාර්යාලය,office,හම්බන්තොට ප්‍රා:ලේ,032-008|122,only route appearance,1,0,Hambantota Pra:le Office,osm_name_pairs_word_by_word,LK05125,3099,,auto
+LK05327,හොඬවැල්පොකුණ හන්දිය,junction,හොඬවැල්පොකුණ,750/003|22,only route appearance,1,0,Hondawelpokuna Junction,transliterated,,,,auto

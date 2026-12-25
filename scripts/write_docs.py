@@ -81,7 +81,7 @@ Every stop carries `loc_method` and `loc_confidence`, so you can filter by quali
 | `routes.csv` | one row per route: origin/destination, via, stage count, full fare, road length, provinces/districts, quality shares |
 | `stops.csv` / `stops.geojson` | one row per physical stop: names (si/en/ta), type, coordinates, admin areas, elevation, location provenance |
 | `route_stops.csv` | ordered stop sequence of every route with fare from origin, cumulative road km, QA flags |
-| `route_shapes.geojson` | road geometry of every route (OSRM on OpenStreetMap roads, through the route's stops) |
+| `route_shapes.geojson` | road geometry of every route (OSRM on OpenStreetMap roads, through the route's stops; expressways excluded) |
 | `fare_scale.csv` | national fare scale: fare for N stages travelled |
 | `sri_lanka_bus_network.gpkg` | GeoPackage with layers `stops`, `route_shapes`, `route_stops` |
 | `gtfs_subset/` | GTFS-compatible `agency.txt`, `stops.txt`, `routes.txt`, `shapes.txt` (the source has no timetables, so no trips/stop_times) |
@@ -109,6 +109,9 @@ fare across all {len(R)} routes). Fare between stops *a* and *b* of one route =
    place, accepting only results on the route's road, near the stage-based estimate, with a matching name;
    (d) cross-route sharing - a stop found on one route is reused by other routes that pass it;
    (e) remaining stops placed on the road between located neighbours by fare stage (`route_interpolated`).
+   All road paths avoid expressways (normal-fare buses do not use them): the local router is queried with
+   `exclude=motorway`. Ordinary roads that OSM tags as motorway are reclassified first
+   (`scripts/osm_routing_overrides.py`: B658 Padawkema-Udamattala-Andarawewa Road, Golden Gate Kalyani bridge).
 4. **Consolidation** - occurrences of the same name at the same place (across routes) merged into one stop.
 5. **Enrichment** - English names (common map spelling where a map match exists, else romanised), Tamil names
    from OSM where available, province / district / DS division / GN division (geoBoundaries), elevation (Google
@@ -128,7 +131,8 @@ fare across all {len(R)} routes). Fare between stops *a* and *b* of one route =
 ## Reproduce
 
 Requirements: Python venv with `pdfplumber shapely rapidfuzz osmium geopandas pyogrio`, Tesseract (`sin`) for the
-OCR check, Docker for a local OSRM router (`docker start osrm-lk`, built from the Geofabrik Sri Lanka extract), and a
+OCR check, Docker for a local OSRM router (the `router` stage builds it from the Geofabrik Sri Lanka extract with road-class fixes
+and creates the `osrm-lk` container), and a
 Google Maps key in `.env` (only for the Google stage). Everything runs through one script:
 
 ```bash

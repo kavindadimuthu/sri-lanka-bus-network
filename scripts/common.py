@@ -7,6 +7,9 @@ WORK = os.path.join(ROOT, "work")
 CACHE = os.path.join(ROOT, "cache")
 os.makedirs(WORK, exist_ok=True); os.makedirs(CACHE, exist_ok=True)
 OSRM = os.environ.get("OSRM_URL", "http://127.0.0.1:5000")
+# Normal-fare buses do not use expressways: every route request excludes highway=motorway.
+# Ordinary roads mis-tagged as motorway are fixed in osm_routing_overrides.py before the router is built.
+OSRM_EXCLUDE = os.environ.get("OSRM_EXCLUDE", "motorway")
 R = 6371008.8
 
 
@@ -99,6 +102,8 @@ def http_json(url, data=None, headers=None, timeout=60, cache=True, cache_key=No
 def osrm_route(points, overview="full"):
     coords = ";".join(f"{p[1]:.6f},{p[0]:.6f}" for p in points)
     url = f"{OSRM}/route/v1/driving/{coords}?overview={overview}&geometries=geojson&steps=false&continue_straight=false"
+    if OSRM_EXCLUDE:
+        url += f"&exclude={OSRM_EXCLUDE}"
     d, _ = http_json(url, cache=False)
     if d.get("code") != "Ok":
         return None
@@ -110,7 +115,7 @@ def osrm_route(points, overview="full"):
 
 
 def osrm_nearest(p):
-    d, _ = http_json(f"{OSRM}/nearest/v1/driving/{p[1]:.6f},{p[0]:.6f}?number=1", cache=False)
+    d, _ = http_json(f"{OSRM}/nearest/v1/driving/{p[1]:.6f},{p[0]:.6f}?number=1" + (f"&exclude={OSRM_EXCLUDE}" if OSRM_EXCLUDE else ""), cache=False)
     if d.get("code") != "Ok":
         return None
     w = d["waypoints"][0]

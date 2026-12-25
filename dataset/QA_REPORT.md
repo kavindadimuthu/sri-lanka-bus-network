@@ -19,10 +19,10 @@ Built 2026-12-25.
 ### Physical stops by method
 | value | count | share |
 |---|---:|---:|
-| route_interpolated | 2,228 | 42.2% |
-| google_place | 1,650 | 31.2% |
-| osm_place | 415 | 7.9% |
-| google_geocode | 262 | 5.0% |
+| route_interpolated | 2,205 | 41.9% |
+| google_place | 1,651 | 31.4% |
+| osm_place | 419 | 8.0% |
+| google_geocode | 263 | 5.0% |
 | osm_feature | 212 | 4.0% |
 | osm_poi | 157 | 3.0% |
 | route_extrapolated | 147 | 2.8% |
@@ -32,22 +32,22 @@ Built 2026-12-25.
 ### Route-stage rows by method (weighted by use)
 | value | count | share |
 |---|---:|---:|
-| google_place | 27,963 | 44.7% |
-| route_interpolated | 17,173 | 27.4% |
-| osm_place | 4,303 | 6.9% |
+| google_place | 27,967 | 44.7% |
+| route_interpolated | 17,166 | 27.4% |
+| osm_place | 4,308 | 6.9% |
 | osm_feature | 3,743 | 6.0% |
 | google_geocode | 3,119 | 5.0% |
 | osm_bus_stop | 3,019 | 4.8% |
-| osm_poi | 1,743 | 2.8% |
+| osm_poi | 1,741 | 2.8% |
 | osm_bus_station | 1,352 | 2.2% |
 | route_extrapolated | 199 | 0.3% |
 
 ### Confidence (route-stage rows)
 | value | count | share |
 |---|---:|---:|
-| high | 28,007 | 44.7% |
-| low | 19,734 | 31.5% |
-| medium | 14,873 | 23.8% |
+| high | 28,019 | 44.7% |
+| low | 19,710 | 31.5% |
+| medium | 14,885 | 23.8% |
 
 ### Checks applied to every located stop
 * **Route order** - stops of a route must appear in order along the road (Viterbi search).
@@ -76,10 +76,10 @@ Built 2026-12-25.
 | 363-018 | Walasmulla - Weliara | 54.27 | 35 | 1.551 |
 | 218-011/283 | Yakkure - Dehiattakandiya | 17.1 | 11 | 1.554 |
 | 311/310 | Nuwara Eliya - Bandarawela | 45.59 | 29 | 1.572 |
+| 032-008 | Colombo - Kirinda | 331.85 | 138 | 2.405 |
 | 311-002 | Nuwara Eliya - Welimada | 25.67 | 16 | 1.604 |
 | 218-003-002 | Mahiyanganaya - Ransalathenna | 96.6 | 60 | 1.61 |
 | 022-005 | Kandy - Mahiyanganaya | 74.5 | 46 | 1.62 |
-| 013-004 | Hatton - Badulla | 102.1 | 63 | 1.621 |
 
 * Routes with the lowest share of high-confidence stops:
 
@@ -121,11 +121,11 @@ stage gap): 35 of 62,614.
 | SKU | requests | free cap |
 |---|---:|---:|
 | directions | 10 | 10,000 |
-| elevation | 147 | 10,000 |
+| elevation | 161 | 10,000 |
 | geocoding | 3,113 | 10,000 |
 | nearby_search_pro | 2,565 | 5,000 |
 | place_details_essentials | 5 | 10,000 |
-| place_details_pro | 1,948 | 5,000 |
+| place_details_pro | 1,950 | 5,000 |
 | places_textsearch_legacy | 3,874 | 5,000 |
 | places_textsearch_pro | 2,751 | 5,000 |
 | routes_essentials | 5 | 10,000 |

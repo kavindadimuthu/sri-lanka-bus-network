@@ -27,12 +27,13 @@ S="$ROOT/scripts"
 export OSRM_URL="${OSRM_URL:-http://127.0.0.1:5000}"
 export NTC_PDF="${NTC_PDF:-$HOME/Downloads/Normal Fares (Effect from 2026-07-06).pdf}"
 
-STAGES=(extract merge ocr osm locate google local build export map docs triage package)
+STAGES=(extract merge ocr osm router locate google local build export map docs triage package)
 declare -A DESC=(
   [extract]="PDF -> work/pages_raw.json (Thibus-encoded rows)"
   [merge]="pages -> 630 routes, decoded titles (work/routes_merged.json)"
   [ocr]="OCR cross-check of the Thibus decoder [--with-ocr]"
   [osm]="OpenStreetMap stops/places/POIs -> work/osm_features.json"
+  [router]="road-class fixes + local OSRM router (expressways excluded) -> osm/sri-lanka-routing.osrm"
   [locate]="match stages to OSM per route + road geometry"
   [google]="Google passes: text search x3, nearby, place refine, terminals [--with-google]"
   [local]="relaxed local OSM matching + final road geometry"
@@ -69,8 +70,27 @@ step() {  # step [ENV=VAL ...] script.py [args]
   env "${envs[@]}" "$PY" "$S/$1" "${@:2}"
   echo "     ($((SECONDS - t0)) s)" >&2
 }
+OSRM_IMAGE="${OSRM_IMAGE:-ghcr.io/project-osrm/osrm-backend}"
+create_osrm_container() {
+  docker create --name osrm-lk -p 127.0.0.1:5000:5000 -v "$ROOT/osm:/data" "$OSRM_IMAGE" \
+    osrm-routed --algorithm mld --max-table-size 2000 --max-viaroute-size 2000 --max-matching-size 2000 \
+    /data/sri-lanka-routing.osrm >/dev/null
+}
+build_router() {  # corrected extract -> OSRM car profile (MLD) -> fresh osrm-lk container
+  step osm_routing_overrides.py
+  local t0=$SECONDS
+  echo "  -> osrm-extract / partition / customize" >&2
+  docker run --rm -v "$ROOT/osm:/data" "$OSRM_IMAGE" osrm-extract -p /opt/car.lua /data/sri-lanka-routing.osm.pbf >work/osrm_build.log 2>&1
+  docker run --rm -v "$ROOT/osm:/data" "$OSRM_IMAGE" osrm-partition /data/sri-lanka-routing.osrm >>work/osrm_build.log 2>&1
+  docker run --rm -v "$ROOT/osm:/data" "$OSRM_IMAGE" osrm-customize /data/sri-lanka-routing.osrm >>work/osrm_build.log 2>&1
+  echo "     ($((SECONDS - t0)) s, log: work/osrm_build.log)" >&2
+  docker rm -f osrm-lk >/dev/null 2>&1 || true
+  create_osrm_container
+}
 need_osrm() {
   if curl -sf "$OSRM_URL/nearest/v1/driving/79.86,6.93" >/dev/null; then return; fi
+  [[ -f "$ROOT/osm/sri-lanka-routing.osrm.mldgr" ]] || build_router
+  docker inspect osrm-lk >/dev/null 2>&1 || create_osrm_container
   echo "  starting OSRM container osrm-lk ..." >&2
   docker start osrm-lk >/dev/null
   for _ in $(seq 1 60); do curl -sf "$OSRM_URL/nearest/v1/driving/79.86,6.93" >/dev/null && return; sleep 2; done
@@ -91,6 +111,7 @@ run_stage() {
     merge)   step merge_routes.py ;;
     ocr)     need_pdf; step verify_decoder.py ;;
     osm)     step osm_features.py ;;
+    router)  build_router; need_osrm ;;
     locate)  need_osrm; step locate_osm.py; step route_geometry.py ;;
     google)  need_osrm; need_key
              # three text-search passes; each later pass only tries stops the earlier ones did not cover

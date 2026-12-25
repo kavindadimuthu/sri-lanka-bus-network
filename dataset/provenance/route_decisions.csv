@@ -212,7 +212,7 @@ route_id,source_pages,n_pages_joined,route_number_read_by,title_decoded_si,via_d
 031-003,291;292,2,title_pattern,ගාල්ල - බදුල්ල,"මහවෙල,තණමල්විල,වැල්ලවාය හරහා",136,0,OSRM road route through the route's stops in stage order,136,0,,0
 031-004,293,1,title_pattern,බෙලිඅත්ත - බණ්ඩාරවෙල,"වැල්ලවාය,කුඹල්වෙල හරහා",92,0,OSRM road route through the route's stops in stage order,92,0,,0
 032,294;295,2,title_pattern,කොළඹ - කතරගම,මහවෙල හරහා,147,0,OSRM road route through the route's stops in stage order,147,0,,0
-032-000/NEW,296,1,title_pattern,හම්බන්තොට - අම්බලන්තොට බස් නැවතුම්පොල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,44,0,OSRM road route through the route's stops in stage order,44,0,,0
+032-000/NEW,296,1,title_pattern,හම්බන්තොට - අම්බලන්තොට බස් නැවතුම්පොල,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,44,0,OSRM road route through the route's stops in stage order,44,0,,1
 032-001,297;298,2,title_pattern,කොළඹ - හම්බන්තොට,මහවෙල හරහා,122,0,OSRM road route through the route's stops in stage order,122,0,,0
 032-002,299;300,2,title_pattern,කොළඹ - ලුණුගම්වෙහෙර,"මහවෙල, බඳගිරිය හරහා",142,0,OSRM road route through the route's stops in stage order,142,0,,0
 032-002-001,301,1,title_pattern,ගාල්ල - කතරගම,මාතර හරහා,90,0,OSRM road route through the route's stops in stage order,90,0,,0
@@ -615,7 +615,7 @@ route_id,source_pages,n_pages_joined,route_number_read_by,title_decoded_si,via_d
 677,888,1,title_pattern,කොළඹ - බුලත්කොහුපිටිය,"කඩුවෙල,කරවනැල්ල හරහා",40,0,OSRM road route through the route's stops in stage order,40,0,,0
 677-004,889,1,title_pattern,අවිස්සාවේල්ල - බුලත්කොහුපිටිය,කරවනැල්ල හරහා,18,0,OSRM road route through the route's stops in stage order,18,0,,0
 725/043/087,890;891,2,title_pattern,හැටන් - යාපනය,ඔබට අවශ්‍ය බස් ගාස්තුව දැනගැනීමට,204,0,OSRM road route through the route's stops in stage order,204,0,,0
-750/003,892,1,title_pattern,ඇඹිලිපිටිය - හම්බන්තොට,සූරියවැව හරහා,28,0,OSRM road route through the route's stops in stage order,28,0,,1
+750/003,892,1,title_pattern,ඇඹිලිපිටිය - හම්බන්තොට,සූරියවැව හරහා,28,0,OSRM road route through the route's stops in stage order,28,0,,0
 819-004,893,1,title_pattern,ත්‍රිකූණාමලය - මුලතිව්,"පුල්මුඩේ, බෝගස් හන්දිය හරහා",87,0,OSRM road route through the route's stops in stage order,87,0,,0
 819-004/730-001,894,1,title_pattern,ත්‍රිකූණාමලය - විශ්වමඩු හන්දිය,"පුල්මුඩේ, මුලතිවු හරහා",104,0,OSRM road route through the route's stops in stage order,104,0,,0
 819-004/863/887,895;896,2,title_pattern,මුලතිව් - අම්පාර,"පදවිය, ත්‍රිකුණාමලය, වාකරේ, කාත්තන්කුඩි හරහා",195,0,OSRM road route through the route's stops in stage order,195,0,,0

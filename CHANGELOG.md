@@ -17,7 +17,13 @@ entry below lists how many stop IDs were added, retired or renamed (from `work/s
   manual-review section with accuracy measured on the random sample.
 - Map: route families, corridor view, stage-chain colours, distance chart per route, satellite imagery, "why is it
   here?" from the decision log; links to combined routes (route numbers with `/`) fixed.
-- No data values changed.
+- Routes no longer use expressways. The local router allowed them, so where several stops in a row could not be
+  found, road paths and the stops estimated on them ran on E01/E06 near Andarawewa, Mattala and Hambantota
+  (29 routes, 30 stops). The router now excludes expressways; B658 Padawkema-Udamattala-Andarawewa Road and the
+  Golden Gate Kalyani bridge, which OSM tags as motorway but are ordinary toll-free roads, stay usable
+  (`scripts/osm_routing_overrides.py`, new pipeline stage `router`). 35 routes changed (route 098 family about 19 km
+  shorter, now about 2.0 km per fare stage); stops 5,283 -> 5,266. Stop IDs: 44 new, 61 retired (60 of them stops
+  estimated on the expressway, mostly in Hambantota District), 1 renamed.
 
 ## 2026.07.06-r1 (2026-12-25)
 
