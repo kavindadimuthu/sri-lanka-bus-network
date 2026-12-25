@@ -1,0 +1,62 @@
+import "server-only";
+import postgres from "postgres";
+
+// One connection pool per server instance. DATABASE_URL comes from the Neon integration on Vercel
+// (or a local Postgres for development).
+const g = globalThis as unknown as { __sql?: postgres.Sql; __migrated?: Promise<void> };
+
+export function sql(): postgres.Sql {
+  if (!g.__sql) {
+    const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+    if (!url) throw new Error("DATABASE_URL is not set");
+    const local = /localhost|127\.0\.0\.1/.test(url);
+    g.__sql = postgres(url, { max: 5, idle_timeout: 20, ssl: local ? false : "require", prepare: false });
+  }
+  return g.__sql;
+}
+
+/** Create tables on first use (idempotent). */
+export function ready(): Promise<void> {
+  if (!g.__migrated) {
+    const db = sql();
+    g.__migrated = (async () => {
+      await db`
+        create table if not exists users (
+          id serial primary key,
+          email text not null unique,
+          name text not null,
+          password_hash text not null,
+          role text not null default 'contributor',
+          created_at timestamptz not null default now()
+        )`;
+      await db`
+        create table if not exists submissions (
+          id serial primary key,
+          user_id integer not null references users(id),
+          dataset_version text,
+          target_type text not null,
+          target_id text,
+          target_label text,
+          verdict text not null,
+          reasons text[] not null default '{}',
+          note text,
+          sug_lat double precision,
+          sug_lon double precision,
+          sug_name_si text,
+          sug_name_en text,
+          sug_name_ta text,
+          sug_stop_type text,
+          sug_same_as text,
+          snapshot jsonb,
+          status text not null default 'open',
+          admin_note text,
+          reviewed_by integer references users(id),
+          reviewed_at timestamptz,
+          created_at timestamptz not null default now()
+        )`;
+      await db`create index if not exists submissions_status on submissions(status, created_at desc)`;
+      await db`create index if not exists submissions_target on submissions(target_type, target_id)`;
+    })().catch((e) => { g.__migrated = undefined; throw e; });
+  }
+  return g.__migrated;
+}
