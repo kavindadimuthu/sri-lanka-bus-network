@@ -3,6 +3,7 @@ import "leaflet/dist/leaflet.css";
 import "./globals.css";
 import { Suspense } from "react";
 import Nav from "@/components/Nav";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: { default: "Pathfinder LK: find your bus in Sri Lanka", template: "%s · Pathfinder LK" },
@@ -27,8 +28,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span>Data: NTC fare tables, OpenStreetMap contributors (ODbL), Google Maps (stop positions).</span>
             <a className="underline" href="https://github.com/kavindadimuthu/sri-lanka-bus-network">Dataset on GitHub</a>
             <a className="underline" href="/about">About &amp; how corrections work</a>
+            <a className="underline" href="/privacy">Privacy</a>
           </div>
         </footer>
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );

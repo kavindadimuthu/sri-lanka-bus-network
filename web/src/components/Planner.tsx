@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import Map, { type MapLine, type MapPoint } from "@/components/Map";
 import StopPicker from "@/components/StopPicker";
+import { track } from "@/lib/track";
 import {
   decodePolyline, findTrips, hav, metaP, overviewP, routesP, safeId, seqP, shapeP, stopsP,
   type Leg, type Meta, type Route, type Seq, type Stop, type Trip,
@@ -51,6 +52,9 @@ export default function Planner() {
 
   const res = useMemo(() => (from && to && seq && meta ? findTrips(stops, seq, meta, from, to) : null), [from, to, seq, meta, stops]);
   const sel = picked && res && [...res.direct, ...res.transfer].includes(picked) ? picked : res ? res.direct[0] || res.transfer[0] || null : null;
+  useEffect(() => {
+    if (from && to && res) track("trip_search", { from: from.id, to: to.id, direct: res.direct.length, transfer: res.transfer.length });
+  }, [from, to, res]);
   useEffect(() => {
     if (from && to) router.replace(`/?${new URLSearchParams({ from: from.id, to: to.id })}`, { scroll: false });
   }, [from, to, router]);

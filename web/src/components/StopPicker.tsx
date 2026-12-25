@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { searchStops, type Stop } from "@/lib/data";
+import { track } from "@/lib/track";
 
 export default function StopPicker({ stops, value, onChange, placeholder, label }: {
   stops: Stop[]; value: Stop | null; onChange: (s: Stop | null) => void; placeholder?: string; label: string;
@@ -12,6 +13,13 @@ export default function StopPicker({ stops, value, onChange, placeholder, label 
   const [hi, setHi] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const results = useMemo(() => (open ? searchStops(stops, q, 10) : []), [stops, q, open]);
+  // a name people type that matches no stop: a missing stop or spelling (sent after they stop typing)
+  useEffect(() => {
+    const t = q.trim();
+    if (!open || !stops.length || t.length < 3 || results.length) return;
+    const h = setTimeout(() => track("stop_query_nomatch", { q: t.toLowerCase(), field: label }), 1500);
+    return () => clearTimeout(h);
+  }, [q, open, results.length, stops.length, label]);
   useEffect(() => {
     const f = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
     document.addEventListener("mousedown", f);

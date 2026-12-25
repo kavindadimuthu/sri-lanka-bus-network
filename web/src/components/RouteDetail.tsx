@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import Map, { type MapPoint } from "@/components/Map";
 import Community from "@/components/Community";
 import { ConfBadge } from "@/components/ui";
+import { track } from "@/lib/track";
 import {
   CONF_COLOR, decodePolyline, metaP, routesP, safeId, seqP, shapeP, stopsP, unsafeId, type Meta, type Route, type Seq, type Stop,
 } from "@/lib/data";
@@ -23,6 +24,7 @@ export default function RouteDetail() {
     Promise.all([stopsP(), seqP(), metaP()]).then(([s, q, m]) => { setStops(s); setSeq(q); setMeta(m); });
     shapeP(id).then((s) => setShape(decodePolyline(s.p))).catch(() => setShape([]));
   }, [id]);
+  useEffect(() => { if (route) track("route_view", { id: route.id }); }, [route]);
   const rows = useMemo(() => {
     if (!seq || !stops.length || !seq[id]) return [];
     const [ss, st] = seq[id];

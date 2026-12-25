@@ -23,7 +23,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     <div className="mx-auto max-w-sm px-4 py-10">
       <form onSubmit={submit} className="card p-6 space-y-3">
         <h1 className="text-lg font-semibold">{mode === "login" ? "Log in" : "Create a contributor account"}</h1>
-        {mode === "register" && <p className="text-xs text-slate-600">Help fix stops and routes for everyone. Your name is shown with your contributions; your email is only seen by the maintainers.</p>}
+        {mode === "register" && <p className="text-xs text-slate-600">Help fix stops and routes for everyone. Your name is shown with your contributions; your email is only seen by the maintainers. See <Link className="underline" href="/privacy">Privacy</Link>.</p>}
         {mode === "register" && <div><label className="label">Name</label><input className="input" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoComplete="name" /></div>}
         <div><label className="label">Email</label><input className="input" type="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoComplete="email" /></div>
         <div><label className="label">Password{mode === "register" ? " (8+ characters)" : ""}</label><input className="input" type="password" required minLength={mode === "register" ? 8 : 1} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete={mode === "login" ? "current-password" : "new-password"} /></div>

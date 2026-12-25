@@ -6,6 +6,7 @@ import Map from "@/components/Map";
 import StopPicker from "@/components/StopPicker";
 import { metaP, routesP, safeId, seqP, stopsP, type Meta, type Route, type Seq, type Stop } from "@/lib/data";
 import { postJSON, useMe } from "@/lib/me";
+import { track } from "@/lib/track";
 import { REASONS, STOP_TYPES, TARGETS, VERDICTS, type Target, type Verdict } from "@/lib/review";
 
 const STOP_REASONS = ["wrong_position", "wrong_side", "wrong_town", "duplicate", "merged_different_places", "wrong_name_si", "wrong_name_en", "wrong_name_ta", "wrong_type", "not_exist", "other"];
@@ -54,6 +55,7 @@ export default function ContributeForm() {
     }
     return { label: "General", stop: null, route: null, stage: null };
   }, [type, id, stops, routes, seq]);
+  useEffect(() => { if (target && user) track("contribute_open", { type, id: id || null }); }, [target, user, type, id]);
   const pin = pinSet ?? (target?.stop ? { lat: target.stop.lat, lon: target.stop.lon } : null);
 
   const reasonList = type === "stop" ? STOP_REASONS : type === "route_stop" ? ROUTE_STOP_REASONS : type === "route" ? ROUTE_REASONS : Object.keys(REASONS);

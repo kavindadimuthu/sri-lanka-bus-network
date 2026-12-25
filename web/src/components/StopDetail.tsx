@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import Map, { type MapPoint } from "@/components/Map";
 import Community from "@/components/Community";
 import { ConfBadge } from "@/components/ui";
+import { track } from "@/lib/track";
 import { CONF_COLOR, METHOD_LABEL, hav, routesP, safeId, seqP, stopsP, type Route, type Seq, type Stop } from "@/lib/data";
 
 export default function StopDetail() {
@@ -15,6 +16,7 @@ export default function StopDetail() {
   const [seq, setSeq] = useState<Seq | null>(null);
   useEffect(() => { Promise.all([stopsP(), routesP(), seqP()]).then(([s, r, q]) => { setStops(s); setRoutes(r); setSeq(q); }); }, []);
   const stop = useMemo(() => stops.find((s) => s.id === id), [stops, id]);
+  useEffect(() => { if (stop) track("stop_view", { id: stop.id }); }, [stop]);
   const serving = useMemo(() => {
     if (!stop || !seq) return [];
     const byId = Object.fromEntries(routes.map((r) => [r.id, r]));

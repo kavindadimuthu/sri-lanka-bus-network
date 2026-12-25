@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { norm, stopsP, type Stop } from "@/lib/data";
 import { ConfBadge, Pager } from "@/components/ui";
+import { track } from "@/lib/track";
 
 const PER = 60;
 export default function StopDirectory() {
@@ -25,6 +26,12 @@ export default function StopDirectory() {
   const page = pg.key === fkey ? pg.page : 0;
   const setPage = (p: number) => setPg({ key: fkey, page: p });
   const pages = Math.ceil(list.length / PER);
+  useEffect(() => {
+    const t = q.trim();
+    if (!stops.length || t.length < 3 || list.length) return;
+    const h = setTimeout(() => track("stop_query_nomatch", { q: t.toLowerCase(), field: "Stops page" }), 1500);
+    return () => clearTimeout(h);
+  }, [q, list.length, stops.length]);
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 space-y-4">
       <div>

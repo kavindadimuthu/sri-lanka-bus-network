@@ -61,6 +61,7 @@ export default function Admin() {
           <p className="text-sm text-slate-600">Review community findings. Decisions here don&apos;t change the dataset: export them and apply accepted fixes in the next release.</p>
         </div>
         <div className="flex gap-2">
+          <Link className="btn-primary text-xs" href="/admin/insights">Insights</Link>
           <a className="btn-ghost text-xs" href="/api/admin/export?status=accepted">Export accepted (CSV)</a>
           <a className="btn-ghost text-xs" href="/api/admin/export">Export all (CSV)</a>
           <a className="btn-ghost text-xs" href="/api/admin/export?format=json">All (JSON)</a>

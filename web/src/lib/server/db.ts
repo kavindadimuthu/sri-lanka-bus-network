@@ -54,6 +54,16 @@ export function ready(): Promise<void> {
           reviewed_at timestamptz,
           created_at timestamptz not null default now()
         )`;
+      await db`
+        create table if not exists events (
+          id bigserial primary key,
+          at timestamptz not null default now(),
+          kind text not null,
+          data jsonb,
+          country text,
+          device text
+        )`;
+      await db`create index if not exists events_kind_at on events(kind, at desc)`;
       await db`create index if not exists submissions_status on submissions(status, created_at desc)`;
       await db`create index if not exists submissions_target on submissions(target_type, target_id)`;
     })().catch((e) => { g.__migrated = undefined; throw e; });
