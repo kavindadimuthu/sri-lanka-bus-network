@@ -61,8 +61,10 @@ scripts/run_pipeline.sh --only web      # writes web/public/data from dataset/
 git add web/public/data && git commit -m "Web data for <version>" && git push   # main -> deploys
 ```
 
-**Deploy by hand** (no code change): Vercel dashboard → Deployments → ⋯ → Redeploy, or from `web/`
-`npx vercel deploy --prod`. Changing an environment variable needs a redeploy to take effect.
+**Deploy by hand** (no code change): Vercel dashboard → Deployments → ⋯ → Redeploy, or
+`npx vercel redeploy lanka-bus-routes.vercel.app --target production`. Changing an environment variable needs a
+redeploy to take effect. (The project's Root Directory is `web`, so `vercel deploy` must be run from the repository
+root, not from `web/`.)
 
 **Roll back**: Vercel dashboard → Deployments → pick a working one → Instant Rollback, or `npx vercel rollback`.
 
