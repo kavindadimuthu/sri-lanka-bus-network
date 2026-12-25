@@ -63,8 +63,8 @@ git add web/public/data && git commit -m "Web data for <version>" && git push   
 
 **Deploy by hand** (no code change): Vercel dashboard → Deployments → ⋯ → Redeploy, or
 `npx vercel redeploy lanka-bus-routes.vercel.app --target production`. Changing an environment variable needs a
-redeploy to take effect. (The project's Root Directory is `web`, so `vercel deploy` must be run from the repository
-root, not from `web/`.)
+redeploy to take effect. To deploy the current local code, run `npx --prefix web vercel deploy --prod` from the repository root (the
+project's Root Directory is `web`; the root `.vercelignore` uploads only `web/`, never `cache/` or `.env`).
 
 **Roll back**: Vercel dashboard → Deployments → pick a working one → Instant Rollback, or `npx vercel rollback`.
 

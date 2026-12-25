@@ -28,3 +28,6 @@ __pycache__/
 .claude/
 .github/modernize/
 *.tmp
+
+# Vercel CLI project link
+.vercel

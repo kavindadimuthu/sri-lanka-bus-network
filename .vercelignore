@@ -1,0 +1,7 @@
+# Vercel CLI uploads: only the web platform (never cache/, .env, osm/, work/, dataset files)
+/*
+!/web
+/web/node_modules
+/web/.next
+/web/.env*
+/web/.vercel
