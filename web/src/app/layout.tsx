@@ -5,17 +5,19 @@ import { Suspense } from "react";
 import Nav from "@/components/Nav";
 
 export const metadata: Metadata = {
-  title: { default: "Lanka Bus Routes: every NTC bus route and stop", template: "%s · Lanka Bus Routes" },
+  title: { default: "Pathfinder LK: find your bus in Sri Lanka", template: "%s · Pathfinder LK" },
   description:
-    "Find inter-provincial bus routes in Sri Lanka: every NTC route, stop and fare on a map, with a route finder. Community corrections welcome.",
+    "Pathfinder LK: find inter-provincial bus routes in Sri Lanka. Every NTC route, stop and fare on a map, with a route finder. Community corrections welcome.",
+  applicationName: "Pathfinder LK",
+  openGraph: { title: "Pathfinder LK", description: "Every NTC bus route, stop and fare in Sri Lanka, with a route finder.", images: ["/logo-512.png"], siteName: "Pathfinder LK" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0f766e" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#020932" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
-        <Suspense fallback={<header className="h-14 border-b border-slate-200 bg-white" />}>
+        <Suspense fallback={<header className="h-14 bg-brand-900" />}>
           <Nav />
         </Suspense>
         <main className="flex-1 w-full">{children}</main>

@@ -5,8 +5,8 @@ export const metadata: Metadata = { title: "About" };
 export default function About() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 space-y-6 text-sm leading-6">
-      <h1 className="text-2xl font-semibold">About Lanka Bus Routes</h1>
-      <p>This site shows every inter-provincial bus route in Sri Lanka&apos;s National Transport Commission (NTC) normal fare tables: the route, every fare stage (stop) in order, the fare, and where each stop is on the map. It is built on the open <a className="underline" href="https://github.com/kavindadimuthu/sri-lanka-bus-network">Sri Lanka bus network dataset</a>.</p>
+      <h1 className="text-2xl font-semibold">About Pathfinder LK</h1>
+      <p>Pathfinder LK shows every inter-provincial bus route in Sri Lanka&apos;s National Transport Commission (NTC) normal fare tables: the route, every fare stage (stop) in order, the fare, and where each stop is on the map. It is built on the open <a className="underline" href="https://github.com/kavindadimuthu/sri-lanka-bus-network">Sri Lanka bus network dataset</a>.</p>
       <h2 className="text-lg font-semibold">How accurate is it?</h2>
       <p>Route lists, stop order and fares come straight from the NTC tables. Stop positions were found automatically from OpenStreetMap and Google Maps; each stop shows how it was located:</p>
       <ul className="list-disc pl-6">

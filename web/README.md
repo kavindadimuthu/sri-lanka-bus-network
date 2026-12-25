@@ -1,4 +1,4 @@
-# Lanka Bus Routes: web platform
+# Pathfinder LK: web platform
 
 Public site for the Sri Lanka bus network dataset: route finder, route and stop directories, and a contribution
 system. Live: https://lanka-bus-routes.vercel.app

@@ -9,7 +9,7 @@ import {
   type Leg, type Meta, type Route, type Seq, type Stop, type Trip,
 } from "@/lib/data";
 
-const LEG_COLORS = ["#0f766e", "#c2410c"];
+const LEG_COLORS = ["#1e3a8a", "#ea580c"];
 
 function sliceShape(shape: [number, number][], a: Stop, b: Stop): [number, number][] {
   const near = (s: Stop) => {
@@ -87,7 +87,7 @@ export default function Planner() {
       for (const s of [a, b]) points.push({ id: s.id + k, lat: s.lat, lon: s.lon, color: LEG_COLORS[k], radius: 8, ring: true, label: s.en });
     });
   } else if (overview) {
-    for (const [id, p] of Object.entries(overview)) lines.push({ id, coords: decodePolyline(p), color: "#0f766e", weight: 1.5, opacity: 0.35 });
+    for (const [id, p] of Object.entries(overview)) lines.push({ id, coords: decodePolyline(p), color: "#1e3a8a", weight: 1.5, opacity: 0.35 });
     for (const s of [from, to]) if (s) points.push({ id: s.id, lat: s.lat, lon: s.lon, radius: 8, ring: true, label: s.en });
   }
   const fitKey = sel ? sel.legs.map((l) => `${l.route}:${l.from}:${l.to}`).join("|") + (sel.legs.every((l) => shapes[l.route]) ? "+" : "") : "all";

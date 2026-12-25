@@ -52,7 +52,7 @@ export default function Map({ lines = [], points = [], fitKey, fitTo, pick, onPi
     g.clearLayers();
     const renderer = Lf.canvas({ padding: 0.3 });
     for (const ln of lines) {
-      const pl = Lf.polyline(ln.coords, { color: ln.color || "#0f766e", weight: ln.weight ?? 4, opacity: ln.opacity ?? 0.85, renderer });
+      const pl = Lf.polyline(ln.coords, { color: ln.color || "#1e3a8a", weight: ln.weight ?? 4, opacity: ln.opacity ?? 0.85, renderer });
       if (ln.tooltip) pl.bindTooltip(ln.tooltip, { sticky: true });
       if (ln.onClick) pl.on("click", (e) => { Lf.DomEvent.stopPropagation(e); ln.onClick!(); });
       pl.addTo(g);
@@ -60,7 +60,7 @@ export default function Map({ lines = [], points = [], fitKey, fitTo, pick, onPi
     for (const p of points) {
       const c = Lf.circleMarker([p.lat, p.lon], {
         radius: p.radius ?? 5, color: p.ring ? "#111827" : "#fff", weight: p.ring ? 3 : 1.5,
-        fillColor: p.color || "#0f766e", fillOpacity: 1, renderer,
+        fillColor: p.color || "#1e3a8a", fillOpacity: 1, renderer,
       });
       if (p.label) c.bindTooltip(p.label);
       if (p.onClick) c.on("click", (e) => { Lf.DomEvent.stopPropagation(e); p.onClick!(); });
