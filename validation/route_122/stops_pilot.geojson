@@ -1,0 +1,2330 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 0,
+    "fare_lkr": 0.0,
+    "name_si": "කොළඹ",
+    "name_en": "Colombo (Pettah)",
+    "method": "geocoded",
+    "chainage_km": 0.0,
+    "from_prev_km": 0,
+    "matched_name": "Bastian Mawatha Bus Station",
+    "matched_source": "google_places",
+    "place_id": "ChIJvVrZGhlZ4joRp-1Sm-EIrwM",
+    "offset_from_road_m": 5,
+    "raw_lat": 6.933603,
+    "raw_lng": 79.855317
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.855304,
+     6.933564
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 1,
+    "fare_lkr": 34.0,
+    "name_si": "ගාමිණි හෝල්",
+    "name_en": "Gamini Hall",
+    "method": "geocoded",
+    "chainage_km": 2.56,
+    "from_prev_km": 2.56,
+    "matched_name": "Gamini Hall Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJGzNpuBFZ4joR42nNgGZ0Jdw",
+    "offset_from_road_m": 13,
+    "raw_lat": 6.927253,
+    "raw_lng": 79.861354
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.86134,
+     6.927141
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 2,
+    "fare_lkr": 44.0,
+    "name_si": "පුරහල",
+    "name_en": "Town Hall",
+    "method": "geocoded",
+    "chainage_km": 4.29,
+    "from_prev_km": 1.73,
+    "matched_name": "Town Hall Building",
+    "matched_source": "google_places",
+    "place_id": "ChIJfSA8c3JZ4joR1EJopf1vHyI",
+    "offset_from_road_m": 0,
+    "raw_lat": 6.915626,
+    "raw_lng": 79.86347
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.863468,
+     6.915624
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 3,
+    "fare_lkr": 56.0,
+    "name_si": "තිඹිරිගස්යාය/ජාවත්ත පාර",
+    "name_en": "Thimbirigasyaya / Jawatta Road",
+    "method": "geocoded",
+    "chainage_km": 8.02,
+    "from_prev_km": 3.72,
+    "matched_name": "Thimbirigasyaya Road",
+    "matched_source": "google_places",
+    "place_id": "ChIJmeTTh9Rb4joR7xK8LCoKwCk",
+    "offset_from_road_m": 4,
+    "raw_lat": 6.893644,
+    "raw_lng": 79.870427
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.870402,
+     6.893664
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 4,
+    "fare_lkr": 69.0,
+    "name_si": "කිරුළපන",
+    "name_en": "Kirulapone",
+    "method": "geocoded",
+    "chainage_km": 11.31,
+    "from_prev_km": 3.3,
+    "matched_name": "Kirulapone Bus Stop",
+    "matched_source": "google_places",
+    "place_id": "ChIJ6dmtucpb4joRaCjsArT5WS4",
+    "offset_from_road_m": 3,
+    "raw_lat": 6.878613,
+    "raw_lng": 79.873635
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.873631,
+     6.878637
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 5,
+    "fare_lkr": 82.0,
+    "name_si": "නුගේගොඩ",
+    "name_en": "Nugegoda",
+    "method": "geocoded",
+    "chainage_km": 13.64,
+    "from_prev_km": 2.33,
+    "matched_name": "Nugegoda Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJK0EDHERa4joR2rbch2o5vzg",
+    "offset_from_road_m": 4,
+    "raw_lat": 6.872351,
+    "raw_lng": 79.890249
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.890238,
+     6.872315
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 6,
+    "fare_lkr": 95.0,
+    "name_si": "දෙල්කද හන්දිය",
+    "name_en": "Delkanda Junction",
+    "method": "geocoded",
+    "chainage_km": 15.47,
+    "from_prev_km": 1.84,
+    "matched_name": "Delkanda Bus Stop",
+    "matched_source": "google_places",
+    "place_id": "ChIJ172hsGZa4joRb4o3kEUF8UE",
+    "offset_from_road_m": 1,
+    "raw_lat": 6.862948,
+    "raw_lng": 79.901509
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.901511,
+     6.862954
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 7,
+    "fare_lkr": 108.0,
+    "name_si": "නාවින්න හංදිය",
+    "name_en": "Navinna Junction",
+    "method": "geocoded",
+    "chainage_km": 17.57,
+    "from_prev_km": 2.1,
+    "matched_name": "Navinna Bus Stop",
+    "matched_source": "google_places",
+    "place_id": "ChIJe_BwhIFa4joRb7_NBqbxotI",
+    "offset_from_road_m": 9,
+    "raw_lat": 6.852493,
+    "raw_lng": 79.916852
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.916854,
+     6.852415
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 8,
+    "fare_lkr": 115.0,
+    "name_si": "මහරගම",
+    "name_en": "Maharagama",
+    "method": "geocoded",
+    "chainage_km": 18.65,
+    "from_prev_km": 1.07,
+    "matched_name": "Maharagama",
+    "matched_source": "google_places",
+    "place_id": "ChIJrVzdGHpQ4joRdbS8IzRxHpo",
+    "offset_from_road_m": 6,
+    "raw_lat": 6.848129,
+    "raw_lng": 79.925301
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.92534,
+     6.848172
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 9,
+    "fare_lkr": 123.0,
+    "name_si": "පන්නිපිටිය",
+    "name_en": "Pannipitiya",
+    "method": "geocoded",
+    "chainage_km": 20.78,
+    "from_prev_km": 2.13,
+    "matched_name": "Pannipitiya",
+    "matched_source": "google_places",
+    "place_id": "ChIJCboA8kJQ4joR0P0Pjz06k_4",
+    "offset_from_road_m": 5,
+    "raw_lat": 6.845327,
+    "raw_lng": 79.943384
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.943394,
+     6.845285
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 10,
+    "fare_lkr": 131.0,
+    "name_si": "කොට්ටාව",
+    "name_en": "Kottawa",
+    "method": "geocoded",
+    "chainage_km": 23.54,
+    "from_prev_km": 2.76,
+    "matched_name": "Kottawa Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJYeEiTktQ4joRJZ7OJCu6WnY",
+    "offset_from_road_m": 10,
+    "raw_lat": 6.842051,
+    "raw_lng": 79.962342
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.962388,
+     6.842124
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 11,
+    "fare_lkr": 139.0,
+    "name_si": "මාකුඹුර නවීන බස් නැවතුම්පල",
+    "name_en": "Makumbura Multimodal Centre",
+    "method": "geocoded",
+    "chainage_km": 26.14,
+    "from_prev_km": 2.6,
+    "matched_name": "Makumbura",
+    "matched_source": "google_places",
+    "place_id": "ChIJA1LpSLhR4joREZko2Bx1UH0",
+    "offset_from_road_m": 6,
+    "raw_lat": 6.8388,
+    "raw_lng": 79.979238
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.979231,
+     6.838746
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 12,
+    "fare_lkr": 147.0,
+    "name_si": "හෝමාගම",
+    "name_en": "Homagama",
+    "method": "geocoded",
+    "chainage_km": 27.86,
+    "from_prev_km": 1.72,
+    "matched_name": "Homagama Hospital Junction Bus Stop",
+    "matched_source": "google_places",
+    "place_id": "ChIJr00YEJNR4joR1ZuJw3mtjdc",
+    "offset_from_road_m": 7,
+    "raw_lat": 6.839672,
+    "raw_lng": 79.994153
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.994085,
+     6.839672
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 13,
+    "fare_lkr": 155.0,
+    "name_si": "පනාගොඩ හමුදා කඳවුර",
+    "name_en": "Panagoda Army Camp",
+    "method": "geocoded",
+    "chainage_km": 31.7,
+    "from_prev_km": 3.84,
+    "matched_name": "Panagoda Camp",
+    "matched_source": "google_places",
+    "place_id": "ChIJZZ8YXSVS4joR9UrxEE4xyxA",
+    "offset_from_road_m": 3,
+    "raw_lat": 6.848312,
+    "raw_lng": 80.018706
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.018709,
+     6.848287
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 14,
+    "fare_lkr": 163.0,
+    "name_si": "ගොඩගම හන්දිය",
+    "name_en": "Godagama Junction",
+    "method": "geocoded",
+    "chainage_km": 33.25,
+    "from_prev_km": 1.55,
+    "matched_name": "Godagama",
+    "matched_source": "google_places",
+    "place_id": "ChIJdQVOKUhS4joRueSKX0nN9IM",
+    "offset_from_road_m": 0,
+    "raw_lat": 6.851427,
+    "raw_lng": 80.031462
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.031461,
+     6.851428
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 15,
+    "fare_lkr": 170.0,
+    "name_si": "නඩුහේන හන්දිය",
+    "name_en": "Naduhena Junction",
+    "method": "geocoded",
+    "chainage_km": 35.38,
+    "from_prev_km": 2.13,
+    "matched_name": "Naduhena",
+    "matched_source": "google_places",
+    "place_id": "ChIJZciJD1dS4joRWeoj1R2IYAc",
+    "offset_from_road_m": 0,
+    "raw_lat": 6.851523,
+    "raw_lng": 80.050117
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.050118,
+     6.851522
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 16,
+    "fare_lkr": 177.0,
+    "name_si": "වටරැක 20 කණුව",
+    "name_en": "Watareka 20th km Post",
+    "method": "interpolated",
+    "chainage_km": 37.04,
+    "from_prev_km": 1.66,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.063562,
+     6.855873
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 17,
+    "fare_lkr": 185.0,
+    "name_si": "ගලගෙදර පාලම",
+    "name_en": "Galagedara Bridge",
+    "method": "interpolated",
+    "chainage_km": 38.94,
+    "from_prev_km": 1.9,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.08033,
+     6.854276
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 18,
+    "fare_lkr": 192.0,
+    "name_si": "මීපේ හන්දිය",
+    "name_en": "Meepe Junction",
+    "method": "geocoded",
+    "chainage_km": 40.6,
+    "from_prev_km": 1.66,
+    "matched_name": "Meepe Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJbSB2aNZS4joRqfXj0I1783Y",
+    "offset_from_road_m": 6,
+    "raw_lat": 6.858997,
+    "raw_lng": 80.09132
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.091377,
+     6.858999
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 19,
+    "fare_lkr": 200.0,
+    "name_si": "මාවතගම පන්සල",
+    "name_en": "Mawathagama Temple",
+    "method": "geocoded",
+    "chainage_km": 42.24,
+    "from_prev_km": 1.64,
+    "matched_name": "WDCL mawathagama",
+    "matched_source": "google_places",
+    "place_id": "ChIJmSL-MwBT4joRSTJ7329_D5I",
+    "offset_from_road_m": 13,
+    "raw_lat": 6.873125,
+    "raw_lng": 80.087008
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.086891,
+     6.873095
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 20,
+    "fare_lkr": 207.0,
+    "name_si": "වත්තේකඩේ",
+    "name_en": "Waththekade",
+    "method": "geocoded",
+    "chainage_km": 43.39,
+    "from_prev_km": 1.15,
+    "matched_name": "Waththekade",
+    "matched_source": "google_places",
+    "place_id": "ChIJa72olUdT4joRy7huue3joNo",
+    "offset_from_road_m": 6,
+    "raw_lat": 6.88323,
+    "raw_lng": 80.085428
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.085371,
+     6.883228
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 21,
+    "fare_lkr": 215.0,
+    "name_si": "පහත්ගම",
+    "name_en": "Pahathgama",
+    "method": "interpolated",
+    "chainage_km": 45.64,
+    "from_prev_km": 2.25,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.087644,
+     6.902362
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 22,
+    "fare_lkr": 223.0,
+    "name_si": "කළුඅග්ගල",
+    "name_en": "Kaluaggala",
+    "method": "geocoded",
+    "chainage_km": 47.89,
+    "from_prev_km": 2.25,
+    "matched_name": "Kaluaggala Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJuX2qt0yr4zoREhCJ8XeJXCE",
+    "offset_from_road_m": 6,
+    "raw_lat": 6.91822,
+    "raw_lng": 80.098722
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.098674,
+     6.918252
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 23,
+    "fare_lkr": 231.0,
+    "name_si": "සුදුවැල්ල",
+    "name_en": "Suduwella",
+    "method": "interpolated",
+    "chainage_km": 49.6,
+    "from_prev_km": 1.71,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.111616,
+     6.92472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 24,
+    "fare_lkr": 238.0,
+    "name_si": "ශාලාව",
+    "name_en": "Salawa",
+    "method": "geocoded",
+    "chainage_km": 51.1,
+    "from_prev_km": 1.49,
+    "matched_name": "Salawa",
+    "matched_source": "google_places",
+    "place_id": "ChIJr8z50Ber4zoRu_0ooPJj3_0",
+    "offset_from_road_m": 8,
+    "raw_lat": 6.933627,
+    "raw_lng": 80.121038
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.121053,
+     6.933555
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 25,
+    "fare_lkr": 246.0,
+    "name_si": "කොස්ගම",
+    "name_en": "Kosgama",
+    "method": "geocoded",
+    "chainage_km": 53.38,
+    "from_prev_km": 2.29,
+    "matched_name": "Kosgama Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJ3Sc2PASr4zoRaByKoI6V7LY",
+    "offset_from_road_m": 0,
+    "raw_lat": 6.939841,
+    "raw_lng": 80.136316
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.136316,
+     6.939841
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 26,
+    "fare_lkr": 253.0,
+    "name_si": "අළුත් අම්බලම",
+    "name_en": "Aluth Ambalama",
+    "method": "geocoded",
+    "chainage_km": 55.94,
+    "from_prev_km": 2.56,
+    "matched_name": "Aluth Ambalama",
+    "matched_source": "google_places",
+    "place_id": "ChIJoyWRpbGr4zoRKpanUUIcZmU",
+    "offset_from_road_m": 9,
+    "raw_lat": 6.939849,
+    "raw_lng": 80.156347
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.156327,
+     6.939772
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 27,
+    "fare_lkr": 261.0,
+    "name_si": "හිඟුරල",
+    "name_en": "Hingurala",
+    "method": "interpolated",
+    "chainage_km": 58.09,
+    "from_prev_km": 2.15,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.174623,
+     6.935811
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 28,
+    "fare_lkr": 268.0,
+    "name_si": "පුවක්පිටිය",
+    "name_en": "Puwakpitiya",
+    "method": "interpolated",
+    "chainage_km": 59.96,
+    "from_prev_km": 1.88,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.190283,
+     6.934182
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 29,
+    "fare_lkr": 276.0,
+    "name_si": "උක්වත්ත",
+    "name_en": "Ukwatta",
+    "method": "interpolated",
+    "chainage_km": 62.1,
+    "from_prev_km": 2.14,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.200331,
+     6.949112
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 30,
+    "fare_lkr": 284.0,
+    "name_si": "අවිස්සාවේල්ල",
+    "name_en": "Avissawella",
+    "method": "geocoded",
+    "chainage_km": 64.24,
+    "from_prev_km": 2.14,
+    "matched_name": "Avissawella Central Bus Station",
+    "matched_source": "google_places",
+    "place_id": "ChIJ7Y40oqGp4zoRncazXiLnh-M",
+    "offset_from_road_m": 5,
+    "raw_lat": 6.951799,
+    "raw_lng": 80.212175
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.212137,
+     6.951816
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 31,
+    "fare_lkr": 292.0,
+    "name_si": "මාදොල",
+    "name_en": "Madola",
+    "method": "geocoded",
+    "chainage_km": 67.35,
+    "from_prev_km": 3.11,
+    "matched_name": "Madola",
+    "matched_source": "google_places",
+    "place_id": "ChIJ4Rg_XRap4zoR4w01ehgq4Zo",
+    "offset_from_road_m": 159,
+    "raw_lat": 6.929809,
+    "raw_lng": 80.218189
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.217026,
+     6.928966
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 32,
+    "fare_lkr": 300.0,
+    "name_si": "දෙහිගහපිටිය",
+    "name_en": "Dehigahapitiya",
+    "method": "geocoded",
+    "chainage_km": 67.93,
+    "from_prev_km": 0.58,
+    "matched_name": "St. Theresa Church Dehigahapitiya.",
+    "matched_source": "google_places",
+    "place_id": "ChIJ5TFJvDep4zoRlBMbwmgXRRM",
+    "offset_from_road_m": 8,
+    "raw_lat": 6.925012,
+    "raw_lng": 80.220342
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.220274,
+     6.924988
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 33,
+    "fare_lkr": 307.0,
+    "name_si": "ගැටහැත්ත",
+    "name_en": "Getahetta",
+    "method": "geocoded",
+    "chainage_km": 70.1,
+    "from_prev_km": 2.17,
+    "matched_name": "Getahetta",
+    "matched_source": "google_places",
+    "place_id": "ChIJJfX3zS2p4zoRA0hMMb1ssyg",
+    "offset_from_road_m": 205,
+    "raw_lat": 6.908843,
+    "raw_lng": 80.229343
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.227572,
+     6.908289
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 34,
+    "fare_lkr": 315.0,
+    "name_si": "මින්නාන",
+    "name_en": "Minnana",
+    "method": "geocoded",
+    "chainage_km": 72.4,
+    "from_prev_km": 2.3,
+    "matched_name": "Meennana",
+    "matched_source": "google_places",
+    "place_id": "ChIJ-ckiLiev4zoRb_U-cEQ1_a0",
+    "offset_from_road_m": 10,
+    "raw_lat": 6.89045,
+    "raw_lng": 80.23538
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.235411,
+     6.890536
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 35,
+    "fare_lkr": 323.0,
+    "name_si": "තොරණකඩ",
+    "name_en": "Toranakada",
+    "method": "geocoded",
+    "chainage_km": 74.93,
+    "from_prev_km": 2.52,
+    "matched_name": "Thoranakada",
+    "matched_source": "google_places",
+    "place_id": "ChIJl7KtzQ-v4zoRhI0MKHUf5Ho",
+    "offset_from_road_m": 59,
+    "raw_lat": 6.872106,
+    "raw_lng": 80.246072
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.245624,
+     6.871817
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 36,
+    "fare_lkr": 331.0,
+    "name_si": "මෝරගල හන්දිය",
+    "name_en": "Moragala Junction",
+    "method": "geocoded",
+    "chainage_km": 76.78,
+    "from_prev_km": 1.85,
+    "matched_name": "Y Junction Moragala Y හංදිය මෝරගල",
+    "matched_source": "google_places",
+    "place_id": "ChIJzwZDVACv4zoRmNrgD1K54gc",
+    "offset_from_road_m": 3,
+    "raw_lat": 6.85933,
+    "raw_lng": 80.255892
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.25591,
+     6.859347
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 37,
+    "fare_lkr": 338.0,
+    "name_si": "ඇහැළියගොඩ",
+    "name_en": "Eheliyagoda",
+    "method": "geocoded",
+    "chainage_km": 78.42,
+    "from_prev_km": 1.63,
+    "matched_name": "New Bus Stand Eheliyagoda",
+    "matched_source": "google_places",
+    "place_id": "ChIJHduNqGiv4zoRvhOQbjfp6EA",
+    "offset_from_road_m": 3,
+    "raw_lat": 6.852068,
+    "raw_lng": 80.264316
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.264331,
+     6.852085
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 38,
+    "fare_lkr": 346.0,
+    "name_si": "මාහින්ගොඩ",
+    "name_en": "Mahingoda",
+    "method": "geocoded",
+    "chainage_km": 80.24,
+    "from_prev_km": 1.83,
+    "matched_name": "Mahingoda",
+    "matched_source": "google_places",
+    "place_id": "ChIJk0sWDl-l4zoRxICidx_FBFU",
+    "offset_from_road_m": 39,
+    "raw_lat": 6.838907,
+    "raw_lng": 80.273249
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.273448,
+     6.839196
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 39,
+    "fare_lkr": 353.0,
+    "name_si": "තලාවිටිය",
+    "name_en": "Talawitiya",
+    "method": "geocoded",
+    "chainage_km": 82.55,
+    "from_prev_km": 2.3,
+    "matched_name": "Thalavitiya",
+    "matched_source": "google_places",
+    "place_id": "ChIJk2lpLlOl4zoRPyIMB_Av230",
+    "offset_from_road_m": 156,
+    "raw_lat": 6.82274,
+    "raw_lng": 80.285964
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.287064,
+     6.823627
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 40,
+    "fare_lkr": 361.0,
+    "name_si": "බෝධි මළුව",
+    "name_en": "Bodhi Maluwa",
+    "method": "interpolated",
+    "chainage_km": 83.91,
+    "from_prev_km": 1.37,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.297974,
+     6.820104
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 41,
+    "fare_lkr": 368.0,
+    "name_si": "පරකඩුව",
+    "name_en": "Parakaduwa",
+    "method": "geocoded",
+    "chainage_km": 85.11,
+    "from_prev_km": 1.2,
+    "matched_name": "Parakaduwa",
+    "matched_source": "google_places",
+    "place_id": "ChIJ6RtnODOl4zoRYR9qOdvkCmI",
+    "offset_from_road_m": 113,
+    "raw_lat": 6.825703,
+    "raw_lng": 80.307383
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.306841,
+     6.824836
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 42,
+    "fare_lkr": 376.0,
+    "name_si": "තිරිවාන 43 කණුව",
+    "name_en": "Thiriwana 43rd km Post",
+    "method": "geocoded",
+    "chainage_km": 86.42,
+    "from_prev_km": 1.31,
+    "matched_name": "Range Heart",
+    "matched_source": "google_places",
+    "place_id": "ChIJASjVinG74zoRI-0OY-iBstQ",
+    "offset_from_road_m": 13,
+    "raw_lat": 6.819375,
+    "raw_lng": 80.316873
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.316938,
+     6.819477
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 43,
+    "fare_lkr": 383.0,
+    "name_si": "පුස්ඇල්ල",
+    "name_en": "Pussella",
+    "method": "geocoded",
+    "chainage_km": 89.07,
+    "from_prev_km": 2.65,
+    "matched_name": "Pussella",
+    "matched_source": "google_places",
+    "place_id": "ChIJKwkIFT274zoRH57rs8Q2Y6o",
+    "offset_from_road_m": 5,
+    "raw_lat": 6.803909,
+    "raw_lng": 80.333973
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.333941,
+     6.803878
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 44,
+    "fare_lkr": 391.0,
+    "name_si": "මිල්ලවිටිය",
+    "name_en": "Millawitiya",
+    "method": "geocoded",
+    "chainage_km": 90.4,
+    "from_prev_km": 1.33,
+    "matched_name": "Millavitiya",
+    "matched_source": "google_places",
+    "place_id": "ChIJKxM2qhO74zoR7I7Y9rguEUA",
+    "offset_from_road_m": 28,
+    "raw_lat": 6.794624,
+    "raw_lng": 80.340806
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.340613,
+     6.794459
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 45,
+    "fare_lkr": 398.0,
+    "name_si": "හිග්ගස්හේන",
+    "name_en": "Higgashena",
+    "method": "geocoded",
+    "chainage_km": 92.45,
+    "from_prev_km": 2.05,
+    "matched_name": "Higgashena",
+    "matched_source": "google_places",
+    "place_id": "ChIJ2yNKtnm74zoRfutfo4oP1p4",
+    "offset_from_road_m": 120,
+    "raw_lat": 6.785672,
+    "raw_lng": 80.356121
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.355799,
+     6.784645
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 46,
+    "fare_lkr": 406.0,
+    "name_si": "කුරුවිට බස් නැවතුම්පොළ",
+    "name_en": "Kuruwita Bus Stand",
+    "method": "geocoded",
+    "chainage_km": 94.66,
+    "from_prev_km": 2.21,
+    "matched_name": "Kuruwita Bus Station",
+    "matched_source": "google_places",
+    "place_id": "ChIJ05oZx3i84zoRLtnRCMQHy8E",
+    "offset_from_road_m": 14,
+    "raw_lat": 6.775505,
+    "raw_lng": 80.36727
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.367397,
+     6.775505
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 47,
+    "fare_lkr": 413.0,
+    "name_si": "පැරඩයිස් හන්දිය",
+    "name_en": "Paradise Junction",
+    "method": "geocoded",
+    "chainage_km": 96.78,
+    "from_prev_km": 2.12,
+    "matched_name": "Paradise Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJF9Al6Ay84zoRBu26yLXY_pc",
+    "offset_from_road_m": 14,
+    "raw_lat": 6.759547,
+    "raw_lng": 80.373398
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.373505,
+     6.759614
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 48,
+    "fare_lkr": 421.0,
+    "name_si": "බටුහේන පාසල",
+    "name_en": "Batuhena School",
+    "method": "geocoded",
+    "chainage_km": 99.39,
+    "from_prev_km": 2.61,
+    "matched_name": "Batuhena",
+    "matched_source": "google_geocode",
+    "place_id": "ChIJBWH8NKe-4zoRas-WzlhP-FI",
+    "offset_from_road_m": 38,
+    "raw_lat": 6.737928,
+    "raw_lng": 80.381871
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.382178,
+     6.738081
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 49,
+    "fare_lkr": 428.0,
+    "name_si": "පණුකැරුපිටිය",
+    "name_en": "Panukerupitiya",
+    "method": "geocoded",
+    "chainage_km": 100.81,
+    "from_prev_km": 1.42,
+    "matched_name": "Panukerapitiya",
+    "matched_source": "google_places",
+    "place_id": "ChIJ9xzVbru-4zoRZMfCSDq8Bwc",
+    "offset_from_road_m": 6,
+    "raw_lat": 6.727718,
+    "raw_lng": 80.381695
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.381743,
+     6.727703
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 50,
+    "fare_lkr": 436.0,
+    "name_si": "ෆාම්ගාඩ්න්",
+    "name_en": "Farm Garden",
+    "method": "interpolated",
+    "chainage_km": 103.26,
+    "from_prev_km": 2.45,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.386443,
+     6.708962
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 51,
+    "fare_lkr": 445.0,
+    "name_si": "රෝහල හන්දිය",
+    "name_en": "Hospital Junction (Ratnapura)",
+    "method": "geocoded",
+    "chainage_km": 106.03,
+    "from_prev_km": 2.76,
+    "matched_name": "Hospital Junction Ratnapura",
+    "matched_source": "google_places",
+    "place_id": "ChIJN8BTMhq_4zoRdivjk9xAL4g",
+    "offset_from_road_m": 2,
+    "raw_lat": 6.689765,
+    "raw_lng": 80.394552
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.394571,
+     6.689773
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 52,
+    "fare_lkr": 453.0,
+    "name_si": "රත්නපුර බස් නැවතුම්පොළ",
+    "name_en": "Ratnapura Bus Stand",
+    "method": "geocoded",
+    "chainage_km": 107.75,
+    "from_prev_km": 1.72,
+    "matched_name": "Ratnapura Central Bus Station",
+    "matched_source": "google_places",
+    "place_id": "ChIJEzllXg6_4zoREXVcGUno-Qo",
+    "offset_from_road_m": 28,
+    "raw_lat": 6.683419,
+    "raw_lng": 80.402135
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.40191,
+     6.683308
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 53,
+    "fare_lkr": 462.0,
+    "name_si": "රත්නපුර ඩිපෝ හන්දිය",
+    "name_en": "Ratnapura Depot Junction",
+    "method": "geocoded",
+    "chainage_km": 108.98,
+    "from_prev_km": 1.24,
+    "matched_name": "Rathnapura Depot Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJk2ZGVqe_4zoRe_gGhoQLESI",
+    "offset_from_road_m": 3,
+    "raw_lat": 6.682799,
+    "raw_lng": 80.41101
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.411003,
+     6.682777
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 54,
+    "fare_lkr": 470.0,
+    "name_si": "බටුගෙදර පාසල",
+    "name_en": "Batugedara School",
+    "method": "geocoded",
+    "chainage_km": 110.03,
+    "from_prev_km": 1.05,
+    "matched_name": "Batugedara",
+    "matched_source": "google_geocode",
+    "place_id": "ChIJ7e1i8wq_4zoRRkEyFynQVCU",
+    "offset_from_road_m": 16,
+    "raw_lat": 6.675876,
+    "raw_lng": 80.417351
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.417233,
+     6.67579
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 55,
+    "fare_lkr": 479.0,
+    "name_si": "තිරිවානකැටිය හන්දිය",
+    "name_en": "Thiriwanaketiya Junction",
+    "method": "geocoded",
+    "chainage_km": 112.03,
+    "from_prev_km": 2.0,
+    "matched_name": "Thiriwanaketiya Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJrX7kZTq_4zoRpCdxF-XYhjA",
+    "offset_from_road_m": 2,
+    "raw_lat": 6.665591,
+    "raw_lng": 80.43163
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.431635,
+     6.665608
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 56,
+    "fare_lkr": 487.0,
+    "name_si": "පැල්වාඩිය",
+    "name_en": "Pelwadiya",
+    "method": "geocoded",
+    "chainage_km": 114.02,
+    "from_prev_km": 1.99,
+    "matched_name": "Pelwadiya",
+    "matched_source": "google_places",
+    "place_id": "ChIJT3Zokvu_4zoRoLFv5-VrFO0",
+    "offset_from_road_m": 190,
+    "raw_lat": 6.665228,
+    "raw_lng": 80.448572
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.448573,
+     6.663523
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 57,
+    "fare_lkr": 496.0,
+    "name_si": "පතුල්පාන පාසල",
+    "name_en": "Pathulpana School",
+    "method": "geocoded",
+    "chainage_km": 115.16,
+    "from_prev_km": 1.14,
+    "matched_name": "Pathulpana Pasala",
+    "matched_source": "google_places",
+    "place_id": "ChIJGe6elFaV4zoR70TDkcB7arI",
+    "offset_from_road_m": 7,
+    "raw_lat": 6.66338,
+    "raw_lng": 80.45874
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.458742,
+     6.663446
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 58,
+    "fare_lkr": 505.0,
+    "name_si": "වැලිමළුව",
+    "name_en": "Welimaluwa",
+    "method": "interpolated",
+    "chainage_km": 116.84,
+    "from_prev_km": 1.68,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.4718,
+     6.664068
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 59,
+    "fare_lkr": 513.0,
+    "name_si": "ලෙල්ලුපිටිය හන්දිය",
+    "name_en": "Lellupitiya Junction",
+    "method": "geocoded",
+    "chainage_km": 118.33,
+    "from_prev_km": 1.49,
+    "matched_name": "Lellopitiya",
+    "matched_source": "google_geocode",
+    "place_id": "ChIJo3qPTzGV4zoRoZX0i2WpRQE",
+    "offset_from_road_m": 193,
+    "raw_lat": 6.663967,
+    "raw_lng": 80.484097
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.482757,
+     6.662851
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 60,
+    "fare_lkr": 521.0,
+    "name_si": "දිප්පිටිගල",
+    "name_en": "Dippitigala",
+    "method": "geocoded",
+    "chainage_km": 120.05,
+    "from_prev_km": 1.73,
+    "matched_name": "Dippitigala",
+    "matched_source": "google_geocode",
+    "place_id": "ChIJyda_Pdfq4zoRHO2ieJHmLxk",
+    "offset_from_road_m": 91,
+    "raw_lat": 6.650925,
+    "raw_lng": 80.492437
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.492948,
+     6.65157
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 61,
+    "fare_lkr": 530.0,
+    "name_si": "පාතකඩ",
+    "name_en": "Pathakada",
+    "method": "geocoded",
+    "chainage_km": 122.29,
+    "from_prev_km": 2.24,
+    "matched_name": "Pathakada",
+    "matched_source": "google_geocode",
+    "place_id": "ChIJP_BC4iLr4zoRN2LBLcrWrIg",
+    "offset_from_road_m": 5,
+    "raw_lat": 6.639266,
+    "raw_lng": 80.508644
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.508669,
+     6.639306
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 62,
+    "fare_lkr": 538.0,
+    "name_si": "ගනේගම",
+    "name_en": "Ganegama",
+    "method": "geocoded",
+    "chainage_km": 123.94,
+    "from_prev_km": 1.65,
+    "matched_name": "Ganegama",
+    "matched_source": "google_places",
+    "place_id": "ChIJx_oHNWvr4zoRWAcnFcg8Vwk",
+    "offset_from_road_m": 3,
+    "raw_lat": 6.633134,
+    "raw_lng": 80.521789
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.521797,
+     6.633111
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 63,
+    "fare_lkr": 547.0,
+    "name_si": "පැල්මඩුල්ල බස් නැවතුම්පොළ",
+    "name_en": "Pelmadulla Bus Stand",
+    "method": "geocoded",
+    "chainage_km": 126.36,
+    "from_prev_km": 2.42,
+    "matched_name": "Pelmadulla Main Bus Stand",
+    "matched_source": "google_places",
+    "place_id": "ChIJJXqqBX3r4zoRtwDhAxKx6qQ",
+    "offset_from_road_m": 8,
+    "raw_lat": 6.624528,
+    "raw_lng": 80.541569
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.541537,
+     6.624467
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 64,
+    "fare_lkr": 555.0,
+    "name_si": "බටලන්ද",
+    "name_en": "Batalanda",
+    "method": "geocoded",
+    "chainage_km": 127.87,
+    "from_prev_km": 1.5,
+    "matched_name": "Batalanda",
+    "matched_source": "google_places",
+    "place_id": "ChIJpw548H7s4zoRqdCuYhMi4nQ",
+    "offset_from_road_m": 24,
+    "raw_lat": 6.613687,
+    "raw_lng": 80.546623
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.546814,
+     6.613578
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 65,
+    "fare_lkr": 564.0,
+    "name_si": "පනාවැන්න 4/5 බෝක්කුව",
+    "name_en": "Panawenna 4/5 Culvert",
+    "method": "geocoded",
+    "chainage_km": 130.17,
+    "from_prev_km": 2.3,
+    "matched_name": "Panawanna",
+    "matched_source": "google_places",
+    "place_id": "ChIJp_vZpWzs4zoRaeKabNJQh4c",
+    "offset_from_road_m": 1,
+    "raw_lat": 6.598065,
+    "raw_lng": 80.557734
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.55774,
+     6.598072
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 66,
+    "fare_lkr": 573.0,
+    "name_si": "කෙටේතැන්න",
+    "name_en": "Ketethenna",
+    "method": "interpolated",
+    "chainage_km": 131.43,
+    "from_prev_km": 1.26,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.566252,
+     6.590932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 67,
+    "fare_lkr": 582.0,
+    "name_si": "කහවත්ත බස් නැවතුම්පොළ",
+    "name_en": "Kahawatta Bus Stand",
+    "method": "geocoded",
+    "chainage_km": 132.69,
+    "from_prev_km": 1.26,
+    "matched_name": "Kahawatta Bus station",
+    "matched_source": "google_places",
+    "place_id": "ChIJV9mV8STs4zoRZVOmRlLnzkA",
+    "offset_from_road_m": 8,
+    "raw_lat": 6.583141,
+    "raw_lng": 80.573489
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.5735,
+     6.583209
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 68,
+    "fare_lkr": 590.0,
+    "name_si": "යාඉන්න හන්දිය",
+    "name_en": "Yainna Junction",
+    "method": "geocoded",
+    "chainage_km": 134.41,
+    "from_prev_km": 1.72,
+    "matched_name": "Yainna Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJT1BMVJzu4zoRfOyAOW7aBV0",
+    "offset_from_road_m": 12,
+    "raw_lat": 6.571327,
+    "raw_lng": 80.573703
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.57381,
+     6.571308
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 69,
+    "fare_lkr": 598.0,
+    "name_si": "ඇල්ලගෙවත්ත",
+    "name_en": "Ellagewatta",
+    "method": "geocoded",
+    "chainage_km": 135.02,
+    "from_prev_km": 0.61,
+    "matched_name": "Allagewatta",
+    "matched_source": "google_places",
+    "place_id": "ChIJL2pNJJvu4zoRtlgP58bSLQM",
+    "offset_from_road_m": 4,
+    "raw_lat": 6.56721,
+    "raw_lng": 80.5763
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.576267,
+     6.567187
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 70,
+    "fare_lkr": 606.0,
+    "name_si": "අම්බලන්වත්ත 12/3 බෝක්කුව",
+    "name_en": "Ambalanwatta 12/3 Culvert",
+    "method": "geocoded",
+    "chainage_km": 138.65,
+    "from_prev_km": 3.63,
+    "matched_name": "Ambalanwatta",
+    "matched_source": "google_places",
+    "place_id": "ChIJY0dFevju4zoR6Mfn3nCYCbM",
+    "offset_from_road_m": 1,
+    "raw_lat": 6.541149,
+    "raw_lng": 80.587807
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.587811,
+     6.541162
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 71,
+    "fare_lkr": 615.0,
+    "name_si": "මාදම්පෙ හන්දිය",
+    "name_en": "Madampe Junction",
+    "method": "geocoded",
+    "chainage_km": 139.87,
+    "from_prev_km": 1.22,
+    "matched_name": "Madampe Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJN8luplTu4zoRbjxQLnBrmgo",
+    "offset_from_road_m": 12,
+    "raw_lat": 6.533576,
+    "raw_lng": 80.593549
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.593604,
+     6.533672
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 72,
+    "fare_lkr": 624.0,
+    "name_si": "කවුඩුවාව",
+    "name_en": "Kawuduwawa",
+    "method": "geocoded",
+    "chainage_km": 141.31,
+    "from_prev_km": 1.44,
+    "matched_name": "Kavuduwawa",
+    "matched_source": "google_places",
+    "place_id": "ChIJl9r1n7Hv4zoR0j76krVZnpo",
+    "offset_from_road_m": 5,
+    "raw_lat": 6.525061,
+    "raw_lng": 80.602161
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.602119,
+     6.525064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 73,
+    "fare_lkr": 632.0,
+    "name_si": "අල්පිටිය",
+    "name_en": "Alpitiya",
+    "method": "geocoded",
+    "chainage_km": 143.57,
+    "from_prev_km": 2.27,
+    "matched_name": "Alpitiya",
+    "matched_source": "google_places",
+    "place_id": "ChIJzXgdtcPv4zoRLLEnxI8-CsE",
+    "offset_from_road_m": 0,
+    "raw_lat": 6.51492,
+    "raw_lng": 80.6176
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.617601,
+     6.514922
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 74,
+    "fare_lkr": 640.0,
+    "name_si": "මල්වත්ත",
+    "name_en": "Malwatta",
+    "method": "interpolated",
+    "chainage_km": 145.34,
+    "from_prev_km": 1.77,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.631763,
+     6.508948
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 75,
+    "fare_lkr": 648.0,
+    "name_si": "ගොඩකවෙල",
+    "name_en": "Godakawela",
+    "method": "geocoded",
+    "chainage_km": 147.1,
+    "from_prev_km": 1.77,
+    "matched_name": "Godakawela Bus Depot",
+    "matched_source": "google_places",
+    "place_id": "ChIJy5wgtRHw4zoRgIU07ahApI0",
+    "offset_from_road_m": 29,
+    "raw_lat": 6.503647,
+    "raw_lng": 80.646392
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.646412,
+     6.503906
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 76,
+    "fare_lkr": 656.0,
+    "name_si": "කොස්නාතොට",
+    "name_en": "Kosnathota",
+    "method": "geocoded",
+    "chainage_km": 150.06,
+    "from_prev_km": 2.95,
+    "matched_name": "Kosnathota",
+    "matched_source": "google_places",
+    "place_id": "ChIJ0Q4MZ3nw4zoRl6mNmrUYRIM",
+    "offset_from_road_m": 0,
+    "raw_lat": 6.49686,
+    "raw_lng": 80.67004
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.670042,
+     6.496857
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 77,
+    "fare_lkr": 665.0,
+    "name_si": "බලවින්න නගරය",
+    "name_en": "Balawinna Town",
+    "method": "geocoded",
+    "chainage_km": 153.52,
+    "from_prev_km": 3.46,
+    "matched_name": "Balawinna",
+    "matched_source": "google_places",
+    "place_id": "ChIJ0d7cxW364zoRv6s8KfmOeiA",
+    "offset_from_road_m": 27,
+    "raw_lat": 6.482314,
+    "raw_lng": 80.694414
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.694499,
+     6.482546
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 78,
+    "fare_lkr": 673.0,
+    "name_si": "කරුවලගහ වංගුව",
+    "name_en": "Karuwalagaha Bend",
+    "method": "interpolated",
+    "chainage_km": 154.43,
+    "from_prev_km": 0.92,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.701706,
+     6.480314
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 79,
+    "fare_lkr": 681.0,
+    "name_si": "පල්ලෙබැද්ද",
+    "name_en": "Pallebedda",
+    "method": "geocoded",
+    "chainage_km": 155.35,
+    "from_prev_km": 0.91,
+    "matched_name": "Pallebedda Bus Stand",
+    "matched_source": "google_places",
+    "place_id": "ChIJ47KdYg_74zoR20yiTihrtPM",
+    "offset_from_road_m": 4,
+    "raw_lat": 6.481759,
+    "raw_lng": 80.708455
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.708451,
+     6.481725
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 80,
+    "fare_lkr": 689.0,
+    "name_si": "ගිරාදුර",
+    "name_en": "Giradura",
+    "method": "geocoded",
+    "chainage_km": 157.73,
+    "from_prev_km": 2.38,
+    "matched_name": "Chathu Transport Service (\"Lakshan\",Giradura,Pallebedda)",
+    "matched_source": "google_places",
+    "place_id": "ChIJ2fKLfTr54zoRan7vwsQa2Vo",
+    "offset_from_road_m": 8,
+    "raw_lat": 6.475504,
+    "raw_lng": 80.723606
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.72355,
+     6.475453
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 81,
+    "fare_lkr": 698.0,
+    "name_si": "කොස්වැටිය බෝගස",
+    "name_en": "Koswetiya Bogasa",
+    "method": "geocoded",
+    "chainage_km": 158.74,
+    "from_prev_km": 1.01,
+    "matched_name": "Koswatiya",
+    "matched_source": "google_places",
+    "place_id": "ChIJn3GTtvL54zoR5LJLCL0aRT4",
+    "offset_from_road_m": 25,
+    "raw_lat": 6.472779,
+    "raw_lng": 80.731836
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.732052,
+     6.472835
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 82,
+    "fare_lkr": 707.0,
+    "name_si": "දෙමටගල",
+    "name_en": "Dematagala",
+    "method": "geocoded",
+    "chainage_km": 163.25,
+    "from_prev_km": 4.5,
+    "matched_name": "Dematagala",
+    "matched_source": "google_places",
+    "place_id": "ChIJd7sfJg_54zoRkfyq3DMr43E",
+    "offset_from_road_m": 4,
+    "raw_lat": 6.445486,
+    "raw_lng": 80.752194
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.752165,
+     6.445467
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 83,
+    "fare_lkr": 716.0,
+    "name_si": "සංකපාල",
+    "name_en": "Sankapala",
+    "method": "geocoded",
+    "chainage_km": 164.36,
+    "from_prev_km": 1.11,
+    "matched_name": "Sankhapala",
+    "matched_source": "google_geocode",
+    "place_id": "ChIJ88Pkahv54zoRw2X7m40pJkU",
+    "offset_from_road_m": 39,
+    "raw_lat": 6.439043,
+    "raw_lng": 80.759547
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.759307,
+     6.438789
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 84,
+    "fare_lkr": 724.0,
+    "name_si": "කොළඹගේ ආර මහා විද්‍යාලය",
+    "name_en": "Kolambageara Maha Vidyalaya",
+    "method": "geocoded",
+    "chainage_km": 166.01,
+    "from_prev_km": 1.65,
+    "matched_name": "Kolambageara Maha Vidyalaya",
+    "matched_source": "google_places",
+    "place_id": "ChIJf_aQA9744zoRlZW_kV63Eqo",
+    "offset_from_road_m": 16,
+    "raw_lat": 6.430435,
+    "raw_lng": 80.770795
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.770672,
+     6.430357
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 85,
+    "fare_lkr": 733.0,
+    "name_si": "කොළඹගේ ආර",
+    "name_en": "Kolambageara",
+    "method": "geocoded",
+    "chainage_km": 167.79,
+    "from_prev_km": 1.78,
+    "matched_name": "Kolambage Ara",
+    "matched_source": "google_places",
+    "place_id": "ChIJZbLgzOH44zoRAoGlRUgxuM4",
+    "offset_from_road_m": 12,
+    "raw_lat": 6.418356,
+    "raw_lng": 80.780324
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.780279,
+     6.418256
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 86,
+    "fare_lkr": 741.0,
+    "name_si": "උඩවලව හන්දිය",
+    "name_en": "Udawalawa Junction",
+    "method": "geocoded",
+    "chainage_km": 169.83,
+    "from_prev_km": 2.04,
+    "matched_name": "Udawalawa Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJqwXZ2LL44zoRaF1XB9qcnxs",
+    "offset_from_road_m": 2,
+    "raw_lat": 6.410914,
+    "raw_lng": 80.796422
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.796432,
+     6.410895
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 87,
+    "fare_lkr": 750.0,
+    "name_si": "96 කි.මී. කණුව",
+    "name_en": "96 km Post",
+    "method": "interpolated",
+    "chainage_km": 171.95,
+    "from_prev_km": 2.13,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.807674,
+     6.396376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 88,
+    "fare_lkr": 758.0,
+    "name_si": "98 කි.මී. කණුව",
+    "name_en": "98 km Post",
+    "method": "interpolated",
+    "chainage_km": 173.84,
+    "from_prev_km": 1.89,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.816768,
+     6.382275
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 89,
+    "fare_lkr": 767.0,
+    "name_si": "99 කි.මී. කණුව",
+    "name_en": "99 km Post",
+    "method": "interpolated",
+    "chainage_km": 175.97,
+    "from_prev_km": 2.13,
+    "matched_name": null,
+    "matched_source": null,
+    "place_id": null,
+    "offset_from_road_m": null,
+    "raw_lat": null,
+    "raw_lng": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.827918,
+     6.366941
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 90,
+    "fare_lkr": 775.0,
+    "name_si": "ගල්වංගුව",
+    "name_en": "Galwanguwa",
+    "method": "geocoded",
+    "chainage_km": 177.85,
+    "from_prev_km": 1.89,
+    "matched_name": "Galwanguwa",
+    "matched_source": "google_places",
+    "place_id": "ChIJqc4ZvkEA5DoRKNjRfaeb65Q",
+    "offset_from_road_m": 7,
+    "raw_lat": 6.351233,
+    "raw_lng": 80.833973
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.833916,
+     6.351203
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 91,
+    "fare_lkr": 784.0,
+    "name_si": "උඩගම හන්දිය",
+    "name_en": "Udagama Junction",
+    "method": "geocoded",
+    "chainage_km": 180.17,
+    "from_prev_km": 2.32,
+    "matched_name": "Udagama Junction",
+    "matched_source": "google_places",
+    "place_id": "ChIJbXSe0S8A5DoR5zwbaTefYgU",
+    "offset_from_road_m": 1,
+    "raw_lat": 6.336673,
+    "raw_lng": 80.845851
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.845855,
+     6.336681
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "seq": 92,
+    "fare_lkr": 793.0,
+    "name_si": "ඇඹිලිපිටිය බස් නැවතුම්පොළ",
+    "name_en": "Embilipitiya Bus Stand",
+    "method": "geocoded",
+    "chainage_km": 181.6,
+    "from_prev_km": 1.42,
+    "matched_name": "Embilipitiya Bus Stand",
+    "matched_source": "google_places",
+    "place_id": "ChIJTd9wgdQB5DoR6n13ulPatjg",
+    "offset_from_road_m": 29,
+    "raw_lat": 6.332056,
+    "raw_lng": 80.85686
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.857017,
+     6.331844
+    ]
+   }
+  }
+ ]
+}

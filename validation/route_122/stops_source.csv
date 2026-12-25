@@ -1,0 +1,94 @@
+seq,fare_lkr,name_si,name_en,queries
+0,0.00,කොළඹ,Colombo (Pettah),Bastian Mawatha Bus Stand Colombo|Colombo Central Bus Stand Pettah
+1,34.00,ගාමිණි හෝල්,Gamini Hall,Gamini Hall Junction Maradana|Gamini Hall Colombo
+2,44.00,පුරහල,Town Hall,Town Hall Colombo 7 bus stop|Colombo Town Hall
+3,56.00,තිඹිරිගස්යාය/ජාවත්ත පාර,Thimbirigasyaya / Jawatta Road,Thimbirigasyaya Junction|Jawatta Road Colombo 5
+4,69.00,කිරුළපන,Kirulapone,Kirulapone Junction|Kirulapone bus stop
+5,82.00,නුගේගොඩ,Nugegoda,Nugegoda Junction bus stop|Nugegoda
+6,95.00,දෙල්කද හන්දිය,Delkanda Junction,Delkanda Junction|Delkanda bus stop
+7,108.00,නාවින්න හංදිය,Navinna Junction,Navinna Junction Maharagama|Navinna bus stop
+8,115.00,මහරගම,Maharagama,Maharagama bus stand|Maharagama Junction
+9,123.00,පන්නිපිටිය,Pannipitiya,Pannipitiya Junction|Pannipitiya bus stop
+10,131.00,කොට්ටාව,Kottawa,Kottawa Junction|Kottawa bus stand
+11,139.00,මාකුඹුර නවීන බස් නැවතුම්පල,Makumbura Multimodal Centre,Makumbura Multimodal Transport Centre|Makumbura bus stand
+12,147.00,හෝමාගම,Homagama,Homagama bus stand|Homagama Junction
+13,155.00,පනාගොඩ හමුදා කඳවුර,Panagoda Army Camp,Panagoda Army Camp|Panagoda bus stop
+14,163.00,ගොඩගම හන්දිය,Godagama Junction,Godagama Junction Homagama|Godagama bus stop
+15,170.00,නඩුහේන හන්දිය,Naduhena Junction,Naduhena Junction|Naduhena
+16,177.00,වටරැක 20 කණුව,Watareka 20th km Post,Watareka bus stop|Watareka
+17,185.00,ගලගෙදර පාලම,Galagedara Bridge,Galagedara Padukka|Galagedara bridge Padukka
+18,192.00,මීපේ හන්දිය,Meepe Junction,Meepe Junction|Meepe
+19,200.00,මාවතගම පන්සල,Mawathagama Temple,Mawathagama temple Padukka|Mawathagama Padukka
+20,207.00,වත්තේකඩේ,Waththekade,Waththekade|Wattekade
+21,215.00,පහත්ගම,Pahathgama,Pahathgama|Pahathgama Hanwella
+22,223.00,කළුඅග්ගල,Kaluaggala,Kaluaggala|Kaluaggala Junction
+23,231.00,සුදුවැල්ල,Suduwella,Suduwella Kosgama|Suduwella
+24,238.00,ශාලාව,Salawa,Salawa army camp|Salawa Kosgama
+25,246.00,කොස්ගම,Kosgama,Kosgama Junction|Kosgama
+26,253.00,අළුත් අම්බලම,Aluth Ambalama,Aluth Ambalama Kosgama|Aluthambalama
+27,261.00,හිඟුරල,Hingurala,Hingurala Avissawella|Hingurala
+28,268.00,පුවක්පිටිය,Puwakpitiya,Puwakpitiya Avissawella|Puwakpitiya
+29,276.00,උක්වත්ත,Ukwatta,Ukwatta Avissawella|Ukwatta
+30,284.00,අවිස්සාවේල්ල,Avissawella,Avissawella bus stand|Avissawella
+31,292.00,මාදොල,Madola,Madola Avissawella|Madola
+32,300.00,දෙහිගහපිටිය,Dehigahapitiya,Dehigahapitiya|Dehigahapitiya Avissawella
+33,307.00,ගැටහැත්ත,Getahetta,Getahetta|Getahetta Eheliyagoda
+34,315.00,මින්නාන,Minnana,Minnana|Minnana Eheliyagoda
+35,323.00,තොරණකඩ,Toranakada,Toranakada|Thoranakada
+36,331.00,මෝරගල හන්දිය,Moragala Junction,Moragala Junction Eheliyagoda|Moragala
+37,338.00,ඇහැළියගොඩ,Eheliyagoda,Eheliyagoda bus stand|Eheliyagoda
+38,346.00,මාහින්ගොඩ,Mahingoda,Mahingoda|Mahingoda Eheliyagoda
+39,353.00,තලාවිටිය,Talawitiya,Talawitiya|Thalawitiya
+40,361.00,බෝධි මළුව,Bodhi Maluwa,Bodhi Maluwa Parakaduwa|Bodhimaluwa
+41,368.00,පරකඩුව,Parakaduwa,Parakaduwa Junction|Parakaduwa
+42,376.00,තිරිවාන 43 කණුව,Thiriwana 43rd km Post,Thiriwana Parakaduwa|Thiriwana
+43,383.00,පුස්ඇල්ල,Pussella,Pussella Ratnapura|Pussella
+44,391.00,මිල්ලවිටිය,Millawitiya,Millawitiya Kuruwita|Millawitiya
+45,398.00,හිග්ගස්හේන,Higgashena,Higgashena Kuruwita|Higgashena
+46,406.00,කුරුවිට බස් නැවතුම්පොළ,Kuruwita Bus Stand,Kuruwita bus stand|Kuruwita
+47,413.00,පැරඩයිස් හන්දිය,Paradise Junction,Paradise Junction Kuruwita|Paradise Junction Ratnapura
+48,421.00,බටුහේන පාසල,Batuhena School,Batuhena school Kuruwita|Batuhena
+49,428.00,පණුකැරුපිටිය,Panukerupitiya,Panukerupitiya|Panukarapitiya
+50,436.00,ෆාම්ගාඩ්න්,Farm Garden,Farm Garden Ratnapura|Farm Garden bus stop
+51,445.00,රෝහල හන්දිය,Hospital Junction (Ratnapura),Ratnapura Hospital Junction|Ratnapura Teaching Hospital
+52,453.00,රත්නපුර බස් නැවතුම්පොළ,Ratnapura Bus Stand,Ratnapura bus stand|Ratnapura Central bus stand
+53,462.00,රත්නපුර ඩිපෝ හන්දිය,Ratnapura Depot Junction,Ratnapura SLTB depot|Ratnapura Depot Junction
+54,470.00,බටුගෙදර පාසල,Batugedara School,Batugedara school Ratnapura|Batugedara
+55,479.00,තිරිවානකැටිය හන්දිය,Thiriwanaketiya Junction,Thiriwanaketiya Junction|Thiriwanaketiya
+56,487.00,පැල්වාඩිය,Pelwadiya,Pelwadiya Ratnapura|Pelwadiya
+57,496.00,පතුල්පාන පාසල,Pathulpana School,Pathulpana school|Pathulpana
+58,505.00,වැලිමළුව,Welimaluwa,Welimaluwa Ratnapura|Welimaluwa
+59,513.00,ලෙල්ලුපිටිය හන්දිය,Lellupitiya Junction,Lellupitiya Junction|Lellopitiya
+60,521.00,දිප්පිටිගල,Dippitigala,Dippitigala|Dippitigala Pelmadulla
+61,530.00,පාතකඩ,Pathakada,Pathakada Pelmadulla|Pathakada
+62,538.00,ගනේගම,Ganegama,Ganegama Pelmadulla|Ganegama
+63,547.00,පැල්මඩුල්ල බස් නැවතුම්පොළ,Pelmadulla Bus Stand,Pelmadulla bus stand|Pelmadulla
+64,555.00,බටලන්ද,Batalanda,Batalanda Pelmadulla|Batalanda
+65,564.00,පනාවැන්න 4/5 බෝක්කුව,Panawenna 4/5 Culvert,Panawenna Pelmadulla|Panawenna
+66,573.00,කෙටේතැන්න,Ketethenna,Ketethenna Kahawatta|Kotethenna Kahawatta
+67,582.00,කහවත්ත බස් නැවතුම්පොළ,Kahawatta Bus Stand,Kahawatta bus stand|Kahawatta
+68,590.00,යාඉන්න හන්දිය,Yainna Junction,Yainna Junction Kahawatta|Yainna
+69,598.00,ඇල්ලගෙවත්ත,Ellagewatta,Ellagewatta Kahawatta|Ellagewatta
+70,606.00,අම්බලන්වත්ත 12/3 බෝක්කුව,Ambalanwatta 12/3 Culvert,Ambalanwatta Kahawatta|Ambalanwatta
+71,615.00,මාදම්පෙ හන්දිය,Madampe Junction,Madampe Junction Godakawela|Madampe Godakawela
+72,624.00,කවුඩුවාව,Kawuduwawa,Kawuduwawa Godakawela|Kawuduwawa
+73,632.00,අල්පිටිය,Alpitiya,Alpitiya Godakawela|Alpitiya
+74,640.00,මල්වත්ත,Malwatta,Malwatta Godakawela|Malwatta
+75,648.00,ගොඩකවෙල,Godakawela,Godakawela bus stand|Godakawela
+76,656.00,කොස්නාතොට,Kosnathota,Kosnathota|Kosnathota Godakawela
+77,665.00,බලවින්න නගරය,Balawinna Town,Balawinna|Balwainna
+78,673.00,කරුවලගහ වංගුව,Karuwalagaha Bend,Karuwalagaha Pallebedda|Karuwalagaha
+79,681.00,පල්ලෙබැද්ද,Pallebedda,Pallebedda bus stand|Pallebedda
+80,689.00,ගිරාදුර,Giradura,Giradura Pallebedda|Giradura
+81,698.00,කොස්වැටිය බෝගස,Koswetiya Bogasa,Koswetiya Pallebedda|Bogasa
+82,707.00,දෙමටගල,Dematagala,Dematagala Kolambageara|Dematagala
+83,716.00,සංකපාල,Sankapala,Sankapala temple|Sankapala
+84,724.00,කොළඹගේ ආර මහා විද්‍යාලය,Kolambageara Maha Vidyalaya,Kolambageara Maha Vidyalaya|Kolambageara school
+85,733.00,කොළඹගේ ආර,Kolambageara,Kolambageara Junction|Kolambageara
+86,741.00,උඩවලව හන්දිය,Udawalawa Junction,Udawalawa Junction|Udawalawa
+87,750.00,96 කි.මී. කණුව,96 km Post,96 km post Embilipitiya|96 Kanuwa Udawalawa
+88,758.00,98 කි.මී. කණුව,98 km Post,98 km post Embilipitiya|98 Kanuwa
+89,767.00,99 කි.මී. කණුව,99 km Post,99 km post Embilipitiya|99 Kanuwa
+90,775.00,ගල්වංගුව,Galwanguwa,Galwanguwa Embilipitiya|Galwanguwa
+91,784.00,උඩගම හන්දිය,Udagama Junction,Udagama Junction Embilipitiya|Udagama Embilipitiya
+92,793.00,ඇඹිලිපිටිය බස් නැවතුම්පොළ,Embilipitiya Bus Stand,Embilipitiya bus stand|Embilipitiya

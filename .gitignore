@@ -1,0 +1,30 @@
+# secrets: the Google key lives only in .env; cache/ holds raw API responses (some include the key)
+.env
+.env.*
+!.env.example
+cache/
+google_usage_ledger.json
+
+# re-downloadable inputs (sources and dates are in dataset/README.md)
+osm/
+admin/
+*.pdf
+*.zip
+
+# intermediate build files
+work/
+
+# large generated outputs: published as GitHub Release files (scripts/package_release.py)
+dataset/sri_lanka_bus_network.gpkg
+dataset/route_shapes.geojson
+dataset/gtfs_subset/
+dataset/network_map.html
+releases/
+
+# local tooling
+.venv/
+__pycache__/
+*.pyc
+.claude/
+.github/modernize/
+*.tmp

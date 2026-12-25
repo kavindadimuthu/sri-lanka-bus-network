@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""Write dataset/README.md, DATA_DICTIONARY.md and QA_REPORT.md from the built data."""
+import json, os, sys, collections, statistics, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import ROOT, WORK
+
+OUT = os.path.join(ROOT, "dataset")
+D = json.load(open(os.path.join(WORK, "dataset_build.json")))
+S, RS, R = D["stops"], D["route_stops"], D["routes"]
+ocr = [l for l in open(os.path.join(WORK, "ocr_check.log"), encoding="utf-8")][:1]
+ledger = json.load(open(os.path.join(ROOT, "google_usage_ledger.json")))
+TODAY = datetime.date.today().isoformat()
+
+located = [s for s in S if s["lat"] is not None]
+cls = collections.Counter(s["loc_confidence_class"] for s in S)
+meth = collections.Counter(s["loc_method"] for s in S)
+rs_cls = collections.Counter(("high" if r["loc_confidence"] >= 0.8 else "medium" if r["loc_confidence"] >= 0.55 else "low" if r["loc_confidence"] > 0 else "none") for r in RS)
+rs_meth = collections.Counter(r["loc_method"] for r in RS)
+kmps = [r["km_per_stage"] for r in R if r["km_per_stage"]]
+lens = [r["length_km"] for r in R if r["length_km"]]
+types = collections.Counter(r["route_type"] for r in R)
+prov = collections.Counter(s["province"] for s in located)
+interprov = sum(1 for r in R if r["n_provinces"] > 1)
+flags = collections.Counter(f for r in RS for f in (r["flags"].split(";") if r["flags"] else []) if f)
+gap_flags = sum(v for k, v in flags.items() if k.startswith("source_stage_gap"))
+stypes = collections.Counter(s["stop_type"] for s in S)
+
+
+def pct(a, b):
+    return f"{100 * a / b:.1f}%" if b else "-"
+
+
+def table(counter, total, names=None):
+    rows = ["| value | count | share |", "|---|---:|---:|"]
+    for k, v in counter.most_common():
+        rows.append(f"| {names.get(k, k) if names else k} | {v:,} | {pct(v, total)} |")
+    return "\n".join(rows)
+
+
+METHOD_DESC = {
+    "osm_bus_station": "matched to an OpenStreetMap bus station with the same name",
+    "osm_bus_stop": "matched to an OpenStreetMap bus stop with the same name",
+    "osm_feature": "matched to a named OSM junction / bridge / railway station",
+    "osm_poi": "matched to a named OSM school, temple, hospital, police station, etc.",
+    "osm_place": "matched to an OSM place (town/village/hamlet) and moved onto the route's road",
+    "google_place": "matched to a Google Maps place (Places Text Search) on the route's road",
+    "google_geocode": "matched to a Google Geocoding result (locality) on the route's road",
+    "route_interpolated": "not found on any map; placed on the route's road between the nearest located stops, by fare stage",
+    "route_extrapolated": "not found; beyond the last located stop of its route - position is a rough estimate",
+    "unlocated": "no position (route had too few located stops)",
+}
+
+readme = f"""# Sri Lanka inter-provincial bus network (NTC routes, stops and fares)
+
+A route-level and stop-level dataset of Sri Lanka's **inter-provincial bus routes**, built from the
+National Transport Commission (NTC) fare tables *"Normal Fares (Effect from 2026-07-06)"* (906 pages, Sinhala,
+legacy Thibus font), decoded to Unicode, geolocated, verified and enriched.
+
+Built {TODAY}.
+
+## At a glance
+
+| | |
+|---|---:|
+| Routes | **{len(R):,}** ({types['base']} base, {types['variant']} variants, {types['combined']} combined/through routes) |
+| Route-stop rows (fare stages) | **{len(RS):,}** |
+| Physical stops | **{len(S):,}** ({len(located):,} with coordinates) |
+| Routes crossing a province boundary | {interprov} |
+| Route length (road, km) | median {statistics.median(lens):.0f}, max {max(lens):.0f} |
+| Road km per fare stage | median {statistics.median(kmps):.2f} (5th-95th pct {sorted(kmps)[len(kmps)//20]:.2f}-{sorted(kmps)[-len(kmps)//20]:.2f}) |
+| Fare scale | {len(D['fare_scale'])} stages, Rs. {D['fare_scale']['1']:.0f} (1 stage) to Rs. {max(D['fare_scale'].values()):,.0f} |
+
+**Stop position quality** (route-stop rows, i.e. weighted by use): high {pct(rs_cls['high'], len(RS))},
+medium {pct(rs_cls['medium'], len(RS))}, low/estimated {pct(rs_cls['low'], len(RS))}, none {pct(rs_cls['none'], len(RS))}.
+Every stop carries `loc_method` and `loc_confidence`, so you can filter by quality.
+
+## Files
+
+| file | content |
+|---|---|
+| `routes.csv` | one row per route: origin/destination, via, stage count, full fare, road length, provinces/districts, quality shares |
+| `stops.csv` / `stops.geojson` | one row per physical stop: names (si/en/ta), type, coordinates, admin areas, elevation, location provenance |
+| `route_stops.csv` | ordered stop sequence of every route with fare from origin, cumulative road km, QA flags |
+| `route_shapes.geojson` | road geometry of every route (OSRM on OpenStreetMap roads, through the route's stops) |
+| `fare_scale.csv` | national fare scale: fare for N stages travelled |
+| `sri_lanka_bus_network.gpkg` | GeoPackage with layers `stops`, `route_shapes`, `route_stops` |
+| `gtfs_subset/` | GTFS-compatible `agency.txt`, `stops.txt`, `routes.txt`, `shapes.txt` (the source has no timetables, so no trips/stop_times) |
+| `network_map.html` | interactive map (open in a browser) |
+| `DATA_DICTIONARY.md` | every field explained |
+| `QA_REPORT.md` | verification results and known limitations |
+
+## How fares work
+
+The source lists, for each route, the fare from the origin to every fare stage. The fare depends only on the
+number of stages travelled and is the same national scale on every route (verified: every stage number has one
+fare across all {len(R)} routes). Fare between stops *a* and *b* of one route =
+`fare_scale[|stage_b - stage_a|]` (this is the rule printed on the source pages).
+
+## How it was built
+
+1. **Extraction** - every page parsed at character level (pdfplumber); the PDF's fake-bold duplicate glyphs removed.
+2. **Decoding** - a Thibus -> Unicode Sinhala decoder written for this font (glyph table read from the font itself;
+   handles the visually-ordered prefix vowel sign and conjuncts). Verified against hand-read names and against
+   Tesseract Sinhala OCR of all 906 pages.
+3. **Location** - (a) OpenStreetMap: names matched (Sinhala and romanised) and a per-route Viterbi search keeps
+   stops in route order at plausible distances for their stage gap; (b) inconsistent matches rejected by road
+   distance vs stage gap (local OSRM); (c) Google Maps (Places Text Search, Geocoding) for stops OSM could not
+   place, accepting only results on the route's road, near the stage-based estimate, with a matching name;
+   (d) cross-route sharing - a stop found on one route is reused by other routes that pass it;
+   (e) remaining stops placed on the road between located neighbours by fare stage (`route_interpolated`).
+4. **Consolidation** - occurrences of the same name at the same place (across routes) merged into one stop.
+5. **Enrichment** - English names (common map spelling where a map match exists, else romanised), Tamil names
+   from OSM where available, province / district / DS division / GN division (geoBoundaries), elevation (Google
+   Elevation API), road lengths and per-leg distances.
+
+## Sources and licences
+
+* NTC fare tables (2026-07-06) - primary source for routes, stop names, order and fares.
+* OpenStreetMap contributors - road network, stop/place matches (ODbL 1.0). **This dataset contains data derived
+  from OpenStreetMap and is distributed under the Open Database License (ODbL) 1.0** - attribution
+  "© OpenStreetMap contributors" required; share-alike applies to derived databases.
+* Google Maps Platform - Places, Geocoding and Elevation results used for some stop positions (`loc_method =
+  google_*`), English names and elevation. Check Google Maps Platform Terms before redistributing; rows with
+  `loc_method` starting `google_` and the `elevation_m` column can be removed to get an OSM/NTC-only build.
+* geoBoundaries (ADM1/ADM2: OSM/Wambacher ODbL; ADM3/ADM4: OCHA ROAP / Survey Dept., CC BY 3.0 IGO) for admin areas.
+
+## Reproduce
+
+Requirements: Python venv with `pdfplumber shapely rapidfuzz osmium geopandas pyogrio`, Tesseract (`sin`) for the
+OCR check, Docker for a local OSRM router (`docker start osrm-lk`, built from the Geofabrik Sri Lanka extract), and a
+Google Maps key in `.env` (only for the Google stage). Everything runs through one script:
+
+```bash
+scripts/run_pipeline.sh                          # rebuild outputs from the located stops (build -> docs)
+scripts/run_pipeline.sh --from extract           # everything from the PDF, reusing saved Google results
+scripts/run_pipeline.sh --from locate --with-google   # re-run stop location including Google (uses API quota)
+scripts/run_pipeline.sh --list                   # stages and what they do
+```
+
+Stages, in order (scripts in `../scripts/`):
+
+1. `extract` - `extract_pdf.py`: PDF -> `work/pages_raw.json`
+2. `merge` - `merge_routes.py`: route codes, multi-page routes joined, titles decoded -> `work/routes_merged.json`
+3. `ocr` - `verify_decoder.py`: OCR cross-check of the Thibus decoder (optional, `--with-ocr`)
+4. `osm` - `osm_features.py`: OSM stops/places/POIs -> `work/osm_features.json`
+5. `locate` - `locate_osm.py` + `route_geometry.py`: OSM matching, per-route Viterbi, road paths, interpolation
+6. `google` - `locate_google.py` (3 passes), `locate_google_nearby.py` (+ `REFINE_PLACES=1`), `locate_terminals.py` (optional, `--with-google`)
+7. `local` - `route_geometry.py`, `locate_local.py`, `USE_LOCAL=1 route_geometry.py`: relaxed local OSM matching
+8. `build` - `build_dataset.py`, then `export` (`export_dataset.py`), `map` (`make_map.py`), `docs` (`write_docs.py`)
+9. `package` - `package_release.py`: release zips + checksums (`--package`)
+
+Stop IDs are matched to `../registry/stop_ids.csv` during `build_dataset.py` (see the project README), so a
+rebuild keeps every existing ID. `package_release.py` packs the release files.
+
+Every Google call goes through `common.google()`, which caches responses and stops each SKU at 90% of its monthly
+free cap (`google_usage_ledger.json`).
+"""
+
+dd = """# Data dictionary
+
+## stops.csv / stops.geojson (one row per physical stop)
+
+| field | type | description |
+|---|---|---|
+| stop_id | text | permanent identifier `LKnnnnn`, kept across releases via `registry/stop_ids.csv`; never reused for another stop |
+| name_si | text | Sinhala name, normalised spelling (e.g. `නැවතුම්පොල` -> `නැවතුම්පොළ`) |
+| name_en | text | English name: common map spelling (OSM/Google) when matched, else romanised from Sinhala; type suffix added (Junction, Bus Stand, ...) |
+| name_ta | text | Tamil name where known (OpenStreetMap name:ta, or Google Maps Tamil display name) |
+| name_ta_source | text | osm or google |
+| stop_type | text | parsed from the name: bus_stand, junction, school, religious, hospital, police, post_office, railway_station, depot, military, bridge, culvert, bend, km_post, town, road, market, office, locality |
+| lat, lon | float | stop position (WGS84), on the route's road |
+| province, district, ds_division, gn_division | text | administrative areas containing the stop |
+| elevation_m | float | ground elevation (Google Elevation API) |
+| n_routes | int | number of routes serving the stop |
+| is_terminal | bool | the stop is the first or last stop of at least one route |
+| loc_method | text | how the position was obtained (see table below) |
+| loc_confidence | float 0-1 | confidence in the position |
+| loc_confidence_class | text | high (>=0.8), medium (0.55-0.8), low (<0.55), none |
+| loc_source_id | text | source feature: `osm:node/<id>`, `osm:way_or_relation/<id>` or `google:<place_id>` |
+| loc_source_name | text | name of the matched source feature |
+| loc_name_match | float | name similarity between the stop and the source feature (0-1) |
+| raw_lat, raw_lon | float | original coordinates of the source feature (before moving onto the road) |
+| loc_offset_road_m | int | distance between the source feature and the on-road stop point |
+| loc_n_occurrences | int | number of route-stage rows merged into this stop |
+| loc_spread_m | int | largest distance between the merged occurrences' positions |
+| loc_checks | text | checks passed: on_route_road / off_road_snapped, route_order_ok, stage_distance_ok / stage_distance_outlier, multi_route_agree |
+| loc_review | text | `auto` (no manual review yet) |
+| loc_updated | date | build date |
+| name_si_source_variants | text | the exact spellings found in the PDF (pipe-separated) |
+| route_ids | text | routes serving the stop (semicolon-separated) |
+
+### loc_method values
+
+| value | meaning |
+|---|---|
+""" + "\n".join(f"| {k} | {v} |" for k, v in METHOD_DESC.items()) + """
+
+## route_stops.csv (one row per route and fare stage)
+
+| field | description |
+|---|---|
+| route_id | NTC route number |
+| stage | fare stage number as printed (0 = origin) |
+| stop_id | stop (-> stops.csv) |
+| name_si | normalised Sinhala name of this stage on this route |
+| name_si_source | exact decoded text from the PDF |
+| name_en | English stop name |
+| fare_lkr | normal fare from the origin to this stage (LKR) |
+| cum_km | road distance from the first located stop of the route |
+| leg_km | road distance from the previous located stop |
+| lat, lon | stop position |
+| loc_method, loc_confidence | provenance of the position used for this row |
+| flags | `source_stage_gap_N` (PDF skips N stage numbers before this row), `leg_distance_outlier` |
+
+## routes.csv
+
+| field | description |
+|---|---|
+| route_id | NTC route number as printed (e.g. `122/210`, `004-001-001`, `015/087/759`) |
+| route_base | leading route number |
+| route_type | base, variant (`-NNN` suffix) or combined (`/` - a through route over several routes) |
+| component_routes | route numbers joined by `/` in the code |
+| origin_si, destination_si, origin_en, destination_en | from the page title |
+| via_si, via_en | "via" towns printed under the title |
+| first_stop_id, last_stop_id | terminal stops |
+| n_stops_listed, max_stage | rows printed / highest stage number |
+| source_stage_gaps | stage numbers missing in the PDF |
+| full_fare_lkr | fare origin -> destination |
+| length_km | road length through the located stops |
+| km_per_stage | length_km / max_stage (typically ~2.0) |
+| provinces, districts, n_provinces, n_districts | areas traversed, in route order |
+| share_high_conf, share_located_from_source, share_interpolated | quality of the route's stop positions |
+| source_pages | PDF page numbers |
+| fare_effective_date | 2026-07-06 |
+
+## fare_scale.csv
+
+| field | description |
+|---|---|
+| stages_travelled | number of fare stages between boarding and alighting |
+| fare_lkr | normal fare (LKR) |
+"""
+
+# pilot comparison (route 122 located independently earlier with Google Places/Geocoding)
+from common import hav as _hav
+try:
+    _pilot = {f["properties"]["seq"]: f for f in json.load(open(os.path.join(ROOT, "validation", "route_122", "stops_pilot.geojson")))["features"]}
+    _d = [_hav((_pilot[r["stage"]]["geometry"]["coordinates"][1], _pilot[r["stage"]]["geometry"]["coordinates"][0]), (r["lat"], r["lon"]))
+          for r in RS if r["route_id"] == "122/210" and _pilot[r["stage"]]["properties"]["method"] == "geocoded" and r["lat"] is not None]
+    _d.sort()
+    PILOT = (f"Route 122 (Colombo - Embilipitiya, 93 stops) was located first in a separate pilot (Google Places/Geocoding + manual "
+             f"checks). Against the {len(_d)} pilot stops that were map-matched there, this dataset's positions differ by a median of "
+             f"**{_d[len(_d)//2]:.0f} m** (75th pct {_d[int(len(_d)*.75)]:.0f} m, 90th pct {_d[int(len(_d)*.9)]:.0f} m); "
+             f"{sum(x > 1000 for x in _d)} differ by more than 1 km.")
+except Exception as e:
+    PILOT = "pilot comparison unavailable"
+leg_out = sum(1 for r in RS if "leg_distance_outlier" in (r["flags"] or ""))
+
+worst = sorted([r for r in R if r["km_per_stage"]], key=lambda r: abs(r["km_per_stage"] - 2.0), reverse=True)[:12]
+lowq = sorted(R, key=lambda r: r["share_high_conf"])[:12]
+qa = f"""# QA report
+
+Built {TODAY}.
+
+## 1. Extraction and decoding
+
+* 906 pages -> {len(R)} routes (long routes span 2-4 pages and were joined), {len(RS):,} route-stage rows.
+* Fare scale consistency: every stage number carries exactly one fare across all routes ({len(D['fare_scale'])} stages).
+* Stage numbering: {sum(1 for r in R if r['source_stage_gaps'])} routes skip a stage number in the PDF itself
+  (flagged `source_stage_gap_N`; nothing is missing from extraction).
+* Decoder check vs hand-read names (route 122, 93 names): all differences traced to the reader, PDF spelling or
+  spacing; one glyph corrected (`’` = රැ). A second correction (`¡` = ඕ) came from rendering the font's glyphs
+  next to the decoded text for every glyph with a low OCR agreement.
+* Decoder vs Tesseract Sinhala OCR (all rows): {ocr[0].strip() if ocr else 'n/a'}. OCR itself is noisy on this
+  bold legacy font; the per-glyph agreement was used to find glyphs to inspect, all of which were then checked visually.
+
+## 2. Stop positions
+
+### Physical stops by method
+{table(meth, len(S))}
+
+### Route-stage rows by method (weighted by use)
+{table(rs_meth, len(RS))}
+
+### Confidence (route-stage rows)
+{table(rs_cls, len(RS))}
+
+### Checks applied to every located stop
+* **Route order** - stops of a route must appear in order along the road (Viterbi search).
+* **Stage distance** - consecutive located stops must be a plausible distance apart for their stage gap; NTC
+  stages are ~2 km of road (median {statistics.median(kmps):.2f} km/stage over all routes), so a stop whose
+  along-road position deviates >1.2 km from what its neighbours predict is flagged `stage_distance_outlier`
+  and its confidence lowered.
+* **On the road** - every position is snapped onto the route's road; Google results more than 400 m (900 m for
+  bus stands, schools, temples, hospitals) from the route's road were rejected.
+* **Name match** - Sinhala or romanised name similarity >= 0.78 (Google) / 0.86 (OSM).
+* **Cross-route agreement** - occurrences of a stop on different routes are merged only when they agree in position.
+* **Pilot comparison** - route 122 (Colombo - Embilipitiya) was located independently first; see section 4.
+
+## 3. Routes
+
+* Road length median {statistics.median(lens):.0f} km; km per stage median {statistics.median(kmps):.2f}.
+* Routes furthest from 2 km/stage (worth a look):
+
+| route | origin - destination | km | stages | km/stage |
+|---|---|---:|---:|---:|
+""" + "\n".join(f"| {r['route_id']} | {r['origin_en']} - {r['destination_en']} | {r['length_km']} | {r['max_stage']} | {r['km_per_stage']} |" for r in worst) + f"""
+
+* Routes with the lowest share of high-confidence stops:
+
+| route | origin - destination | high-conf share | interpolated share |
+|---|---|---:|---:|
+""" + "\n".join(f"| {r['route_id']} | {r['origin_en']} - {r['destination_en']} | {r['share_high_conf']} | {r['share_interpolated']} |" for r in lowq) + f"""
+
+## 4. Independent check (pilot route)
+
+{PILOT}
+
+Route-stop rows flagged `leg_distance_outlier` (road distance from the previous located stop implausible for the
+stage gap): {leg_out:,} of {len(RS):,}.
+
+## 5. Known limitations
+
+* `route_interpolated` stops (mostly km posts, culverts, small hamlets, estates) are estimates: they are on the
+  correct road and in the correct order, but their position along the road can be off by up to roughly a stage
+  (~2 km). Filter with `loc_confidence_class` for precise work.
+* `osm_place` positions are village/town centres moved onto the road; for large places the actual stop can be a few
+  hundred metres away.
+* One stop per place: the PDF lists each route in one direction, so stops are not split by side of the road.
+* The same stop name can be written differently on different pages (`name_si_source_variants`).
+* No timetables or frequencies exist in the source.
+
+## 6. Google Maps Platform usage (this month, all within the free tier)
+
+| SKU | requests | free cap |
+|---|---:|---:|
+""" + "\n".join(f"| {k} | {v:,} | {c:,} |" for k, v, c in [(k, v, {'geocoding': 10000, 'places_textsearch_legacy': 5000, 'places_textsearch_pro': 5000, 'place_details_essentials': 10000, 'nearby_search_pro': 5000, 'directions': 10000, 'routes_essentials': 10000, 'elevation': 10000}.get(k, 0)) for k, v in sorted(list(ledger.values())[-1].items())]) + "\n"
+
+open(os.path.join(OUT, "README.md"), "w").write(readme)
+open(os.path.join(OUT, "DATA_DICTIONARY.md"), "w").write(dd)
+open(os.path.join(OUT, "QA_REPORT.md"), "w").write(qa)
+print("docs written")

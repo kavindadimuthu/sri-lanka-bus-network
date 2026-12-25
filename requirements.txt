@@ -1,0 +1,12 @@
+# Python 3 packages used by scripts/ (versions the 2026.07.06-r1 release was built with)
+pdfplumber==0.11.11
+shapely==2.2.0
+rapidfuzz==4.0.1
+osmium==4.4.0
+geopandas==1.2.1
+pyogrio==0.13.0
+pandas==3.1.2
+numpy==2.5.5
+pyproj==3.8.0
+requests==2.34.2
+# also needed outside pip: Docker (local OSRM router), Tesseract with the Sinhala model (optional OCR check)

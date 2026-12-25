@@ -1,0 +1,104 @@
+# Sri Lanka inter-provincial bus network (NTC routes, stops and fares)
+
+A route-level and stop-level dataset of Sri Lanka's **inter-provincial bus routes**, built from the
+National Transport Commission (NTC) fare tables *"Normal Fares (Effect from 2026-07-06)"* (906 pages, Sinhala,
+legacy Thibus font), decoded to Unicode, geolocated, verified and enriched.
+
+Built 2026-12-25.
+
+## At a glance
+
+| | |
+|---|---:|
+| Routes | **630** (80 base, 297 variants, 253 combined/through routes) |
+| Route-stop rows (fare stages) | **62,614** |
+| Physical stops | **5,283** (5,283 with coordinates) |
+| Routes crossing a province boundary | 623 |
+| Route length (road, km) | median 175, max 626 |
+| Road km per fare stage | median 1.99 (5th-95th pct 1.74-2.17) |
+| Fare scale | 303 stages, Rs. 34 (1 stage) to Rs. 2,504 |
+
+**Stop position quality** (route-stop rows, i.e. weighted by use): high 44.7%,
+medium 23.8%, low/estimated 31.5%, none 0.0%.
+Every stop carries `loc_method` and `loc_confidence`, so you can filter by quality.
+
+## Files
+
+| file | content |
+|---|---|
+| `routes.csv` | one row per route: origin/destination, via, stage count, full fare, road length, provinces/districts, quality shares |
+| `stops.csv` / `stops.geojson` | one row per physical stop: names (si/en/ta), type, coordinates, admin areas, elevation, location provenance |
+| `route_stops.csv` | ordered stop sequence of every route with fare from origin, cumulative road km, QA flags |
+| `route_shapes.geojson` | road geometry of every route (OSRM on OpenStreetMap roads, through the route's stops) |
+| `fare_scale.csv` | national fare scale: fare for N stages travelled |
+| `sri_lanka_bus_network.gpkg` | GeoPackage with layers `stops`, `route_shapes`, `route_stops` |
+| `gtfs_subset/` | GTFS-compatible `agency.txt`, `stops.txt`, `routes.txt`, `shapes.txt` (the source has no timetables, so no trips/stop_times) |
+| `network_map.html` | interactive map (open in a browser) |
+| `DATA_DICTIONARY.md` | every field explained |
+| `QA_REPORT.md` | verification results and known limitations |
+
+## How fares work
+
+The source lists, for each route, the fare from the origin to every fare stage. The fare depends only on the
+number of stages travelled and is the same national scale on every route (verified: every stage number has one
+fare across all 630 routes). Fare between stops *a* and *b* of one route =
+`fare_scale[|stage_b - stage_a|]` (this is the rule printed on the source pages).
+
+## How it was built
+
+1. **Extraction** - every page parsed at character level (pdfplumber); the PDF's fake-bold duplicate glyphs removed.
+2. **Decoding** - a Thibus -> Unicode Sinhala decoder written for this font (glyph table read from the font itself;
+   handles the visually-ordered prefix vowel sign and conjuncts). Verified against hand-read names and against
+   Tesseract Sinhala OCR of all 906 pages.
+3. **Location** - (a) OpenStreetMap: names matched (Sinhala and romanised) and a per-route Viterbi search keeps
+   stops in route order at plausible distances for their stage gap; (b) inconsistent matches rejected by road
+   distance vs stage gap (local OSRM); (c) Google Maps (Places Text Search, Geocoding) for stops OSM could not
+   place, accepting only results on the route's road, near the stage-based estimate, with a matching name;
+   (d) cross-route sharing - a stop found on one route is reused by other routes that pass it;
+   (e) remaining stops placed on the road between located neighbours by fare stage (`route_interpolated`).
+4. **Consolidation** - occurrences of the same name at the same place (across routes) merged into one stop.
+5. **Enrichment** - English names (common map spelling where a map match exists, else romanised), Tamil names
+   from OSM where available, province / district / DS division / GN division (geoBoundaries), elevation (Google
+   Elevation API), road lengths and per-leg distances.
+
+## Sources and licences
+
+* NTC fare tables (2026-07-06) - primary source for routes, stop names, order and fares.
+* OpenStreetMap contributors - road network, stop/place matches (ODbL 1.0). **This dataset contains data derived
+  from OpenStreetMap and is distributed under the Open Database License (ODbL) 1.0** - attribution
+  "© OpenStreetMap contributors" required; share-alike applies to derived databases.
+* Google Maps Platform - Places, Geocoding and Elevation results used for some stop positions (`loc_method =
+  google_*`), English names and elevation. Check Google Maps Platform Terms before redistributing; rows with
+  `loc_method` starting `google_` and the `elevation_m` column can be removed to get an OSM/NTC-only build.
+* geoBoundaries (ADM1/ADM2: OSM/Wambacher ODbL; ADM3/ADM4: OCHA ROAP / Survey Dept., CC BY 3.0 IGO) for admin areas.
+
+## Reproduce
+
+Requirements: Python venv with `pdfplumber shapely rapidfuzz osmium geopandas pyogrio`, Tesseract (`sin`) for the
+OCR check, Docker for a local OSRM router (`docker start osrm-lk`, built from the Geofabrik Sri Lanka extract), and a
+Google Maps key in `.env` (only for the Google stage). Everything runs through one script:
+
+```bash
+scripts/run_pipeline.sh                          # rebuild outputs from the located stops (build -> docs)
+scripts/run_pipeline.sh --from extract           # everything from the PDF, reusing saved Google results
+scripts/run_pipeline.sh --from locate --with-google   # re-run stop location including Google (uses API quota)
+scripts/run_pipeline.sh --list                   # stages and what they do
+```
+
+Stages, in order (scripts in `../scripts/`):
+
+1. `extract` - `extract_pdf.py`: PDF -> `work/pages_raw.json`
+2. `merge` - `merge_routes.py`: route codes, multi-page routes joined, titles decoded -> `work/routes_merged.json`
+3. `ocr` - `verify_decoder.py`: OCR cross-check of the Thibus decoder (optional, `--with-ocr`)
+4. `osm` - `osm_features.py`: OSM stops/places/POIs -> `work/osm_features.json`
+5. `locate` - `locate_osm.py` + `route_geometry.py`: OSM matching, per-route Viterbi, road paths, interpolation
+6. `google` - `locate_google.py` (3 passes), `locate_google_nearby.py` (+ `REFINE_PLACES=1`), `locate_terminals.py` (optional, `--with-google`)
+7. `local` - `route_geometry.py`, `locate_local.py`, `USE_LOCAL=1 route_geometry.py`: relaxed local OSM matching
+8. `build` - `build_dataset.py`, then `export` (`export_dataset.py`), `map` (`make_map.py`), `docs` (`write_docs.py`)
+9. `package` - `package_release.py`: release zips + checksums (`--package`)
+
+Stop IDs are matched to `../registry/stop_ids.csv` during `build_dataset.py` (see the project README), so a
+rebuild keeps every existing ID. `package_release.py` packs the release files.
+
+Every Google call goes through `common.google()`, which caches responses and stops each SKU at 90% of its monthly
+free cap (`google_usage_ledger.json`).
