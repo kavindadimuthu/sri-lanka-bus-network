@@ -8,14 +8,21 @@ entry below lists how many stop IDs were added, retired or renamed (from `work/s
 
 ## Unreleased
 
-- Timetables (first routes): NTC timetables for Colombo - Kegalle (with the Warakapola and Galapitamada short
-  trips), Kandy - Colombo luxury (normal and special days) and Matara - Colombo, typed into
+- Timetables: NTC's published timetables (timetable page on ntc.gov.lk, normal-road folder), read into
+  `sources/timetables/ntc/`: 63 timetables, 5,102 trips on 94 routes, with service type (normal /
+  semi-luxury / luxury), operator (SLTB / private) and the trip's own route number where printed. Text-layer
+  PDFs were extracted by script; scans were read by OCR with every pattern-breaking cell re-read or checked by
+  eye, a few typed by hand. Not used: operator timecards, older copies superseded by newer ones, a 2013 panel
+  heavily marked by hand, a list of long-distance Jaffna services on routes not in the dataset, and a bundle of
+  2012 timetables (to add later). First routes in phase 2: Colombo - Kegalle (with the Warakapola and
+  Galapitamada short trips), Kandy - Colombo luxury (normal and special days) and Matara - Colombo, typed into
   `sources/timetables/ntc/` and checked by `scripts/timetables.py` (new pipeline stage `timetables`). New files
   `timetable_sources.csv`, `trips.csv` (586 trips) and `trip_times.csv` (times at every stop: printed, from the
   timetable's section running times, or estimated by road distance). GTFS gets `trips.txt`, `stop_times.txt`,
   `calendar.txt` and `feed_info.txt` for these routes (special-day trips left out: NTC does not say which days
   they are). `routes.csv` gets `journey_min` and `journey_min_source`: from the timetable where there is one,
-  otherwise estimated from road length at the timetables' average speed (34.2 km/h).
+  otherwise estimated from road length at a speed that rises with route length (fitted to the timetabled
+  routes: about 28 km/h at 30 km, 37 km/h at 300 km). Trips in `trip_times.csv` are keyed by `trip_no`.
 
 ## 2026.07.06-r2 (2026-12-26)
 

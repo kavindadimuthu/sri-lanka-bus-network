@@ -115,6 +115,7 @@ def check_and_estimate():
         # per-timetable allowances, e.g. "max_kmh=75" where NTC itself prints a section faster than usual
         opts = dict(kv.split("=", 1) for kv in (src.get("checks") or "").split(";") if "=" in kv)
         max_kmh = float(opts.get("max_kmh", MAX_KMH))
+        min_kmh = float(opts.get("min_kmh", MIN_KMH))
         prev_dep = None
         for row in t["rows"]:
             tag = f"{where} trip {row['trip']}"
@@ -160,7 +161,7 @@ def check_and_estimate():
                         problems.append(f"{tag}: {p2} {hhmm(m2)} is not after {p1} {hhmm(m1)}")
                     continue
                 kmh = km / ((m2 - m1) / 60)
-                if not MIN_KMH <= kmh <= max_kmh:
+                if not min_kmh <= kmh <= max_kmh:
                     problems.append(f"{tag}: {p1} -> {p2} {km:.1f} km in {m2 - m1} min = {kmh:.0f} km/h")
             trips.append({"source": t["source"], "direction": t["direction"], "trip": row["trip"], "route_id": rid,
                           "service": row.get("service", "").strip() or src["service"], "days": src["days"], "timed": timed, "ends_at": end_point,

@@ -1,0 +1,13 @@
+trip,ends_at,note,service,Colombo,Ratnapura,Udawalawe Junction,Monaragala,Ampara
+1,,continues to Akkaraipattu 13:45,semi_luxury,3:20,6:05,7:30,10:30,13:15
+2,,,normal,16:20,19:05,20:30,23:30,2:15
+3,,,normal,17:20,20:05,21:30,0:30,3:15
+4,,,normal,18:40,21:25,22:50,1:50,4:35
+5,,,normal,19:30,22:15,23:40,2:40,5:25
+6,,continues to Akkaraipattu 5:55,luxury,19:30,22:15,23:40,2:40,5:25
+7,,continues to Kalmunai 6:25,luxury,20:00,22:45,0:10,3:10,5:55
+8,,continues to Akkaraipattu 6:55,luxury,20:30,23:15,0:40,3:40,6:25
+9,,,normal,20:30,23:15,0:40,3:40,6:25
+10,,,normal,21:45,0:30,1:55,4:55,7:40
+11,,continues to Panama 7:45 (not via Ampara),semi_luxury,22:20,1:05,2:30,5:30,
+12,,continues to Kalmunai 9:25,semi_luxury,23:00,1:45,3:10,6:10,8:55

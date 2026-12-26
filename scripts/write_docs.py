@@ -19,6 +19,8 @@ tt_routes = sorted({t["route_id"] for t in TR})
 est = [r for r in RJ.values() if r.get("journey_min_source") == "estimated" and r.get("journey_min") and r["length_km"]]
 KMH = statistics.median(float(r["length_km"]) / (int(r["journey_min"]) / 60) for r in est) if est else 0
 n_gtfs_trips = sum(1 for t in TR if t["days"] != "special_day")
+n_scan = sum(1 for t in TS if "scanned" in t["notes"])
+n_text = len(TS) - n_scan
 ocr = [l for l in open(os.path.join(WORK, "ocr_check.log"), encoding="utf-8")][:1]
 ledger = json.load(open(os.path.join(ROOT, "google_usage_ledger.json")))
 TODAY = datetime.date.today().isoformat()
@@ -480,12 +482,14 @@ Built {TODAY}.
 
 ## Timetables
 
-{len(TS)} NTC timetables, {len(TR):,} trips on {len(tt_routes)} routes ({", ".join(tt_routes)}); {n_gtfs_trips:,} of them in GTFS
+{len(TS)} NTC timetables, {len(TR):,} trips on {len(tt_routes)} routes; {n_gtfs_trips:,} of them in GTFS
 (special-day trips are left out of GTFS because NTC does not say which dates they run). Every trip passes
 `scripts/timetables.py`: times valid and increasing, rows in order, speed between timing points 12-60 km/h
-against the dataset's road distance. Text PDFs were extracted by script; the scanned route 2 timetable was
-read by OCR, every cell that broke the table's regular pattern was checked by eye, and a random sample of
-unflagged rows matched the scan exactly.
+against the dataset's road distance (a few timetables carry a documented allowance where NTC itself prints a
+faster or slower section). Timetables with a text layer were extracted by script ({n_text} of them). Scanned
+ones ({n_scan}) were read by OCR: every cell that broke its table's pattern was re-read on its own and accepted
+only when it matched the pattern, otherwise read by eye; a few small or faint ones were typed by hand from the
+page image. Where several versions of a timetable exist, the newest is used.
 
 ## 4. Independent check (pilot route)
 

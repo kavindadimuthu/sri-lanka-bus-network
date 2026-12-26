@@ -18,7 +18,7 @@ Matale,මාතලේ,LK03916|LK03915,exact
 Mawanella,මාවනැල්ල,LK03990|LK03989,exact
 Negombo,මීගමුව,LK04096,exact
 Ratnapura,රත්නපුර,LK04338,exact (Ratnapura Bus Stand)
-Embilipitiya,ඇඹිලිපිටිය,LK00927,exact (Embilipitiya Bus Stand)
+Embilipitiya,ඇඹිලිපිටිය,LK00927|LK00920,exact (Embilipitiya Bus Stand; Embilipitiya on 25-1)
 Tangalle,තංගල්ල,LK02229,exact
 Kaluaggala,කළුඅග්ගල,LK01486,exact
 Madampe,මාදම්පේ,LK03924,exact (Madampe Junction)
@@ -47,7 +47,7 @@ Ambepussa,අඹේපුස්ස,LK00759,exact
 Kadugannawa,කඩුගන්නාව,LK01279,exact
 Nawalapitiya,නාවලපිටිය,LK02823,exact
 Kalutara,කළුතර,LK01494,exact
-Dehiattakandiya,දෙහිඅත්තකණ්ඩිය,LK02657,exact (Dehiattakandiya Bus Stand)
+Dehiattakandiya,දෙහිඅත්තකණ්ඩිය,LK02657|LK02655,exact
 Siripura,සිරිපුර,LK04963,exact
 Manampitiya,මනම්පිටිය,LK03745,exact
 Kaduruwela,කදුරුවෙල,LK01338,exact
@@ -96,3 +96,16 @@ Kalawana,කලවාන,LK01414,exact (Kalawana Bus Stand)
 Habarana,හබරණ,LK05114,exact
 Welikanda,වැලිකන්ද,LK04669,exact (Welikanda Bus Stand)
 Batticaloa,මඩකලපුව,LK03703,exact
+Hulandawa,හුළංදාව,LK05227,exact
+Bibile,බිබිල,LK03539,exact
+Weheragala,වෙහෙරගල,LK04794,exact
+Galgamuwa,ගල්ගමුව,LK01991,exact
+Avissawella,අවිස්සාවේල්ල,LK00821,exact
+Deyandara,දෙයියන්දර,LK02641,exact (Deiyandara)
+Mulatiyana,මුලටියන,LK04153,exact (Mulatiyana Junction)
+Kamburupitiya,කඹුරුපිටිය,LK01361,exact (Kamburupitiya Bus Stand)
+Middeniya,මිද්දෙණිය,LK04044,exact
+Walasmulla,වලස්මුල්ල,LK04589,exact
+Hakmana,හක්මණ,LK05085,exact
+Thihagoda,තිහගොඩ,LK02383,exact
+Nupe,නූපේ,LK02905,exact (Nupe junction / Matara Bodhiya)

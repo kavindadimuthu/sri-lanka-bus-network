@@ -120,7 +120,7 @@ export default function RouteTimetable({ routeId, rows, sel }: { routeId: string
                   {i === nextIdx && <span className="mr-1.5 rounded bg-[#f59e0b] px-1.5 py-0.5 font-bold text-white">Next</span>}
                   {t.s && t.s !== "normal" && t.s !== g.service && <span className="mr-1.5 rounded bg-[#fff1d6] px-1.5 py-0.5 font-semibold text-[#8a5a00]">{serviceLabel(t.s)}</span>}
                   {t.o === "SLTB" && <span className="mr-1.5 rounded bg-paper px-1.5 py-0.5 font-semibold text-ink">SLTB</span>}
-                  {t.end !== g.cols[g.cols.length - 1] && !t.n && `ends at ${name(t.end)}`}
+                  {t.p.length > 1 && t.end !== g.cols[g.cols.length - 1] && !t.n && `ends at ${name(t.end)}`}
                   {t.n}
                 </td>
               </tr>
