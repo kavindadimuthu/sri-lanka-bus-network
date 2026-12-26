@@ -9,6 +9,7 @@ import { Clock, ExternalLink } from "@/components/icons";
 type Row = { stop: Stop; stage: number; k: number };
 const fmtDate = (d: string) => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const DAY_ORDER = ["all", "normal_day", "special_day"];
+const SVC_ORDER = ["normal", "semi_luxury", "luxury"];
 
 function nowMinutes() {
   const d = new Date();
@@ -36,14 +37,22 @@ const startOf = (g: TTGroup, i: number) => {
 export default function RouteTimetable({ routeId, rows, sel }: { routeId: string; rows: Row[]; sel: number | null }) {
   const [tt, setTt] = useState<Timetable | null>(null);
   const [dir, setDir] = useState("");
-  const [days, setDays] = useState("");
+  const [pick, setPick] = useState("");
   const [now] = useState(nowMinutes);
   useEffect(() => { timetableP(routeId).then(setTt).catch(() => setTt(null)); }, [routeId]);
   const dirs = useMemo(() => [...new Set((tt?.groups || []).map((g) => g.dir))], [tt]);
   const d = dirs.includes(dir) ? dir : dirs[0];
-  const dayOpts = useMemo(() => (tt?.groups || []).filter((g) => g.dir === d).map((g) => g.days).sort((a, b) => DAY_ORDER.indexOf(a) - DAY_ORDER.indexOf(b)), [tt, d]);
-  const day = dayOpts.includes(days) ? days : dayOpts[0];
-  const g = tt?.groups.find((x) => x.dir === d && x.days === day);
+  // one choice per timetable in this direction (service type and day type), normal service and normal days first
+  const opts = useMemo(() => (tt?.groups || []).filter((g) => g.dir === d)
+    .sort((a, b) => SVC_ORDER.indexOf(a.service) - SVC_ORDER.indexOf(b.service) || DAY_ORDER.indexOf(a.days) - DAY_ORDER.indexOf(b.days))
+    .map((g) => g.src), [tt, d]);
+  const g = tt?.groups.find((x) => x.dir === d && x.src === (opts.includes(pick) ? pick : opts[0]));
+  const day = g?.days ?? "all";
+  const optLabel = (src: string) => {
+    const x = tt!.groups.find((y) => y.dir === d && y.src === src)!;
+    const many = new Set(tt!.groups.filter((y) => y.dir === d).map((y) => y.service)).size > 1;
+    return [many ? serviceLabel(x.service) : "", x.days !== "all" ? DAY_LABEL[x.days] ?? x.days : ""].filter(Boolean).join(" · ") || "Every day";
+  };
   const order = useMemo(() => (g ? g.trips.map((_, i) => i).sort((a, b) => startOf(g, a) - startOf(g, b)) : []), [g]);
   if (!tt || !g) return null;
   const src = tt.sources[g.src];
@@ -70,8 +79,8 @@ export default function RouteTimetable({ routeId, rows, sel }: { routeId: string
         right={src.url ? <a className="btn-link text-[0.8125rem]" href={src.url} target="_blank" rel="noreferrer">Source<ExternalLink size={13} /></a> : undefined} />
       <div className="flex flex-wrap items-center gap-2 px-4 pb-3">
         <Pick label="Direction" value={d} onChange={setDir} options={dirs.map((x) => [x, dirLabel(x)] as [string, string])} />
-        <Pick label="Days" value={day} onChange={setDays} options={dayOpts.map((x) => [x, DAY_LABEL[x] ?? x] as [string, string])} />
-        {dayOpts.length < 2 && <span className="text-[0.8125rem] text-muted">{DAY_LABEL[day] ?? day}</span>}
+        <Pick label="Timetable" value={g.src} onChange={setPick} options={opts.map((x) => [x, optLabel(x)] as [string, string])} />
+        {opts.length < 2 && <span className="text-[0.8125rem] text-muted">{DAY_LABEL[day] ?? day}</span>}
       </div>
       {day === "special_day" && <p className="mx-4 mb-3 rounded-lg bg-paper px-3 py-2 text-[0.8125rem] text-muted">NTC runs a separate timetable on special days (probably public holidays and festivals). It doesn&rsquo;t say which days these are.</p>}
       {age >= 5 && <p className="mx-4 mb-3 rounded-lg bg-[#fff7e6] px-3 py-2 text-[0.8125rem] text-[#8a5a00]">This timetable is from {src.eff.slice(0, 4)}. Times may have changed since.</p>}
@@ -109,6 +118,7 @@ export default function RouteTimetable({ routeId, rows, sel }: { routeId: string
                 {g.cols.map((k) => { const m = t.p.includes(k) ? tripTime(t, k) : null; return <td key={k} className="px-3 py-1.5 text-right tabular-nums">{m != null ? clock(m) : <span className="text-soft">–</span>}</td>; })}
                 <td className="px-3 py-1.5 text-[0.7812rem] text-muted">
                   {i === nextIdx && <span className="mr-1.5 rounded bg-[#f59e0b] px-1.5 py-0.5 font-bold text-white">Next</span>}
+                  {t.s && t.s !== "normal" && t.s !== g.service && <span className="mr-1.5 rounded bg-[#fff1d6] px-1.5 py-0.5 font-semibold text-[#8a5a00]">{serviceLabel(t.s)}</span>}
                   {t.o === "SLTB" && <span className="mr-1.5 rounded bg-paper px-1.5 py-0.5 font-semibold text-ink">SLTB</span>}
                   {t.end !== g.cols[g.cols.length - 1] && !t.n && `ends at ${name(t.end)}`}
                   {t.n}

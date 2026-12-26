@@ -91,7 +91,7 @@
 | fare_effective_date | 2026-07-06 |
 | review_status | manual review of the whole route: `verified`, `suspect`, `auto` |
 | journey_min | typical journey time origin -> destination in minutes |
-| journey_min_source | `timetable` (median of the route's timetable trips), `timetable_luxury` / `timetable_semi_luxury` (only a luxury or semi-luxury timetable exists), `estimated` (road length at the average speed of the timetables) |
+| journey_min_source | `timetable` (median of the route's timetable trips), `timetable_luxury` / `timetable_semi_luxury` (only a luxury or semi-luxury timetable exists), `estimated` (road length at a speed that rises with route length, fitted to the routes that have a timetable) |
 
 ## timetable_sources.csv
 
@@ -110,6 +110,7 @@
 
 | field | description |
 |---|---|
+| trip_no | trip number (key used in `trip_times.csv`) |
 | trip_id | `<source_id>:<direction>:<row>` |
 | route_id, source_id, direction | route, timetable and direction (`<from>-<to>` as printed) |
 | from_stop_id, to_stop_id | first and last stop with a time |
@@ -124,7 +125,7 @@
 
 | field | description |
 |---|---|
-| trip_id, seq | trip and stop order along the trip |
+| trip_no, seq | trip (`trips.csv`) and stop order along the trip |
 | stage, stop_id | fare stage and stop on the route (`route_stops.csv`) |
 | time | `H:MM` (past 24:00 after midnight) |
 | kind | `timetable` (printed), `section_time` (from the timetable's section running times), `estimated` (between those, by road distance) |

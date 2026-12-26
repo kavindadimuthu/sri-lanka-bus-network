@@ -98,8 +98,13 @@ def main():
     dump("overview.json", overview)
     build = json.load(open(os.path.join(ROOT, "work", "dataset_build.json"))) if os.path.exists(os.path.join(ROOT, "work", "dataset_build.json")) else {}
     tt_routes = write_timetables(stops, idx)
+    svc = {}                                       # service types seen in a route's timetable trips
+    if os.path.exists(os.path.join(D, "trips.csv")):
+        for t in csv.DictReader(open(os.path.join(D, "trips.csv"))):
+            svc.setdefault(t["route_id"], set()).add(t["service"])
     for r in R:
         r["tt"] = 1 if r["id"] in tt_routes else 0
+        r["sv"] = sorted(svc.get(r["id"], set()) - {"normal"})
     dump("routes.json", R)
     dump("meta.json", {"version": version, "built": build.get("built") or build.get("date"),
                        "n_routes": len(R), "n_stops": len(S), "n_route_stops": sum(len(v[0]) for v in seq.values()),
@@ -126,14 +131,15 @@ def write_timetables(stops, idx):
     for r in csv.DictReader(open(os.path.join(D, "route_stops.csv"))):
         n = counter.get(r["route_id"], 0); pos[(r["route_id"], r["stage"])] = n; counter[r["route_id"]] = n + 1
     times = {}
+    no2id = {t["trip_no"]: tid for tid, t in trips.items()}
     for r in csv.DictReader(open(paths[2])):
         h, m = r["time"].split(":")
-        times.setdefault(r["trip_id"], []).append((r["stage"], int(h) * 60 + int(m), r["kind"]))
+        times.setdefault(no2id[r["trip_no"]], []).append((r["stage"], int(h) * 60 + int(m), r["kind"]))
     # short timing-point names as printed in the timetables (Galle, not Galle Bus Stand)
     pnames = {}
     pp = os.path.join(ROOT, "sources", "timetables", "ntc", "points.csv")
     if os.path.exists(pp):
-        pnames = {r["stop_id"]: r["point"] for r in csv.DictReader(open(pp))}
+        pnames = {sid: r["point"] for r in csv.DictReader(open(pp)) for sid in r["stop_id"].split("|")}
     sid_at = {}
     for r in csv.DictReader(open(os.path.join(D, "route_stops.csv"))):
         sid_at[(r["route_id"], pos[(r["route_id"], r["stage"])])] = r["stop_id"]
@@ -151,7 +157,7 @@ def write_timetables(stops, idx):
         g = out.setdefault(rid, {}).setdefault((t["source_id"], t["direction"]), {"rev": rev, "cols": set(), "trips": []})
         printed = [k for k, _, kind in ks if kind == "timetable"]
         g["cols"].update(printed)
-        g["trips"].append({"k0": lo, "t": arr, "p": printed, "end": ks[-1][0], "o": t["operator"], "n": t["note"]})
+        g["trips"].append({"k0": lo, "t": arr, "p": printed, "end": ks[-1][0], "o": t["operator"], "n": t["note"], "s": t["service"]})
     for rid, groups in out.items():
         G = []
         for (sid, direction), g in groups.items():

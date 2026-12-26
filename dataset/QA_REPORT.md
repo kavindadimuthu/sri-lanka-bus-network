@@ -1,6 +1,6 @@
 # QA report
 
-Built 2026-12-26.
+Built 2026-12-27.
 
 ## 1. Extraction and decoding
 
@@ -104,7 +104,7 @@ Built 2026-12-26.
 
 ## Timetables
 
-4 NTC timetables, 586 trips on 5 routes (001, 001-001, 001-003, 001-004, 002); 428 of them in GTFS
+43 NTC timetables, 3,616 trips on 63 routes (001, 001-001, 001-002, 001-003, 001-004, 001/245, 002, 002-003, 003, 003-001, 003-001/339, 003-004, 003/497, 004-003, 004-003/141, 004-009/916/057, 005, 006, 008, 010, 011, 011-001, 015-001, 015-001-001, 015-007, 015-011, 015/087, 017, 017-001, 017-002, 017/006, 017/015-001-001, 017/048, 019-002, 022-002, 035-003, 043, 043/857, 049, 049-001, 049/866, 057, 067, 067-001, 087-002, 088, 088-002, 098-002, 098-006, 099, 099-010, 122/210, 122/210-001, 122/210-002, 122/210-005, 122/210/211, 122/467, 218-002, 401, 493-001, 602, 662, 662-001); 3,458 of them in GTFS
 (special-day trips are left out of GTFS because NTC does not say which dates they run). Every trip passes
 `scripts/timetables.py`: times valid and increasing, rows in order, speed between timing points 12-60 km/h
 against the dataset's road distance. Text PDFs were extracted by script; the scanned route 2 timetable was
@@ -130,10 +130,11 @@ around it than the fare stages allow; usually a different place with the same na
   hundred metres away.
 * One stop per place: the PDF lists each route in one direction, so stops are not split by side of the road.
 * The same stop name can be written differently on different pages (`name_si_source_variants`).
-* Timetables exist for 5 routes only (001, 001-001, 001-003, 001-004, 002); other journey times are estimates at
-  34.2 km/h, the average speed of the timetables near Colombo, so long open-road routes are probably slower
-  in the data than in reality. Timetables are schedules: actual times vary, and older ones (the oldest is
-  2014-09-11) may be out of date.
+* Timetables exist for 63 of 630 routes; other journey times are estimates from road length at a
+  speed fitted to the timetabled routes (slower for short routes, faster for long ones), so hill routes are
+  probably shown faster than reality. Timetables are schedules: actual times vary, and older ones (the oldest
+  is 2014-09-11) may be out of date; some carry
+  no date at all.
 
 ## 6. Google Maps Platform usage (this month, all within the free tier)
 

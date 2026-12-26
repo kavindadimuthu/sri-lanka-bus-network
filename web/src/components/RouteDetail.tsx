@@ -106,7 +106,7 @@ export default function RouteDetail({ routeId }: { routeId?: string }) {
             {cfg.showFares && (
               <div className="border-t border-line px-4 py-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-[0.8125rem] font-semibold text-muted">Fares for</span><FareServicePicker /></div>
-                <FareServiceNote service={cfg.fareService} className="mt-1.5 text-[0.75rem]" />
+                <FareServiceNote service={cfg.fareService} has={route.tt ? route.sv ?? [] : null} className="mt-1.5 text-[0.75rem]" />
               </div>
             )}
             <div className="flex justify-between border-y border-line bg-[#f3f7fd] px-4 py-2 text-[0.75rem] font-semibold text-muted"><span>Stage · stop</span>{cfg.showFares && <span>Fare from {route.o}</span>}</div>

@@ -11,6 +11,8 @@ export type Route = {
   jm?: number | null; js?: "t" | "tl" | "ts" | "e" | null;
   /** 1 when the route has an NTC timetable (timetables/<id>.json) */
   tt?: number;
+  /** service types other than normal that run on the route, from its timetable */
+  sv?: Service[];
 };
 export type Meta = {
   version: string; built?: string; n_routes: number; n_stops: number; n_route_stops: number;
@@ -61,6 +63,8 @@ export type TTTrip = {
   k0: number; t: (number | null)[];
   /** positions with a printed (timetable) time; the rest are estimated */
   p: number[]; end: number; o: string; n: string;
+  /** service type of this trip (timetables can mix normal, semi-luxury and luxury buses) */
+  s?: Service;
 };
 export type TTGroup = { src: string; dir: string; rev: boolean; cols: number[]; names?: string[]; days: string; service: Service; trips: TTTrip[] };
 export type TTSource = { title: string; service: Service; days: string; eff: string; url: string; pub: string };

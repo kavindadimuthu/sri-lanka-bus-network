@@ -4,7 +4,7 @@ A route-level and stop-level dataset of Sri Lanka's **inter-provincial bus route
 National Transport Commission (NTC) fare tables *"Normal Fares (Effect from 2026-07-06)"* (906 pages, Sinhala,
 legacy Thibus font), decoded to Unicode, geolocated, verified and enriched.
 
-Built 2026-12-26.
+Built 2026-12-27.
 
 ## At a glance
 
