@@ -46,8 +46,12 @@ export async function POST(req: Request) {
   const [row] = await db`insert into releases (version, notes, credits, created_by) values (${version}, ${notes}, ${db.json(credits)}, ${a.id}) returning id`;
   const fixes = credits.reduce((n, c) => n + c.accepted, 0);
   if (b.announce !== false) {
+    // with no community fixes to credit, say what changed instead of "0 community fixes"
+    const body = fixes
+      ? `${fixes} community fix${fixes === 1 ? "" : "es"} from ${credits.length} contributor${credits.length === 1 ? "" : "s"} included. Thank you!`
+      : notes || "The new data is on the site and on GitHub.";
     await db`insert into announcements (title, body, link, kind, pinned, expires_at, created_by)
-      values (${`Dataset release ${version} is out`}, ${`${fixes} community fix${fixes === 1 ? "" : "es"} from ${credits.length} contributor${credits.length === 1 ? "" : "s"} included. Thank you!`},
+      values (${`Dataset release ${version} is out`}, ${body},
               ${"/community/releases"}, ${"release"}, ${true}, ${new Date(Date.now() + 30 * 86400e3)}, ${a.id})`;
   }
   await Promise.all(credits.map((c) => notify(c.user_id, {
