@@ -45,7 +45,7 @@ export default function Contributor() {
           <Avatar name={p.user.name} size={80} ring />
           <div className="flex-1 min-w-0">
             <h1 className="text-[2rem] sm:text-[2.5rem] font-extrabold tracking-[-0.05em] leading-tight">{p.user.name}</h1>
-            {badges.length > 0 && <div className="mt-1.5 flex flex-wrap gap-1">{badges.map((b) => <Medal key={b} id={b} size={30} title={BADGES[b]?.label} />)}</div>}
+            {badges.length > 0 && <div className="mt-2 flex flex-wrap gap-2">{badges.map((b) => <Medal key={b} id={b} size={52} title={BADGES[b]?.label} />)}</div>}
             <div className="mt-1 flex flex-wrap items-center gap-3 text-[0.875rem] text-[#dbe8ff]">
               <span className="flex items-center gap-1.5"><CalendarDays size={14} />Contributor since {new Date(p.user.joined).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span>
               {p.rank && <span className="rounded-md bg-white/15 px-2 py-0.5 font-semibold text-white">#{p.rank} on the leaderboard</span>}
