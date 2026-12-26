@@ -2,5 +2,5 @@
 export {
   Bus, Route, MapPin, ArrowRight, ArrowUpDown, Crosshair, Map as MapIcon, Search, ChevronRight, ChevronDown, Flag,
   Check, LogIn, LogOut, User, Shield, BarChart3, Menu, X, Plus, Minus, LocateFixed, CircleDot, Calendar, ExternalLink,
-  Info, Lock, MessageSquarePlus,
+  Info, Lock, MessageSquarePlus, ClipboardCheck, FileText, Settings, KeyRound, CalendarDays, LayoutDashboard, Users,
 } from "lucide-react";

@@ -51,7 +51,7 @@ export default function About() {
           <ol className="list-decimal pl-5 space-y-1.5">
             <li><Link className="font-semibold text-blue hover:underline" href="/register">Create a contributor account</Link> (name, email, password).</li>
             <li>On any stop or route, report it as correct, wrong, or give the correct details (drag a pin, fix a name).</li>
-            <li>Maintainers review each report and mark it accepted, rejected or needing more information; you can follow it in <Link className="font-semibold text-blue hover:underline" href="/account">My contributions</Link>.</li>
+            <li>Maintainers review each report and mark it accepted, rejected or needing more information; you can follow it in <Link className="font-semibold text-blue hover:underline" href="/contributions">My contributions</Link>.</li>
             <li>Accepted fixes go into the next dataset release, and the site then shows the updated data.</li>
           </ol>
         </section>

@@ -82,7 +82,7 @@ export default function ContributeForm() {
         <div className="card p-6 space-y-3 text-center">
           <div className="text-4xl">🙏</div>
           <h1 className="text-lg font-semibold">Thank you! Contribution #{done} received.</h1>
-          <p className="text-sm text-muted">It does not change the data straight away: maintainers review it and apply accepted fixes in the next dataset release. You can follow its status in <Link className="underline" href="/account">My contributions</Link>.</p>
+          <p className="text-sm text-muted">It does not change the data straight away: maintainers review it and apply accepted fixes in the next dataset release. You can follow its status in <Link className="underline" href="/contributions">My contributions</Link>.</p>
           <Link className="btn-primary" href={backHref}>Back</Link>
         </div>
       </div>

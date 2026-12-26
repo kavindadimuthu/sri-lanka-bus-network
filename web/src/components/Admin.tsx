@@ -32,9 +32,9 @@ export default function Admin() {
   }, [f, page]);
   useEffect(() => { if (user?.role === "admin") load(); }, [user, load]);
 
-  if (loading) return <div className="p-8 text-soft">Loading…</div>;
-  if (!user) return <div className="p-8">Please <Link className="underline" href="/login?next=/admin">log in</Link>.</div>;
-  if (user.role !== "admin") return <div className="p-8">This page is for admins. Admin accounts are the emails listed in the site&apos;s ADMIN_EMAILS setting.</div>;
+  if (loading) return <p className="text-muted">Loading…</p>;
+  if (!user) return <p>Please <Link className="btn-link" href="/login?next=/contributions/review">log in</Link>.</p>;
+  if (user.role !== "admin") return <p className="text-muted">Reviewing is for admins. Your own reports are under <Link className="btn-link" href="/contributions">My contributions</Link>.</p>;
 
   async function decide(status: Status) {
     if (!sel) return;
@@ -54,14 +54,10 @@ export default function Admin() {
   if (sel?.sug_lat != null) points.push({ id: "sug", lat: sel.sug_lat, lon: sel.sug_lon!, color: "#dc2626", radius: 9, ring: true, label: "suggested position" });
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 sm:px-8 py-5 space-y-4">
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="flex-1">
-          <h1 className="display text-[34px] sm:text-[40px]">Contributions</h1>
-          <p className="text-sm text-muted">Review community findings. Decisions here don&apos;t change the dataset: export them and apply accepted fixes in the next release.</p>
-        </div>
-        <div className="flex gap-2">
-          <Link className="btn-primary text-xs" href="/admin/insights">Insights</Link>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-end gap-3">
+        <div className="flex flex-wrap gap-2">
+          <span className="self-center text-[13px] font-semibold text-muted">Export:</span>
           <a className="btn-ghost text-xs" href="/api/admin/export?status=accepted">Export accepted (CSV)</a>
           <a className="btn-ghost text-xs" href="/api/admin/export">Export all (CSV)</a>
           <a className="btn-ghost text-xs" href="/api/admin/export?format=json">All (JSON)</a>

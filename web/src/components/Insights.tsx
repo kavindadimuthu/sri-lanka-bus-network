@@ -3,15 +3,18 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { routesP, safeId, stopsP, type Route, type Stop } from "@/lib/data";
 import { useMe } from "@/lib/me";
+import { Container, Select } from "@/components/ui";
+import { BarChart3, ClipboardCheck, ExternalLink, LayoutDashboard, Search, Users } from "@/components/icons";
 
 type Row = Record<string, string | number | null>;
+type Tab = "overview" | "searches" | "visits" | "contributions";
 type Visits = {
   days: number; visits: number; visitors: number; pagesPerVisit: number; bounceRate: number; medianSeconds: number;
   hours: Row[]; sources: Row[]; refs: Row[]; campaigns: Row[]; cities: Row[]; browsers: Row[]; oses: Row[]; devices: Row[];
   landing: Row[]; pages: Row[]; journeys: Row[]; funnel: Row[];
   recent: { at: string; source: string | null; ref: string | null; place: string; device: string; journey: string; seconds: number; pages: number }[];
 };
-const fmtDur = (s: number) => (s < 60 ? `${Math.round(s)} s` : `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`);
+const fmtDur = (sec: number) => { const s = Math.round(sec); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`; };
 type Data = {
   days: number; daily: { day: string; kind: string; n: number }[]; totals: { kind: string; n: number }[];
   trips: Row[]; noRoute: Row[]; noMatch: Row[]; routes: Row[]; stops: Row[]; countries: Row[]; devices: Row[];
@@ -51,6 +54,12 @@ function Card({ title, hint, children }: { title: string; hint?: string; childre
 export default function Insights() {
   const { user, loading } = useMe();
   const [days, setDays] = useState(30);
+  const [tab, setTab] = useState<Tab>("overview");
+  useEffect(() => {
+    const h = location.hash.slice(1) as Tab;
+    if (["overview", "searches", "visits", "contributions"].includes(h)) setTab(h); // eslint-disable-line react-hooks/set-state-in-effect -- read the section from the address once
+  }, []);
+  const pickTab = (t: Tab) => { setTab(t); history.replaceState(null, "", `#${t}`); };
   const [data, setData] = useState<Data | null>(null);
   const [vis, setVis] = useState<Visits | null>(null);
   const [err, setErr] = useState("");
@@ -72,68 +81,95 @@ export default function Insights() {
     return Object.entries(by).map(([day, n]) => ({ day, n }));
   }, [data]);
 
-  if (loading) return <div className="p-8 text-soft">Loading…</div>;
-  if (!user) return <div className="p-8">Please <Link className="underline" href="/login?next=/admin/insights">log in</Link>.</div>;
-  if (user.role !== "admin") return <div className="p-8">This page is for admins.</div>;
+  if (loading) return <Container className="py-10 text-muted">Loading…</Container>;
+  if (!user) return <Container className="py-10">Please <Link className="btn-link" href="/login?next=/insights">log in</Link>.</Container>;
+  if (user.role !== "admin") return <Container className="py-10 text-muted">Insights are for admins.</Container>;
   const total = (k: string) => data?.totals.find((t) => t.kind === k)?.n || 0;
   const searches = total("trip_search");
   const failed = data?.noRoute.reduce((a, r) => a + Number(r.n), 0) || 0;
   const maxDay = Math.max(1, ...daily.map((d) => d.n));
+  const TABS: [Tab, string, React.ReactNode][] = [
+    ["overview", "Overview", <LayoutDashboard key="o" size={16} />], ["searches", "Searches & data gaps", <Search key="s" size={16} />],
+    ["visits", "Visits & journeys", <Users key="v" size={16} />], ["contributions", "Contributions", <ClipboardCheck key="c" size={16} />],
+  ];
+  const tripsCard = (rows: Row[], n?: number) => (
+    <Card title="Most searched trips" hint="Check these routes and stops first: the most people depend on them.">
+      <Bars rows={n ? rows.slice(0, n) : rows} label={(r) => <Link className="hover:underline" href={`/?from=${r.from}&to=${r.to}`}>{sn(r.from)} → {sn(r.to)}{Number(r.with_direct) === 0 ? " · no direct bus" : ""}</Link>} />
+    </Card>
+  );
+  const noRouteCard = (rows: Row[], n?: number) => (
+    <Card title="Searches with no bus found" hint="Missing routes, missing stops, or stops placed in the wrong town.">
+      <Bars rows={n ? rows.slice(0, n) : rows} label={(r) => <Link className="hover:underline" href={`/?from=${r.from}&to=${r.to}`}>{sn(r.from)} → {sn(r.to)}</Link>} empty="None: every search found a bus." />
+    </Card>
+  );
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 sm:px-8 py-5 space-y-4">
+    <Container className="py-6 space-y-5">
       <div className="flex flex-wrap items-end gap-3">
-        <div className="flex-1">
-          <h1 className="display text-[34px] sm:text-[40px]">Insights</h1>
-          <p className="text-sm text-muted">What people search for and where the site fails them. Anonymous: no names, emails or IP addresses. Page-view and visitor totals are in the Vercel dashboard → Analytics.</p>
+        <div className="flex-1 min-w-[16rem]">
+          <h1 className="display text-[38px] sm:text-[46px]">Insights &amp; analytics</h1>
+          <p className="mt-1.5 text-[15px] text-muted">What people search for, how they use the site and where the data fails them. No names, emails or IP addresses.</p>
         </div>
-        <Link className="btn-ghost text-xs" href="/admin">← Contributions</Link>
-        <select className="input w-auto" value={days} onChange={(e) => setDays(Number(e.target.value))}>
-          {[7, 30, 90, 365].map((d) => <option key={d} value={d}>Last {d} days</option>)}
-        </select>
+        <a className="btn-ghost" href="https://vercel.com/kavindadimuthus-projects/pathfinder-lk/analytics" target="_blank" rel="noreferrer"><BarChart3 size={16} />Vercel visitor stats<ExternalLink size={14} /></a>
+        <div className="w-44"><Select label="Period" value={String(days)} onChange={(v) => setDays(Number(v))}>{[7, 30, 90, 365].map((d) => <option key={d} value={d}>Last {d} days</option>)}</Select></div>
       </div>
-      {err && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{err}</div>}
-      {!data ? <div className="text-soft">Loading…</div> : (
+      <nav className="flex gap-6 overflow-x-auto border-b border-line">
+        {TABS.map(([k, label, icon]) => (
+          <button key={k} onClick={() => pickTab(k)} className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-1 pb-3 text-[15px] font-semibold transition ${tab === k ? "border-blue text-blue" : "border-transparent text-muted hover:text-ink"}`}>{icon}{label}</button>
+        ))}
+      </nav>
+      {err && <div className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</div>}
+      {!data ? <div className="text-muted">Loading…</div> : (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-sm">
-            {[["Route searches", searches], ["No bus found", searches ? `${Math.round((100 * failed) / searches)}%` : "–"],
-              ["Unmatched stop names", total("stop_query_nomatch")], ["Route pages viewed", total("route_view")],
-              ["Stop pages viewed", total("stop_view")], ["New contributors", data.funnel.new_users]]
-              .map(([k, v]) => <div key={k as string} className="card p-3"><div className="text-xs text-soft">{k}</div><div className="text-lg font-semibold tabular-nums">{typeof v === "number" ? v.toLocaleString() : v}</div></div>)}
-          </div>
-          {vis && <VisitsSection v={vis} />}
-          <Card title="Activity per day" hint="All recorded events (searches, page views, form opens).">
-            {daily.length ? (
-              <div className="flex h-28 items-end gap-0.5">
-                {daily.map((d) => <div key={d.day} title={`${d.day}: ${d.n}`} className="flex-1 rounded-t bg-brand-600" style={{ height: `${(100 * d.n) / maxDay}%`, minHeight: 2 }} />)}
+          {tab === "overview" && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+                {[["Visits", vis ? vis.visits.toLocaleString() : "…"], ["Visitors (daily, summed)", vis ? vis.visitors.toLocaleString() : "…"], ["Route searches", searches.toLocaleString()],
+                  ["No bus found", searches ? `${Math.round((100 * failed) / searches)}%` : "–"], ["Unmatched stop names", total("stop_query_nomatch").toLocaleString()], ["New contributors", data.funnel.new_users.toLocaleString()]]
+                  .map(([k, v]) => <div key={k} className="card p-3"><div className="text-[12.5px] text-muted">{k}</div><div className="text-[22px] font-extrabold tracking-[-0.03em] tabular-nums">{v}</div></div>)}
               </div>
-            ) : <p className="text-sm text-soft">Nothing yet.</p>}
-            {daily.length > 0 && <div className="mt-1 flex justify-between text-xs text-soft"><span>{daily[0].day}</span><span>{daily[daily.length - 1].day}</span></div>}
-          </Card>
-          <div className="grid gap-4 lg:grid-cols-2">
-            <Card title="Most searched trips" hint="Check these routes and stops first: the most people depend on them.">
-              <Bars rows={data.trips} label={(r) => <Link className="hover:underline" href={`/?from=${r.from}&to=${r.to}`}>{sn(r.from)} → {sn(r.to)}{Number(r.with_direct) === 0 ? " · no direct bus" : ""}</Link>} />
-            </Card>
-            <Card title="Searches with no bus found" hint="Missing routes, missing stops, or stops placed in the wrong town.">
-              <Bars rows={data.noRoute} label={(r) => <Link className="hover:underline" href={`/?from=${r.from}&to=${r.to}`}>{sn(r.from)} → {sn(r.to)}</Link>} empty="None: every search found a bus." />
-            </Card>
-            <Card title="Stop names that matched nothing" hint="Spellings people actually use, or stops we don't have. Add them as name variants or new stops.">
-              <Bars rows={data.noMatch} label={(r) => <span><span className="font-mono">{String(r.q)}</span> <span className="text-xs text-soft">({String(r.field)})</span></span>} />
-            </Card>
-            <Card title="Contributions" hint={`Funnel for the period. Median time to a decision: ${data.medianDecisionHours != null ? `${Number(data.medianDecisionHours).toFixed(1)} h` : "–"}.`}>
-              <Bars rows={[{ k: "Forms opened", n: data.funnel.opened }, { k: "Sent", n: data.funnel.sent }, { k: "Decided by an admin", n: data.funnel.decided }]} label={(r) => String(r.k)} />
-            </Card>
-            <Card title="Most viewed routes">
-              <Bars rows={data.routes} label={(r) => <Link className="hover:underline" href={`/routes/${safeId(String(r.id))}`}><span className="font-mono">{String(r.id)}</span> {routeById[String(r.id)] ? `${routeById[String(r.id)].o} – ${routeById[String(r.id)].d}` : ""}</Link>} />
-            </Card>
-            <Card title="Most viewed stops">
-              <Bars rows={data.stops} label={(r) => <Link className="hover:underline" href={`/stops/${r.id}`}>{sn(r.id)} <span className="text-xs text-soft">{String(r.id)}</span></Link>} />
-            </Card>
-          </div>
-          <p className="text-xs text-soft">Event kinds counted: {data.totals.map((t) => `${KIND_LABEL[t.kind] || t.kind} ${t.n}`).join(" · ") || "none"}. Raw events are kept for about 13 months.</p>
+              <Card title="Activity per day" hint="All recorded events: page views, searches and form opens.">
+                {daily.length ? (
+                  <div className="flex h-32 items-end gap-0.5">
+                    {daily.map((d) => <div key={d.day} title={`${d.day}: ${d.n}`} className="flex-1 rounded-t bg-blue" style={{ height: `${(100 * d.n) / maxDay}%`, minHeight: 2 }} />)}
+                  </div>
+                ) : <p className="text-sm text-muted">Nothing yet.</p>}
+                {daily.length > 0 && <div className="mt-1 flex justify-between text-xs text-soft"><span>{daily[0].day}</span><span>{daily[daily.length - 1].day}</span></div>}
+              </Card>
+              <div className="grid gap-4 lg:grid-cols-2">{tripsCard(data.trips, 6)}{noRouteCard(data.noRoute, 6)}</div>
+            </div>
+          )}
+          {tab === "searches" && (
+            <div className="grid gap-4 lg:grid-cols-2">
+              {tripsCard(data.trips)}
+              {noRouteCard(data.noRoute)}
+              <Card title="Stop names that matched nothing" hint="Spellings people actually use, or stops we don't have. Add them as name variants or new stops.">
+                <Bars rows={data.noMatch} label={(r) => <span><span className="font-mono">{String(r.q)}</span> <span className="text-xs text-soft">({String(r.field)})</span></span>} />
+              </Card>
+              <Card title="Most viewed routes">
+                <Bars rows={data.routes} label={(r) => <Link className="hover:underline" href={`/routes/${safeId(String(r.id))}`}><span className="font-mono">{String(r.id)}</span> {routeById[String(r.id)] ? `${routeById[String(r.id)].o} – ${routeById[String(r.id)].d}` : ""}</Link>} />
+              </Card>
+              <Card title="Most viewed stops">
+                <Bars rows={data.stops} label={(r) => <Link className="hover:underline" href={`/stops/${r.id}`}>{sn(r.id)} <span className="text-xs text-soft">{String(r.id)}</span></Link>} />
+              </Card>
+            </div>
+          )}
+          {tab === "visits" && (vis ? <VisitsSection v={vis} /> : <p className="text-muted">Loading…</p>)}
+          {tab === "contributions" && (
+            <div className="grid gap-4 lg:grid-cols-2">
+              <Card title="Contribution funnel" hint={`For the period. Median time to an admin decision: ${data.medianDecisionHours != null ? `${Number(data.medianDecisionHours).toFixed(1)} h` : "–"}.`}>
+                <Bars rows={[{ k: "Forms opened", n: data.funnel.opened }, { k: "Sent", n: data.funnel.sent }, { k: "Decided by an admin", n: data.funnel.decided }]} label={(r) => String(r.k)} />
+              </Card>
+              <Card title="Contributors" hint="New accounts in the period.">
+                <div className="text-[34px] font-extrabold tracking-tight">{data.funnel.new_users}</div>
+                <Link href="/contributions/review" className="btn-primary mt-3"><ClipboardCheck size={16} />Review contributions</Link>
+              </Card>
+            </div>
+          )}
+          <p className="text-xs text-soft">Event kinds counted: {data.totals.map((t) => `${KIND_LABEL[t.kind] || t.kind} ${t.n}`).join(" · ") || "none"}. Visit details are kept 90 days, counts about 13 months.</p>
         </>
       )}
-    </div>
+    </Container>
   );
 }
 
