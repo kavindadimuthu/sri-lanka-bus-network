@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import Avatar from "@/components/Avatar";
+import AnnouncementBanner from "@/components/AnnouncementBanner";
 import { Container, PageBanner } from "@/components/ui";
 import { Check, Flag, MessageSquarePlus, Users } from "@/components/icons";
 import { metaP, seqP, stopsP, type Meta, type Seq, type Stop } from "@/lib/data";
@@ -62,6 +63,7 @@ export default function CommunityPage() {
 
   return (
     <Container className="py-6 space-y-4">
+      <AnnouncementBanner />
       <PageBanner title="Community" subtitle="People across Sri Lanka checking and correcting every bus stop and route. Thank you!"
         stat={{ value: data ? data.totals.contributors.toLocaleString() : "…", label: "Contributors", icon: <Users size={18} /> }}>
         <div className="mt-4 flex flex-wrap gap-2">

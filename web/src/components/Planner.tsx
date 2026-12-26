@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import Map, { type MapLine, type MapPoint } from "@/components/Map";
 import StopPicker from "@/components/StopPicker";
+import AnnouncementBanner from "@/components/AnnouncementBanner";
 import { SaveButton, ShareButton } from "@/components/SaveShare";
 import { addRecent, clearRecent, getSettings, removeSaved, savedHref, useRecent, useSaved, useSettings } from "@/lib/settings";
 import { Star, Trash2 } from "@/components/icons";
@@ -122,6 +123,7 @@ export default function Planner() {
   const trip = sel ? `${stops[sel.legs[0].from]?.en} → ${stops[sel.legs[sel.legs.length - 1].to]?.en}` : null;
   return (
     <>
+      <Container className="pt-5 empty:hidden"><AnnouncementBanner /></Container>
       <Container className="pt-8 lg:pt-12 pb-6 grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)]">
         <section className="min-w-0">
           <h1 className="display text-[3.375rem] sm:text-[4.5rem] lg:text-[5.125rem]">Find your<br /><span className="text-blue">journey path</span></h1>

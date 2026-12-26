@@ -114,6 +114,40 @@ export function ready(): Promise<void> {
           created_at timestamptz not null default now()
         )`;
       await db`create index if not exists notifications_user on notifications(user_id, created_at desc)`;
+      // announcements, missions and release credits
+      await db`
+        create table if not exists announcements (
+          id serial primary key,
+          title text not null,
+          body text,
+          link text,
+          kind text not null default 'info',
+          pinned boolean not null default false,
+          expires_at timestamptz,
+          created_by integer references users(id),
+          created_at timestamptz not null default now()
+        )`;
+      await db`
+        create table if not exists missions (
+          id serial primary key,
+          title text not null,
+          description text,
+          kind text not null,
+          targets text[] not null default '{}',
+          active boolean not null default true,
+          created_by integer references users(id),
+          created_at timestamptz not null default now()
+        )`;
+      await db`
+        create table if not exists releases (
+          id serial primary key,
+          version text not null unique,
+          notes text,
+          released_at timestamptz not null default now(),
+          credits jsonb not null default '[]',
+          created_by integer references users(id),
+          created_at timestamptz not null default now()
+        )`;
     })().catch((e) => { g.__migrated = undefined; throw e; });
   }
   return g.__migrated;
