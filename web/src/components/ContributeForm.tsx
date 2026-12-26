@@ -62,14 +62,14 @@ export default function ContributeForm() {
   const stopish = type === "stop" || type === "route_stop";
   const moved = target?.stop && pin ? Math.abs(pin.lat - target.stop.lat) + Math.abs(pin.lon - target.stop.lon) > 1e-6 : !!pin && type === "general";
 
-  if (loading) return <div className="p-8 text-slate-500">Loading…</div>;
+  if (loading) return <div className="p-8 text-soft">Loading…</div>;
   if (!user) {
     const back = encodeURIComponent(`/contribute?${sp.toString()}`);
     return (
       <div className="mx-auto max-w-md px-4 py-10">
         <div className="card p-6 space-y-3 text-center">
           <h1 className="text-lg font-semibold">Log in to contribute</h1>
-          <p className="text-sm text-slate-600">Contributions are checked by the dataset maintainers before the next release. An account lets them follow up with you.</p>
+          <p className="text-sm text-muted">Contributions are checked by the dataset maintainers before the next release. An account lets them follow up with you.</p>
           <div className="flex justify-center gap-2"><Link className="btn-primary" href={`/register?next=${back}`}>Create account</Link><Link className="btn-ghost" href={`/login?next=${back}`}>Log in</Link></div>
         </div>
       </div>
@@ -82,7 +82,7 @@ export default function ContributeForm() {
         <div className="card p-6 space-y-3 text-center">
           <div className="text-4xl">🙏</div>
           <h1 className="text-lg font-semibold">Thank you! Contribution #{done} received.</h1>
-          <p className="text-sm text-slate-600">It does not change the data straight away: maintainers review it and apply accepted fixes in the next dataset release. You can follow its status in <Link className="underline" href="/account">My contributions</Link>.</p>
+          <p className="text-sm text-muted">It does not change the data straight away: maintainers review it and apply accepted fixes in the next dataset release. You can follow its status in <Link className="underline" href="/account">My contributions</Link>.</p>
           <Link className="btn-primary" href={backHref}>Back</Link>
         </div>
       </div>
@@ -110,16 +110,16 @@ export default function ContributeForm() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 space-y-4">
       <div>
-        <div className="text-xs text-slate-500">{TARGETS[type]}</div>
-        <h1 className="text-xl font-semibold">{target.label}</h1>
-        {target.stop && <div className="si text-slate-600">{target.stop.si}</div>}
+        <div className="text-xs text-soft">{TARGETS[type]}</div>
+        <h1 className="display text-[34px] sm:text-[40px]">{target.label}</h1>
+        {target.stop && <div className="si text-muted">{target.stop.si}</div>}
       </div>
       <div className="card p-4 space-y-4">
         <div>
           <div className="label">What do you want to tell us?</div>
           <div className="grid gap-2 sm:grid-cols-2">
             {(Object.keys(VERDICTS) as Verdict[]).filter((v) => type !== "general" || v === "comment").map((v) => (
-              <label key={v} className={`flex items-start gap-2 rounded-lg border p-3 text-sm cursor-pointer ${verdict === v ? "border-brand-600 bg-brand-50" : "border-slate-200"}`}>
+              <label key={v} className={`flex items-start gap-2 rounded-lg border p-3 text-sm cursor-pointer ${verdict === v ? "border-brand-600 bg-brand-50" : "border-line"}`}>
                 <input type="radio" name="verdict" checked={verdict === v} onChange={() => setVerdict(v)} className="mt-0.5" />
                 <span>{VERDICTS[v]}</span>
               </label>
@@ -133,7 +133,7 @@ export default function ContributeForm() {
               {reasonList.map((r) => {
                 const on = reasons.includes(r);
                 return <button key={r} type="button" onClick={() => setReasons(on ? reasons.filter((x) => x !== r) : [...reasons, r])}
-                  className={`chip ${on ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 bg-white text-slate-700"}`}>{REASONS[r]}</button>;
+                  className={`chip ${on ? "border-brand-600 bg-brand-600 text-white" : "border-line bg-white text-ink"}`}>{REASONS[r]}</button>;
               })}
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function ContributeForm() {
             <div>
               <div className="label">Correct position: drag the pin or tap the map {moved && <span className="text-brand-700">(moved)</span>}</div>
               <Map pick={pin} onPick={(lat, lon) => setPin({ lat, lon })} points={target.stop ? [{ id: "cur", lat: target.stop.lat, lon: target.stop.lon, color: "#94a3b8", radius: 6, label: "current position" }] : []} fitKey={id} fitTo={target.stop ? [[target.stop.lat, target.stop.lon]] : undefined} className="h-72" />
-              <p className="text-xs text-slate-500 mt-1">Grey dot = where the dataset has it now. Leave the pin there if the position is fine.</p>
+              <p className="text-xs text-soft mt-1">Grey dot = where the dataset has it now. Leave the pin there if the position is fine.</p>
             </div>
             <div className="grid gap-2 sm:grid-cols-3">
               <div><label className="label">Correct English name</label><input className="input" value={names.en} onChange={(e) => setNames({ ...names, en: e.target.value })} placeholder={target.stop?.en} /></div>
@@ -171,7 +171,7 @@ export default function ContributeForm() {
         {err && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{err}</div>}
         <div className="flex items-center gap-3">
           <button className="btn-primary" disabled={busy} onClick={submit}>{busy ? "Sending…" : "Send contribution"}</button>
-          <span className="text-xs text-slate-500">Signed in as {user.name}. Nothing changes until a maintainer reviews it.</span>
+          <span className="text-xs text-soft">Signed in as {user.name}. Nothing changes until a maintainer reviews it.</span>
         </div>
       </div>
     </div>

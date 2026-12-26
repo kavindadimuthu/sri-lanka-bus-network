@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Container, PageBanner } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Privacy" };
 
@@ -7,9 +8,10 @@ const REPO = "https://github.com/kavindadimuthu/sri-lanka-bus-network";
 
 export default function Privacy() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 space-y-5 text-sm leading-6">
-      <h1 className="text-2xl font-semibold">Privacy</h1>
-      <p className="text-slate-600">Last updated 26 December 2026. Pathfinder LK is a community project. It collects only what it needs to run the site and improve the bus data.</p>
+    <Container className="py-6 space-y-4">
+      <PageBanner title="Privacy" subtitle="What Pathfinder LK records, why, and for how long. Last updated 26 December 2026." />
+      <article className="card max-w-4xl p-6 sm:p-8 space-y-4 text-[15px] leading-7 text-muted [&_h2]:text-[20px] [&_h2]:font-bold [&_h2]:tracking-[-0.03em] [&_h2]:text-ink [&_h2]:pt-3 [&_h2]:border-t [&_h2]:border-line [&_h2:first-of-type]:border-0 [&_h2:first-of-type]:pt-0 [&_b]:text-ink [&_a]:font-semibold [&_a]:text-blue">
+      <p>Pathfinder LK is a community project. It collects only what it needs to run the site and improve the bus data.</p>
 
       <h2 className="text-lg font-semibold">If you only browse</h2>
       <ul className="list-disc pl-6 space-y-1">
@@ -25,9 +27,9 @@ export default function Privacy() {
         </li>
         <li><b>How visits are grouped.</b> Steps of one visit are linked by a random visit code kept in your browser&apos;s session storage; it is deleted when you close the tab and is not a cookie. To count unique visitors per day, the server makes a one-way code from your IP address, browser name, today&apos;s date and a secret key. The code changes every day, so visits on different days cannot be linked, and your <b>IP address itself is never stored</b>.</li>
         <li>If you are logged in as an <b>admin</b>, your visits are not recorded.</li>
-        <li><b>Visitor statistics</b> from <a className="underline" href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>: page views, referring sites, countries and device types, counted without cookies and shown only as totals.</li>
+        <li><b>Visitor statistics</b> from <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics</a>: page views, referring sites, countries and device types, counted without cookies and shown only as totals.</li>
         <li><b>&quot;Nearest stop to me&quot;</b> uses your location only inside your browser to pick the closest stop; it is never sent to us.</li>
-        <li><b>Map tiles</b> come from OpenStreetMap&apos;s servers, which see your IP address as for any website (<a className="underline" href="https://osmfoundation.org/wiki/Privacy_Policy">OSM privacy policy</a>).</li>
+        <li><b>Map tiles</b> come from OpenStreetMap&apos;s servers, which see your IP address as for any website (<a href="https://osmfoundation.org/wiki/Privacy_Policy">OSM privacy policy</a>).</li>
       </ul>
 
       <h2 className="text-lg font-semibold">If you create a contributor account</h2>
@@ -46,8 +48,9 @@ export default function Privacy() {
       </ul>
 
       <h2 className="text-lg font-semibold">Your rights</h2>
-      <p>Under Sri Lanka&apos;s Personal Data Protection Act No. 9 of 2022 you can ask to see, correct or delete your personal data, or withdraw from contributing. To do so, open an issue on the project&apos;s <a className="underline" href={`${REPO}/issues`}>GitHub page</a> (don&apos;t post your email publicly; say which account name it is about and we will reply).</p>
-      <p className="text-slate-500">See also <Link className="underline" href="/about">About &amp; how corrections work</Link>.</p>
-    </div>
+      <p>Under Sri Lanka&apos;s Personal Data Protection Act No. 9 of 2022 you can ask to see, correct or delete your personal data, or withdraw from contributing. To do so, open an issue on the project&apos;s <a href={`${REPO}/issues`}>GitHub page</a> (don&apos;t post your email publicly; say which account name it is about and we will reply).</p>
+      <p className="text-slate-500">See also <Link href="/about">About &amp; how corrections work</Link>.</p>
+      </article>
+    </Container>
   );
 }

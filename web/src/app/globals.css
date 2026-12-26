@@ -1,27 +1,55 @@
 @import "tailwindcss";
 
+/* Pathfinder LK design tokens (from the 2026-12 prototype) */
 @theme {
-  /* navy, from the Pathfinder LK logo (#020932), with its mint dot and cream letter as accents */
-  --color-brand-50: #eef2fb;
-  --color-brand-100: #dbe4f6;
-  --color-brand-600: #1e3a8a;
-  --color-brand-700: #14275e;
-  --color-brand-800: #0b1a45;
-  --color-brand-900: #020932;
-  --color-mint: #56f3b3;
+  --color-ink: #102647;        /* text */
+  --color-muted: #475e78;      /* secondary text */
+  --color-soft: #60758e;       /* tertiary text */
+  --color-line: #d7e2ef;       /* borders */
+  --color-paper: #f4f7fc;      /* page background */
+  --color-field: #f8fbff;      /* inputs */
+  --color-navy: #10294f;       /* header */
+  --color-deep: #132f59;
+  --color-navtext: #e2edff;
+  --color-blue: #1b55b2;       /* primary */
+  --color-blue-hover: #16458f;
+  --color-blue-light: #d7e7ff;
+  --color-blue-tint: #e6efff;
+  --color-mint: #56f3b3;       /* logo dot */
+  --color-cream: #fdf2d6;      /* logo letter */
+  /* aliases kept for older class names */
+  --color-brand-50: #e6efff;
+  --color-brand-100: #d7e7ff;
+  --color-brand-600: #1b55b2;
+  --color-brand-700: #1b55b2;
+  --color-brand-800: #16458f;
+  --color-brand-900: #10294f;
   --color-mint-dark: #1fbf83;
-  --color-cream: #fdf2d6;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Sinhala", "Noto Sans Tamil", "Iskoola Pota", Latha, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Sinhala", "Noto Sans Tamil", "Iskoola Pota", Latha, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --radius-card: 19px;
+  --shadow-card: 0 3px 7px #16365d0d;
 }
 
-body { font-family: var(--font-sans); }
+html { background: var(--color-paper); }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
 .si { font-family: "Noto Sans Sinhala", "Iskoola Pota", var(--font-sans); }
 .ta { font-family: "Noto Sans Tamil", Latha, var(--font-sans); }
-.leaflet-container { font: inherit; }
-@utility card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
-@utility btn { @apply inline-flex items-center justify-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition disabled:opacity-50; }
-@utility btn-primary { @apply btn bg-brand-700 text-white hover:bg-brand-800; }
-@utility btn-ghost { @apply btn border border-slate-300 bg-white hover:bg-slate-50; }
-@utility input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100; }
-@utility chip { @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs; }
-@utility label { @apply block text-xs font-medium text-slate-600 mb-1; }
+::selection { background: var(--color-blue-light); }
+
+@utility display { @apply font-extrabold tracking-[-0.055em] leading-[0.95] text-ink; }
+@utility card { @apply rounded-[19px] border border-line bg-white shadow-[0_3px_7px_#16365d0d]; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 disabled:pointer-events-none; }
+@utility btn-primary { @apply btn bg-blue text-white hover:bg-blue-hover; }
+@utility btn-ghost { @apply btn border border-line bg-white text-ink hover:border-blue/40 hover:bg-blue-tint/50; }
+@utility btn-link { @apply inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:text-blue-hover; }
+@utility input { @apply w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-[15px] text-ink placeholder:text-soft outline-none transition focus:border-blue focus:bg-white focus:ring-4 focus:ring-blue-light/60; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium; }
+@utility label { @apply block text-xs font-semibold text-ink mb-1.5; }
+@utility route-chip { @apply inline-flex items-center rounded-md bg-blue-tint px-2 py-0.5 font-mono text-[12.5px] font-semibold text-blue whitespace-nowrap; }
+@utility th { @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted; }
+
+/* MapLibre controls in the prototype style */
+.maplibregl-ctrl-attrib { font-size: 11px; }
+.maplibregl-popup-content { border-radius: 10px; padding: 6px 10px; font: 600 12px/1.3 var(--font-sans); color: var(--color-ink); box-shadow: 0 4px 14px #10264726; }
+.maplibregl-popup-tip { display: none; }

@@ -2,11 +2,14 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { norm, stopsP, type Stop } from "@/lib/data";
-import { ConfBadge, Pager } from "@/components/ui";
+import { useRouter } from "next/navigation";
+import { ConfBadge, Container, PageBanner, Pager, SearchInput, Select } from "@/components/ui";
+import { MapPin } from "@/components/icons";
 import { track } from "@/lib/track";
 
 const PER = 60;
 export default function StopDirectory() {
+  const router = useRouter();
   const [stops, setStops] = useState<Stop[]>([]);
   const [q, setQ] = useState("");
   const [district, setDistrict] = useState("");
@@ -32,44 +35,65 @@ export default function StopDirectory() {
     const h = setTimeout(() => track("stop_query_nomatch", { q: t.toLowerCase(), field: "Stops page" }), 1500);
     return () => clearTimeout(h);
   }, [q, list.length, stops.length]);
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1).replace(/_/g, " ");
+  const names = (st: Stop) => [st.si, st.ta].filter(Boolean).join(" · ");
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 space-y-4">
-      <div>
-        <h1 className="text-xl font-semibold">All stops</h1>
-        <p className="text-sm text-slate-600">Every stop on the NTC routes, one entry per physical place, with a permanent ID (LKnnnnn).</p>
-      </div>
-      <div className="card p-3 grid gap-2 sm:grid-cols-[1fr_180px_170px_150px]">
-        <input className="input" placeholder="Stop name (English, සිංහල, தமிழ்) or ID…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select className="input" value={district} onChange={(e) => setDistrict(e.target.value)}>
+    <Container className="py-6 space-y-4">
+      <PageBanner title="Bus stops" subtitle="Find a stop by name or ID and see which buses serve it." stat={{ value: stops.length ? stops.length.toLocaleString() : "…", label: "Stops in the network", icon: <MapPin size={18} /> }} />
+      <div className="card p-2.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-[1fr_220px_200px_190px]">
+        <div className="sm:col-span-2 lg:col-span-1"><SearchInput value={q} onChange={setQ} placeholder="Stop name (English, සිංහල, தமிழ்) or ID" /></div>
+        <Select label="District" value={district} onChange={setDistrict}>
           <option value="">All districts</option>{districts.map((d) => <option key={d}>{d}</option>)}
-        </select>
-        <select className="input" value={type} onChange={(e) => setType(e.target.value)}>
-          <option value="">All stop types</option>{types.map((t) => <option key={t}>{t}</option>)}
-        </select>
-        <select className="input" value={sort} onChange={(e) => setSort(e.target.value as "routes" | "name")}>
-          <option value="routes">Busiest first</option><option value="name">A – Z</option>
-        </select>
+        </Select>
+        <Select label="Stop type" value={type} onChange={setType}>
+          <option value="">All stop types</option>{types.map((t) => <option key={t} value={t}>{cap(t)}</option>)}
+        </Select>
+        <div className="sm:col-span-2 lg:col-span-1">
+          <Select label="Sort" value={sort} onChange={(v) => setSort(v as "routes" | "name")}>
+            <option value="routes">Busiest first</option><option value="name">A – Z</option>
+          </Select>
+        </div>
       </div>
-      <div className="flex items-center justify-between text-sm text-slate-600">
+      <div className="flex items-center justify-between px-1 text-[13px] font-semibold text-muted">
         <span>{list.length.toLocaleString()} stops</span>
         <Pager page={page} pages={pages} setPage={setPage} />
       </div>
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {list.slice(page * PER, page * PER + PER).map((s) => (
-          <Link key={s.id} href={`/stops/${s.id}`} className="card p-3 hover:border-brand-600">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <div className="font-medium truncate">{s.en}</div>
-                <div className="si text-sm text-slate-600 truncate">{s.si}</div>
-                {s.ta && <div className="ta text-xs text-slate-500 truncate">{s.ta}</div>}
-              </div>
-              <ConfBadge c={s.conf} />
-            </div>
-            <div className="mt-1 text-xs text-slate-500">{s.district || "?"} · {s.type} · {s.nRoutes} route{s.nRoutes === 1 ? "" : "s"} · {s.id}</div>
-          </Link>
-        ))}
+      <div className="card overflow-hidden">
+        <table className="w-full text-[15px] hidden md:table">
+          <thead className="bg-[#eef4fd] border-b border-line"><tr><th className="th">Stop name</th><th className="th">District</th><th className="th">Stop ID</th><th className="th text-right">Routes</th><th className="th">Location accuracy</th></tr></thead>
+          <tbody>
+            {list.slice(page * PER, page * PER + PER).map((st) => (
+              <tr key={st.id} className="group border-t border-line first:border-0 hover:bg-[#f7faff] cursor-pointer" onClick={() => router.push(`/stops/${st.id}`)}>
+                <td className="px-4 py-2.5">
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-tint text-blue"><MapPin size={16} /></span>
+                    <span className="min-w-0"><Link href={`/stops/${st.id}`} className="font-semibold text-blue group-hover:underline">{st.en}</Link><span className="block truncate text-[13px] text-muted">{names(st)}</span></span>
+                  </div>
+                </td>
+                <td className="px-4 py-2.5 text-muted">{st.district || "–"}</td>
+                <td className="px-4 py-2.5 font-mono text-[13px] text-muted">{st.id}</td>
+                <td className="px-4 py-2.5 text-right font-bold tabular-nums">{st.nRoutes}</td>
+                <td className="px-4 py-2.5"><ConfBadge c={st.conf} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <ul className="md:hidden divide-y divide-line">
+          {list.slice(page * PER, page * PER + PER).map((st) => (
+            <li key={st.id}>
+              <Link href={`/stops/${st.id}`} className="flex items-start gap-3 px-4 py-3">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-tint text-blue"><MapPin size={16} /></span>
+                <span className="flex-1 min-w-0">
+                  <span className="flex items-start justify-between gap-2"><span className="font-semibold text-blue">{st.en}</span><ConfBadge c={st.conf} /></span>
+                  <span className="block truncate text-[13px] text-muted">{names(st)}</span>
+                  <span className="mt-0.5 flex justify-between text-[12.5px] text-soft"><span>{st.district}</span><span className="font-mono">{st.id}</span><span className="font-semibold text-ink">{st.nRoutes} routes</span></span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-      <Pager page={page} pages={pages} setPage={setPage} />
-    </div>
+      <div className="flex justify-end"><Pager page={page} pages={pages} setPage={setPage} /></div>
+    </Container>
   );
 }

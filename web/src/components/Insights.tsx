@@ -24,13 +24,13 @@ const KIND_LABEL: Record<string, string> = {
 
 function Bars({ rows, label, value = "n", empty = "Nothing yet." }: { rows: Row[]; label: (r: Row) => React.ReactNode; value?: string; empty?: string }) {
   const max = Math.max(1, ...rows.map((r) => Number(r[value]) || 0));
-  if (!rows.length) return <p className="text-sm text-slate-500">{empty}</p>;
+  if (!rows.length) return <p className="text-sm text-soft">{empty}</p>;
   return (
     <ul className="space-y-1.5">
       {rows.map((r, i) => (
         <li key={i} className="text-sm">
-          <div className="flex justify-between gap-3"><span className="truncate">{label(r)}</span><span className="tabular-nums text-slate-600">{Number(r[value]).toLocaleString()}</span></div>
-          <div className="mt-0.5 h-1.5 rounded bg-slate-100"><div className="h-1.5 rounded bg-brand-600" style={{ width: `${(100 * Number(r[value])) / max}%` }} /></div>
+          <div className="flex justify-between gap-3"><span className="truncate">{label(r)}</span><span className="tabular-nums text-muted">{Number(r[value]).toLocaleString()}</span></div>
+          <div className="mt-0.5 h-1.5 rounded bg-blue-tint"><div className="h-1.5 rounded bg-brand-600" style={{ width: `${(100 * Number(r[value])) / max}%` }} /></div>
         </li>
       ))}
     </ul>
@@ -40,8 +40,8 @@ function Bars({ rows, label, value = "n", empty = "Nothing yet." }: { rows: Row[
 function Card({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
     <section className="card p-4">
-      <h2 className="text-sm font-semibold">{title}</h2>
-      {hint && <p className="text-xs text-slate-500 mb-3">{hint}</p>}
+      <h2 className="text-[15px] font-bold">{title}</h2>
+      {hint && <p className="text-xs text-soft mb-3">{hint}</p>}
       {!hint && <div className="mb-3" />}
       {children}
     </section>
@@ -72,7 +72,7 @@ export default function Insights() {
     return Object.entries(by).map(([day, n]) => ({ day, n }));
   }, [data]);
 
-  if (loading) return <div className="p-8 text-slate-500">Loading…</div>;
+  if (loading) return <div className="p-8 text-soft">Loading…</div>;
   if (!user) return <div className="p-8">Please <Link className="underline" href="/login?next=/admin/insights">log in</Link>.</div>;
   if (user.role !== "admin") return <div className="p-8">This page is for admins.</div>;
   const total = (k: string) => data?.totals.find((t) => t.kind === k)?.n || 0;
@@ -81,11 +81,11 @@ export default function Insights() {
   const maxDay = Math.max(1, ...daily.map((d) => d.n));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-5 space-y-4">
+    <div className="mx-auto max-w-[1280px] px-5 sm:px-8 py-5 space-y-4">
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex-1">
-          <h1 className="text-xl font-semibold">Insights</h1>
-          <p className="text-sm text-slate-600">What people search for and where the site fails them. Anonymous: no names, emails or IP addresses. Page-view and visitor totals are in the Vercel dashboard → Analytics.</p>
+          <h1 className="display text-[34px] sm:text-[40px]">Insights</h1>
+          <p className="text-sm text-muted">What people search for and where the site fails them. Anonymous: no names, emails or IP addresses. Page-view and visitor totals are in the Vercel dashboard → Analytics.</p>
         </div>
         <Link className="btn-ghost text-xs" href="/admin">← Contributions</Link>
         <select className="input w-auto" value={days} onChange={(e) => setDays(Number(e.target.value))}>
@@ -93,13 +93,13 @@ export default function Insights() {
         </select>
       </div>
       {err && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{err}</div>}
-      {!data ? <div className="text-slate-500">Loading…</div> : (
+      {!data ? <div className="text-soft">Loading…</div> : (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-sm">
             {[["Route searches", searches], ["No bus found", searches ? `${Math.round((100 * failed) / searches)}%` : "–"],
               ["Unmatched stop names", total("stop_query_nomatch")], ["Route pages viewed", total("route_view")],
               ["Stop pages viewed", total("stop_view")], ["New contributors", data.funnel.new_users]]
-              .map(([k, v]) => <div key={k as string} className="card p-3"><div className="text-xs text-slate-500">{k}</div><div className="text-lg font-semibold tabular-nums">{typeof v === "number" ? v.toLocaleString() : v}</div></div>)}
+              .map(([k, v]) => <div key={k as string} className="card p-3"><div className="text-xs text-soft">{k}</div><div className="text-lg font-semibold tabular-nums">{typeof v === "number" ? v.toLocaleString() : v}</div></div>)}
           </div>
           {vis && <VisitsSection v={vis} />}
           <Card title="Activity per day" hint="All recorded events (searches, page views, form opens).">
@@ -107,8 +107,8 @@ export default function Insights() {
               <div className="flex h-28 items-end gap-0.5">
                 {daily.map((d) => <div key={d.day} title={`${d.day}: ${d.n}`} className="flex-1 rounded-t bg-brand-600" style={{ height: `${(100 * d.n) / maxDay}%`, minHeight: 2 }} />)}
               </div>
-            ) : <p className="text-sm text-slate-500">Nothing yet.</p>}
-            {daily.length > 0 && <div className="mt-1 flex justify-between text-xs text-slate-500"><span>{daily[0].day}</span><span>{daily[daily.length - 1].day}</span></div>}
+            ) : <p className="text-sm text-soft">Nothing yet.</p>}
+            {daily.length > 0 && <div className="mt-1 flex justify-between text-xs text-soft"><span>{daily[0].day}</span><span>{daily[daily.length - 1].day}</span></div>}
           </Card>
           <div className="grid gap-4 lg:grid-cols-2">
             <Card title="Most searched trips" hint="Check these routes and stops first: the most people depend on them.">
@@ -118,7 +118,7 @@ export default function Insights() {
               <Bars rows={data.noRoute} label={(r) => <Link className="hover:underline" href={`/?from=${r.from}&to=${r.to}`}>{sn(r.from)} → {sn(r.to)}</Link>} empty="None: every search found a bus." />
             </Card>
             <Card title="Stop names that matched nothing" hint="Spellings people actually use, or stops we don't have. Add them as name variants or new stops.">
-              <Bars rows={data.noMatch} label={(r) => <span><span className="font-mono">{String(r.q)}</span> <span className="text-xs text-slate-500">({String(r.field)})</span></span>} />
+              <Bars rows={data.noMatch} label={(r) => <span><span className="font-mono">{String(r.q)}</span> <span className="text-xs text-soft">({String(r.field)})</span></span>} />
             </Card>
             <Card title="Contributions" hint={`Funnel for the period. Median time to a decision: ${data.medianDecisionHours != null ? `${Number(data.medianDecisionHours).toFixed(1)} h` : "–"}.`}>
               <Bars rows={[{ k: "Forms opened", n: data.funnel.opened }, { k: "Sent", n: data.funnel.sent }, { k: "Decided by an admin", n: data.funnel.decided }]} label={(r) => String(r.k)} />
@@ -127,10 +127,10 @@ export default function Insights() {
               <Bars rows={data.routes} label={(r) => <Link className="hover:underline" href={`/routes/${safeId(String(r.id))}`}><span className="font-mono">{String(r.id)}</span> {routeById[String(r.id)] ? `${routeById[String(r.id)].o} – ${routeById[String(r.id)].d}` : ""}</Link>} />
             </Card>
             <Card title="Most viewed stops">
-              <Bars rows={data.stops} label={(r) => <Link className="hover:underline" href={`/stops/${r.id}`}>{sn(r.id)} <span className="text-xs text-slate-500">{String(r.id)}</span></Link>} />
+              <Bars rows={data.stops} label={(r) => <Link className="hover:underline" href={`/stops/${r.id}`}>{sn(r.id)} <span className="text-xs text-soft">{String(r.id)}</span></Link>} />
             </Card>
           </div>
-          <p className="text-xs text-slate-500">Event kinds counted: {data.totals.map((t) => `${KIND_LABEL[t.kind] || t.kind} ${t.n}`).join(" · ") || "none"}. Raw events are kept for about 13 months.</p>
+          <p className="text-xs text-soft">Event kinds counted: {data.totals.map((t) => `${KIND_LABEL[t.kind] || t.kind} ${t.n}`).join(" · ") || "none"}. Raw events are kept for about 13 months.</p>
         </>
       )}
     </div>
@@ -142,11 +142,11 @@ function VisitsSection({ v }: { v: Visits }) {
   const hours = Array.from({ length: 24 }, (_, h) => Number(v.hours.find((x) => Number(x.hour) === h)?.n || 0));
   return (
     <div className="space-y-4">
-      <h2 className="pt-2 text-base font-semibold">Visits <span className="text-xs font-normal text-slate-500">(last {v.days} days; visit details are kept 90 days; your own admin visits are not counted)</span></h2>
+      <h2 className="pt-2 text-base font-semibold">Visits <span className="text-xs font-normal text-soft">(last {v.days} days; visit details are kept 90 days; your own admin visits are not counted)</span></h2>
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm">
         {[["Visits", v.visits.toLocaleString()], ["Visitors (daily unique, summed)", v.visitors.toLocaleString()], ["Pages per visit", v.pagesPerVisit.toFixed(1)],
           ["Left after one step", `${Math.round(v.bounceRate * 100)}%`], ["Median visit length", fmtDur(v.medianSeconds)]]
-          .map(([k, x]) => <div key={k} className="card p-3"><div className="text-xs text-slate-500">{k}</div><div className="text-lg font-semibold tabular-nums">{x}</div></div>)}
+          .map(([k, x]) => <div key={k} className="card p-3"><div className="text-xs text-soft">{k}</div><div className="text-lg font-semibold tabular-nums">{x}</div></div>)}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Common journeys" hint="The first steps of each visit (pages and actions, repeats collapsed).">
@@ -157,8 +157,8 @@ function VisitsSection({ v }: { v: Visits }) {
         </Card>
         <Card title="Where visits come from" hint="search = Google etc., social = Facebook etc., messaging = WhatsApp etc., direct = typed or no referrer.">
           <Bars rows={v.sources} label={(r) => String(r.source)} />
-          {v.refs.length > 0 && <div className="mt-4"><div className="text-xs font-medium text-slate-600 mb-1">Referring sites</div><Bars rows={v.refs} label={(r) => String(r.ref_domain)} /></div>}
-          {v.campaigns.length > 0 && <div className="mt-4"><div className="text-xs font-medium text-slate-600 mb-1">Campaign links (utm)</div><Bars rows={v.campaigns} label={(r) => String(r.campaign)} /></div>}
+          {v.refs.length > 0 && <div className="mt-4"><div className="text-xs font-medium text-muted mb-1">Referring sites</div><Bars rows={v.refs} label={(r) => String(r.ref_domain)} /></div>}
+          {v.campaigns.length > 0 && <div className="mt-4"><div className="text-xs font-medium text-muted mb-1">Campaign links (utm)</div><Bars rows={v.campaigns} label={(r) => String(r.campaign)} /></div>}
         </Card>
         <Card title="Visits by place" hint="City and region from the network (approximate).">
           <Bars rows={v.cities} label={(r) => String(r.place || "unknown")} />
@@ -167,7 +167,7 @@ function VisitsSection({ v }: { v: Visits }) {
           <div className="flex h-28 items-end gap-0.5">
             {hours.map((n, h) => <div key={h} title={`${h}:00 – ${n} visits`} className="flex-1 rounded-t bg-brand-600" style={{ height: `${(100 * n) / maxH}%`, minHeight: 2 }} />)}
           </div>
-          <div className="mt-1 flex justify-between text-xs text-slate-500"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+          <div className="mt-1 flex justify-between text-xs text-soft"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
         </Card>
         <Card title="Devices, systems and browsers">
           <div className="grid gap-4 sm:grid-cols-3">
@@ -184,13 +184,13 @@ function VisitsSection({ v }: { v: Visits }) {
         </Card>
       </div>
       <Card title="Recent visits" hint="One row per visit. No IP addresses or accounts are stored.">
-        {v.recent.length === 0 ? <p className="text-sm text-slate-500">Nothing yet.</p> : (
+        {v.recent.length === 0 ? <p className="text-sm text-soft">Nothing yet.</p> : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="text-left text-slate-500"><tr><th className="py-1 pr-3">Time</th><th className="pr-3">From</th><th className="pr-3">Place</th><th className="pr-3">Device</th><th className="pr-3">Length</th><th>Journey</th></tr></thead>
+              <thead className="text-left text-soft"><tr><th className="py-1 pr-3">Time</th><th className="pr-3">From</th><th className="pr-3">Place</th><th className="pr-3">Device</th><th className="pr-3">Length</th><th>Journey</th></tr></thead>
               <tbody>
                 {v.recent.map((r, i) => (
-                  <tr key={i} className="border-t border-slate-100 align-top">
+                  <tr key={i} className="border-t border-line align-top">
                     <td className="py-1.5 pr-3 whitespace-nowrap">{new Date(r.at).toLocaleString()}</td>
                     <td className="pr-3 whitespace-nowrap">{r.source}{r.ref ? ` (${r.ref})` : ""}</td>
                     <td className="pr-3">{r.place || "–"}</td>

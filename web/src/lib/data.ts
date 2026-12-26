@@ -73,7 +73,7 @@ export function hav(a: [number, number], b: [number, number]): number {
 export const CONF_LABEL: Record<Stop["conf"], string> = {
   h: "precise", m: "approximate", l: "estimated", e: "unknown",
 };
-export const CONF_COLOR: Record<Stop["conf"], string> = { h: "#059669", m: "#d97706", l: "#7c3aed", e: "#6b7280" };
+export const CONF_COLOR: Record<Stop["conf"], string> = { h: "#059669", m: "#d97706", l: "#7c3aed", e: "#94a3b8" };
 export const METHOD_LABEL: Record<string, string> = {
   google_bus_stop: "Google bus-stop pin", google_place: "Google Maps place", google_geocode: "Google geocode",
   osm_bus_stop: "OpenStreetMap bus stop", osm_bus_station: "OpenStreetMap bus station", osm_feature: "OpenStreetMap junction/bridge",

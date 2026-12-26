@@ -1,0 +1,6 @@
+// One place for the icon set (Lucide), so pages stay consistent.
+export {
+  Bus, Route, MapPin, ArrowRight, ArrowUpDown, Crosshair, Map as MapIcon, Search, ChevronRight, ChevronDown, Flag,
+  Check, LogIn, LogOut, User, Shield, BarChart3, Menu, X, Plus, Minus, LocateFixed, CircleDot, Calendar, ExternalLink,
+  Info, Lock, MessageSquarePlus,
+} from "lucide-react";

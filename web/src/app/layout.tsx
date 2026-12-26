@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import "leaflet/dist/leaflet.css";
+import { Inter } from "next/font/google";
+import Link from "next/link";
+import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import { Suspense } from "react";
 import Nav from "@/components/Nav";
 import { Analytics } from "@vercel/analytics/next";
 import PageTracker from "@/components/PageTracker";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Pathfinder LK: find your bus in Sri Lanka", template: "%s · Pathfinder LK" },
@@ -13,23 +17,25 @@ export const metadata: Metadata = {
   applicationName: "Pathfinder LK",
   openGraph: { title: "Pathfinder LK", description: "Every NTC bus route, stop and fare in Sri Lanka, with a route finder.", images: ["/logo-512.png"], siteName: "Pathfinder LK" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#020932" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#10294f" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
-        <Suspense fallback={<header className="h-14 bg-brand-900" />}>
+    <html lang="en" className={`${inter.variable} h-full`}>
+      <body className="min-h-full flex flex-col bg-paper text-ink">
+        <Suspense fallback={<header className="h-[72px] bg-navy" />}>
           <Nav />
         </Suspense>
         <main className="flex-1 w-full">{children}</main>
-        <footer className="border-t border-slate-200 bg-white text-xs text-slate-500">
-          <div className="mx-auto max-w-6xl px-4 py-4 flex flex-wrap gap-x-6 gap-y-1">
-            <span className="font-medium text-slate-700">Pathfinder LK</span>
-            <span>Data: NTC fare tables, OpenStreetMap contributors (ODbL), Google Maps (stop positions).</span>
-            <a className="underline" href="https://github.com/kavindadimuthu/sri-lanka-bus-network">Dataset on GitHub</a>
-            <a className="underline" href="/about">About &amp; how corrections work</a>
-            <a className="underline" href="/privacy">Privacy</a>
+        <footer className="mx-auto w-full max-w-[1280px] px-5 sm:px-8">
+          <div className="border-t border-line py-5 text-[13px] text-muted flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <span>Pathfinder LK <span className="text-soft">/</span> Sri Lanka bus routes &amp; stops</span>
+            <span className="text-soft">Data: NTC fare tables · © OpenStreetMap contributors · Google Maps</span>
+            <span className="flex gap-4">
+              <Link className="hover:text-blue" href="/about">About</Link>
+              <Link className="hover:text-blue" href="/privacy">Privacy</Link>
+              <a className="hover:text-blue" href="https://github.com/kavindadimuthu/sri-lanka-bus-network">Dataset</a>
+            </span>
           </div>
         </footer>
         <Suspense fallback={null}>

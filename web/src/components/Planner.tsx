@@ -4,13 +4,15 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import Map, { type MapLine, type MapPoint } from "@/components/Map";
 import StopPicker from "@/components/StopPicker";
+import { ArrowRight, ArrowUpDown, Calendar, ChevronRight, CircleDot, Crosshair, MapIcon, MapPin, Route as RouteIcon } from "@/components/icons";
+import { Container } from "@/components/ui";
 import { track } from "@/lib/track";
 import {
   decodePolyline, findTrips, hav, metaP, overviewP, routesP, safeId, seqP, shapeP, stopsP,
-  type Leg, type Meta, type Route, type Seq, type Stop, type Trip,
+  type Meta, type Route, type Seq, type Stop, type Trip,
 } from "@/lib/data";
 
-const LEG_COLORS = ["#1e3a8a", "#ea580c"];
+const LEG_COLORS = ["#1b55b2", "#ea580c"];
 
 function sliceShape(shape: [number, number][], a: Stop, b: Stop): [number, number][] {
   const near = (s: Stop) => {
@@ -48,6 +50,10 @@ export default function Planner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- load once; the URL is only read at start
   }, []);
   const routeById = useMemo(() => Object.fromEntries(routes.map((r) => [r.id, r])), [routes]);
+  const example = useMemo(() => {
+    const a = stops.find((s) => s.id === "LK01870"), b = stops.filter((s) => s.en === "Kegalle").sort((x, y) => y.nRoutes - x.nRoutes)[0];
+    return a && b ? [a, b] as const : null;
+  }, [stops]);
 
 
   const res = useMemo(() => (from && to && seq && meta ? findTrips(stops, seq, meta, from, to) : null), [from, to, seq, meta, stops]);
@@ -91,91 +97,103 @@ export default function Planner() {
       for (const s of [a, b]) points.push({ id: s.id + k, lat: s.lat, lon: s.lon, color: LEG_COLORS[k], radius: 8, ring: true, label: s.en });
     });
   } else if (overview) {
-    for (const [id, p] of Object.entries(overview)) lines.push({ id, coords: decodePolyline(p), color: "#1e3a8a", weight: 1.5, opacity: 0.35 });
+    for (const [id, p] of Object.entries(overview)) lines.push({ id, coords: decodePolyline(p), color: "#1b55b2", weight: 1.6, opacity: 0.55 });
     for (const s of [from, to]) if (s) points.push({ id: s.id, lat: s.lat, lon: s.lon, radius: 8, ring: true, label: s.en });
   }
   const fitKey = sel ? sel.legs.map((l) => `${l.route}:${l.from}:${l.to}`).join("|") + (sel.legs.every((l) => shapes[l.route]) ? "+" : "") : "all";
 
+  const trip = sel ? `${stops[sel.legs[0].from]?.en} → ${stops[sel.legs[sel.legs.length - 1].to]?.en}` : null;
   return (
-    <div className="mx-auto max-w-6xl px-4 py-5 grid gap-5 lg:grid-cols-[400px_1fr]">
-      <section className="space-y-4">
-        <div className="card p-4 space-y-3">
-          <h1 className="text-lg font-semibold">Find a bus between two places</h1>
-          <p className="text-xs text-slate-500">
-            {meta ? `${meta.n_routes} NTC inter-provincial routes · ${meta.n_stops.toLocaleString()} stops · fares from ${meta.fare_date}` : "Loading the network…"}
-          </p>
-          <StopPicker label="From" stops={stops} value={from} onChange={setFrom} placeholder="e.g. Colombo, Kandy, Matara" />
-          <div className="flex gap-2">
-            <button className="btn-ghost text-xs" onClick={nearestToMe} disabled={!stops.length || locating}>{locating ? "Locating…" : "📍 Nearest stop to me"}</button>
-            <button className="btn-ghost text-xs" onClick={() => { setFrom(to); setTo(from); }}>⇅ Swap</button>
+    <>
+      <Container className="pt-8 lg:pt-12 pb-6 grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)]">
+        <section className="min-w-0">
+          <h1 className="display text-[54px] sm:text-[72px] lg:text-[82px]">Find your<br /><span className="text-blue">journey path</span></h1>
+          <p className="mt-5 text-[17px] leading-7 text-muted">Plan a bus journey across Sri Lanka.<br className="hidden sm:block" /> Find routes, stops, and fares along the way.</p>
+          <div className="card mt-7 p-5">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-[21px] font-bold tracking-[-0.03em]">Plan your trip</h2>
+              <button className="btn-link" onClick={nearestToMe} disabled={!stops.length || locating}><Crosshair size={15} />{locating ? "Locating…" : "Nearest stop"}</button>
+            </div>
+            <div className="relative space-y-2">
+              <StopPicker boxed label="From" icon={<CircleDot size={18} />} stops={stops} value={from} onChange={setFrom} placeholder="Starting town or stop" />
+              <button aria-label="Swap from and to" onClick={() => { setFrom(to); setTo(from); }}
+                className="absolute right-4 top-1/2 z-10 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-xl border border-line bg-white text-ink shadow-sm hover:bg-blue-tint"><ArrowUpDown size={16} /></button>
+              <StopPicker boxed label="To" icon={<MapPin size={18} />} stops={stops} value={to} onChange={setTo} placeholder="Destination town or stop" />
+            </div>
+            <button className="btn-primary mt-3 w-full justify-between py-3 text-[15px]" disabled={!from || !to}
+              onClick={() => document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+              {from && to && res ? `${res.direct.length + res.transfer.length ? `${res.direct.length} direct, ${res.transfer.length} with a change` : "No bus found"}` : "Find a path"}<ArrowRight size={17} />
+            </button>
+            {example && !from && !to && (
+              <p className="mt-3 text-[13px] text-muted">Try <button className="font-semibold text-blue underline underline-offset-2" onClick={() => { setFrom(example[0]); setTo(example[1]); }}>Colombo → Kegalle</button></p>
+            )}
           </div>
-          <StopPicker label="To" stops={stops} value={to} onChange={setTo} placeholder="Destination town or stop" />
+          <div className="mt-5 flex gap-6">
+            <Link href="/routes" className="btn-link"><RouteIcon size={16} />Browse routes<ChevronRight size={15} /></Link>
+            <Link href="/stops" className="btn-link"><MapPin size={16} />Browse stops<ChevronRight size={15} /></Link>
+          </div>
+          {res && meta && <div id="results" className="mt-6 scroll-mt-24"><Results res={res} sel={sel} setSel={setSel} stops={stops} routeById={routeById} /></div>}
+        </section>
+        <section className="min-w-0 lg:sticky lg:top-[88px] h-fit">
+          <Map lines={lines} points={points} fitKey={fitKey} className="h-[56vh] min-h-[380px] lg:h-[calc(100vh-120px)] lg:max-h-[640px]"
+            panel={sel ? { title: trip || "Your trip", sub: sel.legs.map((l) => `Route ${l.route}`).join(" + "), icon: <RouteIcon size={15} /> } : { title: "Explore Sri Lanka", sub: "Inter-provincial bus routes", icon: <MapIcon size={15} /> }}
+            legend={<span className="flex items-center gap-2 font-semibold"><span className="h-[3px] w-6 rounded bg-blue" />{sel ? "Your bus" : "Bus routes"}{sel && sel.legs.length > 1 && <><span className="ml-2 h-[3px] w-6 rounded bg-orange-600" />Second bus</>}</span>} />
+        </section>
+      </Container>
+      <Container className="pb-8">
+        <div className="card grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-line bg-[#eef4fd]">
+          {[[<RouteIcon key="r" size={18} />, meta ? meta.n_routes.toLocaleString() : "…", "Inter-provincial routes"],
+            [<MapPin key="s" size={18} />, meta ? meta.n_stops.toLocaleString() : "…", "Bus stops"],
+            [<Calendar key="c" size={18} />, meta ? new Date(meta.fare_date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "…", "NTC fare table in use"]]
+            .map(([icon, v, k], i) => (
+              <div key={i} className="flex items-center gap-4 px-5 py-4">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-tint text-blue">{icon}</span>
+                <span><span className="block text-[24px] font-extrabold tracking-[-0.03em] leading-tight">{v}</span><span className="text-[13px] text-muted">{k}</span></span>
+              </div>
+            ))}
         </div>
-        {res && meta && (
-          <Results res={res} sel={sel} setSel={setSel} stops={stops} routeById={routeById} />
-        )}
-        {!res && (
-          <div className="card p-4 text-sm text-slate-600 space-y-2">
-            <p>Type a town or stop name in English, සිංහල or தமிழ். The finder lists direct buses first, then trips with one change.</p>
-            <p>Fares follow the NTC normal fare scale for the number of fare stages travelled.</p>
-            <p className="flex gap-3"><Link className="underline" href="/routes">Browse all routes</Link><Link className="underline" href="/stops">Browse all stops</Link></p>
-          </div>
-        )}
-      </section>
-      <section className="lg:sticky lg:top-20 h-fit">
-        <Map lines={lines} points={points} fitKey={fitKey} className="h-[60vh] lg:h-[calc(100vh-7rem)]" />
-      </section>
-    </div>
+      </Container>
+    </>
   );
-}
-
-function legText(l: Leg, stops: Stop[]) {
-  return `${stops[l.from].en} → ${stops[l.to].en}`;
 }
 
 function Results({ res, sel, setSel, stops, routeById }: {
   res: { direct: Trip[]; transfer: Trip[] }; sel: Trip | null; setSel: (t: Trip) => void; stops: Stop[]; routeById: Record<string, Route>;
 }) {
   if (!res.direct.length && !res.transfer.length)
-    return <div className="card p-4 text-sm">No route found with at most one change. Try a nearby bigger town.</div>;
+    return <div className="card p-5 text-[15px]">No route found with at most one change. Try a nearby bigger town.</div>;
   const item = (t: Trip, i: number) => {
     const on = sel === t;
     return (
       <li key={i}>
-        <button onClick={() => setSel(t)} className={`w-full text-left p-3 rounded-lg border ${on ? "border-brand-600 bg-brand-50" : "border-slate-200 bg-white hover:bg-slate-50"}`}>
+        <div role="button" tabIndex={0} onClick={() => setSel(t)} onKeyDown={(e) => e.key === "Enter" && setSel(t)}
+          className={`card cursor-pointer p-4 transition ${on ? "border-blue ring-4 ring-blue-light/50" : "hover:border-blue/40"}`}>
           {t.legs.map((l, k) => {
             const r = routeById[l.route];
             return (
-              <div key={k} className={k ? "mt-2 pt-2 border-t border-dashed border-slate-300" : ""}>
-                <div className="flex items-center gap-2">
-                  <span className="rounded px-1.5 py-0.5 text-xs font-semibold text-white" style={{ background: LEG_COLORS[k] }}>{l.route}</span>
-                  <span className="text-sm font-medium truncate">{r ? `${r.o} – ${r.d}` : ""}</span>
+              <div key={k} className={k ? "mt-3 pt-3 border-t border-dashed border-line" : ""}>
+                <div className="flex items-center gap-2.5">
+                  <span className="rounded-md px-2 py-0.5 font-mono text-[12.5px] font-bold text-white" style={{ background: LEG_COLORS[k] }}>{l.route}</span>
+                  <span className="flex-1 truncate font-semibold">{r ? `${r.o} – ${r.d}` : ""}</span>
+                  {l.fare != null && <span className="font-bold tabular-nums">Rs. {l.fare.toFixed(0)}</span>}
                 </div>
-                <div className="text-xs text-slate-600 mt-1">{legText(l, stops)} · {l.stages} stage{l.stages === 1 ? "" : "s"}{l.fare != null ? ` · Rs. ${l.fare.toFixed(0)}` : ""}</div>
-                <Link href={`/routes/${safeId(l.route)}`} onClick={(e) => e.stopPropagation()} className="text-xs text-brand-700 underline">Route details</Link>
+                <div className="mt-1.5 flex items-center justify-between gap-3 text-[13px] text-muted">
+                  <span className="truncate">{stops[l.from].en} → {stops[l.to].en} · {l.stages} stage{l.stages === 1 ? "" : "s"}</span>
+                  <Link href={`/routes/${safeId(l.route)}`} onClick={(e) => e.stopPropagation()} className="btn-link text-[13px] shrink-0">Route<ChevronRight size={14} /></Link>
+                </div>
               </div>
             );
           })}
-          {t.legs.length > 1 && <div className="mt-2 text-xs text-slate-700">Total ≈ Rs. {t.fare?.toFixed(0)} · change at <b>{stops[t.transfer!].en}</b></div>}
-        </button>
+          {t.legs.length > 1 && <div className="mt-3 rounded-lg bg-paper px-3 py-2 text-[13px]">Change at <b>{stops[t.transfer!].en}</b> · total about <b>Rs. {t.fare?.toFixed(0)}</b></div>}
+        </div>
       </li>
     );
   };
   return (
-    <div className="space-y-4">
-      {res.direct.length > 0 && (
-        <div>
-          <h2 className="text-sm font-semibold mb-2">Direct buses ({res.direct.length})</h2>
-          <ul className="space-y-2">{res.direct.map(item)}</ul>
-        </div>
-      )}
-      {res.transfer.length > 0 && (
-        <div>
-          <h2 className="text-sm font-semibold mb-2">With one change</h2>
-          <ul className="space-y-2">{res.transfer.map(item)}</ul>
-        </div>
-      )}
-      <p className="text-xs text-slate-500">Fares are estimates from the NTC normal fare scale. Check with the conductor; timetables are not included.</p>
+    <div className="space-y-5">
+      {res.direct.length > 0 && <div><h2 className="mb-2.5 text-[15px] font-bold">Direct buses <span className="font-normal text-muted">({res.direct.length})</span></h2><ul className="space-y-2.5">{res.direct.map(item)}</ul></div>}
+      {res.transfer.length > 0 && <div><h2 className="mb-2.5 text-[15px] font-bold">With one change</h2><ul className="space-y-2.5">{res.transfer.map(item)}</ul></div>}
+      <p className="text-[12.5px] text-soft">Fares are estimates from the NTC normal fare scale. Check with the conductor; timetables are not included.</p>
     </div>
   );
 }
