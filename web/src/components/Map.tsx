@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type * as ML from "maplibre-gl";
 import { LocateFixed, Minus, Plus } from "@/components/icons";
+import { getSettings, reducedMotion, updateSettings } from "@/lib/settings";
 
 export type MapLine = { id: string; coords: [number, number][]; color?: string; weight?: number; opacity?: number; tooltip?: string; onClick?: () => void };
 export type MapPoint = { id: string; lat: number; lon: number; color?: string; radius?: number; label?: string; onClick?: () => void; ring?: boolean };
@@ -25,7 +26,7 @@ const SL_BOUNDS: [[number, number], [number, number]] = [[79.5, 5.85], [81.95, 9
 const BLUE = "#1b55b2";
 
 function readMode(): Mode {
-  try { return (localStorage.getItem("pf_map_style") as Mode) || "color"; } catch { return "color"; }
+  return getSettings().mapStyle;
 }
 
 export default function Map({ lines = [], points = [], fitKey, fitTo, pick, onPick, className = "h-96", panel, legend }: Props) {
@@ -141,7 +142,7 @@ export default function Map({ lines = [], points = [], fitKey, fitTo, pick, onPi
         else {
           const b = new L.LngLatBounds([pts[0][1], pts[0][0]], [pts[0][1], pts[0][0]]);
           pts.forEach(([a, c]) => b.extend([c, a]));
-          mp.fitBounds(b, { padding: 44, maxZoom: 15, duration: 600 });
+          mp.fitBounds(b, { padding: 44, maxZoom: 15, duration: reducedMotion() ? 0 : 600 });
         }
       }
     }
@@ -155,7 +156,7 @@ export default function Map({ lines = [], points = [], fitKey, fitTo, pick, onPi
   function switchMode(m: Mode) {
     if (m === mode) return;
     setMode(m);
-    try { localStorage.setItem("pf_map_style", m); } catch { /* private mode */ }
+    updateSettings({ mapStyle: m });
     ready.current = false;
     map.current?.setStyle(STYLES[m]);
   }
@@ -168,7 +169,7 @@ export default function Map({ lines = [], points = [], fitKey, fitTo, pick, onPi
       dot.className = "h-4 w-4 rounded-full border-[3px] border-white bg-blue shadow-[0_0_0_6px_rgba(27,85,178,0.25)]";
       meMarker.current?.remove();
       meMarker.current = new lib.current!.Marker({ element: dot }).setLngLat(ll).addTo(map.current!);
-      map.current!.flyTo({ center: ll, zoom: 14 });
+      map.current!.flyTo({ center: ll, zoom: 14, duration: reducedMotion() ? 0 : undefined });
     }, () => {}, { enableHighAccuracy: true, timeout: 10000 });
   }
 
@@ -179,11 +180,11 @@ export default function Map({ lines = [], points = [], fitKey, fitTo, pick, onPi
       {panel && (
         <div className="absolute left-3 top-3 z-10 flex items-center gap-2.5 rounded-xl border border-line bg-white/95 px-3 py-2 shadow-sm">
           {panel.icon && <span className="grid h-7 w-7 place-items-center rounded-lg bg-blue-tint text-blue">{panel.icon}</span>}
-          <span><span className="block text-[13px] font-bold leading-tight">{panel.title}</span>{panel.sub && <span className="block text-[11.5px] text-muted">{panel.sub}</span>}</span>
+          <span><span className="block text-[0.8125rem] font-bold leading-tight">{panel.title}</span>{panel.sub && <span className="block text-[0.7188rem] text-muted">{panel.sub}</span>}</span>
         </div>
       )}
       <div className="absolute right-3 top-3 z-10 flex flex-col items-end gap-2">
-        <div className="flex rounded-xl border border-line bg-white p-1 text-[12.5px] font-semibold shadow-sm">
+        <div className="flex rounded-xl border border-line bg-white p-1 text-[0.7812rem] font-semibold shadow-sm">
           {(["color", "bw"] as Mode[]).map((m) => (
             <button key={m} onClick={() => switchMode(m)} className={`rounded-lg px-2.5 py-1 ${mode === m ? "bg-blue-tint text-ink" : "text-muted hover:text-ink"}`}>{m === "color" ? "Color" : "B&W"}</button>
           ))}
@@ -192,7 +193,7 @@ export default function Map({ lines = [], points = [], fitKey, fitTo, pick, onPi
         <button className={ctl} aria-label="Zoom out" onClick={() => map.current?.zoomOut()}><Minus size={17} /></button>
         <button className={ctl} aria-label="Show my location" onClick={locate}><LocateFixed size={17} /></button>
       </div>
-      {legend && <div className="absolute bottom-3 left-3 z-10 rounded-xl border border-line bg-white/95 px-3 py-2 text-[12.5px] shadow-sm">{legend}</div>}
+      {legend && <div className="absolute bottom-3 left-3 z-10 rounded-xl border border-line bg-white/95 px-3 py-2 text-[0.7812rem] shadow-sm">{legend}</div>}
     </div>
   );
 }

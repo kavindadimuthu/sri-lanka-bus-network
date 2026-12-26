@@ -43,13 +43,26 @@ body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoo
 @utility btn-primary { @apply btn bg-blue text-white hover:bg-blue-hover; }
 @utility btn-ghost { @apply btn border border-line bg-white text-ink hover:border-blue/40 hover:bg-blue-tint/50; }
 @utility btn-link { @apply inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:text-blue-hover; }
-@utility input { @apply w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-[15px] text-ink placeholder:text-soft outline-none transition focus:border-blue focus:bg-white focus:ring-4 focus:ring-blue-light/60; }
+@utility input { @apply w-full rounded-xl border border-line bg-field px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-soft outline-none transition focus:border-blue focus:bg-white focus:ring-4 focus:ring-blue-light/60; }
 @utility chip { @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium; }
 @utility label { @apply block text-xs font-semibold text-ink mb-1.5; }
-@utility route-chip { @apply inline-flex items-center rounded-md bg-blue-tint px-2 py-0.5 font-mono text-[12.5px] font-semibold text-blue whitespace-nowrap; }
-@utility th { @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted; }
+@utility route-chip { @apply inline-flex items-center rounded-md bg-blue-tint px-2 py-0.5 font-mono text-[0.7812rem] font-semibold text-blue whitespace-nowrap; }
+@utility th { @apply px-4 py-3 text-left text-[0.6875rem] font-semibold uppercase tracking-wider text-muted; }
 
 /* MapLibre controls in the prototype style */
 .maplibregl-ctrl-attrib { font-size: 11px; }
 .maplibregl-popup-content { border-radius: 10px; padding: 6px 10px; font: 600 12px/1.3 var(--font-sans); color: var(--color-ink); box-shadow: 0 4px 14px #10264726; }
 .maplibregl-popup-tip { display: none; }
+
+/* personal settings (see src/lib/settings.ts): text size scales everything sized in rem */
+html[data-text="sm"] { font-size: 93.75%; }
+html[data-text="lg"] { font-size: 112.5%; }
+html[data-text="xl"] { font-size: 125%; }
+html[data-density="compact"] td { padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; }
+html[data-density="compact"] .dens { padding-top: 0.4rem !important; padding-bottom: 0.4rem !important; }
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
+  scroll-behavior: auto !important; transition: none !important; animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion="system"] * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}

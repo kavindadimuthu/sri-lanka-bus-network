@@ -10,7 +10,7 @@ export default function Privacy() {
   return (
     <Container className="py-6 space-y-4">
       <PageBanner title="Privacy" subtitle="What Pathfinder LK records, why, and for how long. Last updated 26 December 2026." />
-      <article className="card max-w-4xl p-6 sm:p-8 space-y-4 text-[15px] leading-7 text-muted [&_h2]:text-[20px] [&_h2]:font-bold [&_h2]:tracking-[-0.03em] [&_h2]:text-ink [&_h2]:pt-3 [&_h2]:border-t [&_h2]:border-line [&_h2:first-of-type]:border-0 [&_h2:first-of-type]:pt-0 [&_b]:text-ink [&_a]:font-semibold [&_a]:text-blue">
+      <article className="card max-w-4xl p-6 sm:p-8 space-y-4 text-[0.9375rem] leading-7 text-muted [&_h2]:text-[1.25rem] [&_h2]:font-bold [&_h2]:tracking-[-0.03em] [&_h2]:text-ink [&_h2]:pt-3 [&_h2]:border-t [&_h2]:border-line [&_h2:first-of-type]:border-0 [&_h2:first-of-type]:pt-0 [&_b]:text-ink [&_a]:font-semibold [&_a]:text-blue">
       <p>Pathfinder LK is a community project. It collects only what it needs to run the site and improve the bus data.</p>
 
       <h2 className="text-lg font-semibold">If you only browse</h2>

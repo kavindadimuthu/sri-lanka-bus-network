@@ -14,14 +14,14 @@ const CONF: Record<Stop["conf"], { label: string; cls: string; dot: string }> = 
 export function ConfBadge({ c }: { c: Stop["conf"] }) {
   const x = CONF[c];
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11.5px] font-semibold ${x.cls}`} title="How precisely this stop's position is known">
+    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[0.7188rem] font-semibold ${x.cls}`} title="How precisely this stop's position is known">
       <span className={`h-1.5 w-1.5 rounded-full ${x.dot}`} />{x.label}
     </span>
   );
 }
 
 export function RouteChip({ id, dark = false }: { id: string; dark?: boolean }) {
-  return <span className={dark ? "inline-flex rounded-md bg-navy px-2 py-1 font-mono text-[13px] font-bold text-white" : "route-chip"}>{id}</span>;
+  return <span className={dark ? "inline-flex rounded-md bg-navy px-2 py-1 font-mono text-[0.8125rem] font-bold text-white" : "route-chip"}>{id}</span>;
 }
 
 /** Network line art used behind page banners. */
@@ -48,14 +48,14 @@ export function PageBanner({ title, subtitle, stat, children }: {
       <NetworkArt />
       <div className="relative flex flex-wrap items-center gap-4">
         <div className="flex-1 min-w-[14rem]">
-          <h1 className="text-[34px] sm:text-[44px] font-extrabold tracking-[-0.055em] leading-none">{title}</h1>
-          {subtitle && <p className="mt-2 text-[15px] text-[#dbe8ff]">{subtitle}</p>}
+          <h1 className="text-[2.125rem] sm:text-[2.75rem] font-extrabold tracking-[-0.055em] leading-none">{title}</h1>
+          {subtitle && <p className="mt-2 text-[0.9375rem] text-[#dbe8ff]">{subtitle}</p>}
           {children}
         </div>
         {stat && (
           <div className="flex items-center gap-3 rounded-2xl bg-white px-4 py-2.5 text-ink shadow-sm">
             {stat.icon && <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-tint text-blue">{stat.icon}</span>}
-            <span><span className="block text-[22px] font-extrabold tracking-tight leading-none">{stat.value}</span><span className="text-[11.5px] text-muted">{stat.label}</span></span>
+            <span><span className="block text-[1.375rem] font-extrabold tracking-tight leading-none">{stat.value}</span><span className="text-[0.7188rem] text-muted">{stat.label}</span></span>
           </div>
         )}
       </div>
@@ -68,8 +68,8 @@ export function StatStrip({ items }: { items: [string, ReactNode][] }) {
     <div className="card grid grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(0,1fr))] divide-line sm:divide-x">
       {items.map(([k, v]) => (
         <div key={k} className="px-4 py-3">
-          <div className="text-[12.5px] text-muted">{k}</div>
-          <div className="text-[22px] font-extrabold tracking-[-0.03em]">{v}</div>
+          <div className="text-[0.7812rem] text-muted">{k}</div>
+          <div className="text-[1.375rem] font-extrabold tracking-[-0.03em]">{v}</div>
         </div>
       ))}
     </div>
@@ -79,7 +79,7 @@ export function StatStrip({ items }: { items: [string, ReactNode][] }) {
 export function Breadcrumb({ items }: { items: [string, string | null][] }) {
   return (
     <div className="border-b border-line bg-[#f7f9fd]">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 py-2.5 text-[13px] text-muted flex items-center gap-1.5">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 py-2.5 text-[0.8125rem] text-muted flex items-center gap-1.5">
         {items.map(([t, h], i) => (
           <span key={i} className="flex items-center gap-1.5">
             {i > 0 && <span className="text-soft">/</span>}
@@ -94,7 +94,7 @@ export function Breadcrumb({ items }: { items: [string, string | null][] }) {
 export function CardHeader({ title, sub, right }: { title: string; sub?: ReactNode; right?: ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-3">
-      <div><h2 className="text-[19px] font-bold tracking-[-0.03em]">{title}</h2>{sub && <p className="text-[13px] text-muted">{sub}</p>}</div>
+      <div><h2 className="text-[1.1875rem] font-bold tracking-[-0.03em]">{title}</h2>{sub && <p className="text-[0.8125rem] text-muted">{sub}</p>}</div>
       {right}
     </div>
   );

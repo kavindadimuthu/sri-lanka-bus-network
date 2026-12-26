@@ -7,6 +7,9 @@ import Community from "@/components/Community";
 import { Breadcrumb, CardHeader, ConfBadge, Container, Loading, RouteChip, RowArrow, SearchInput } from "@/components/ui";
 import { Check, Crosshair, ExternalLink, MapPin } from "@/components/icons";
 import { track } from "@/lib/track";
+import { useSettings } from "@/lib/settings";
+import { stopNames } from "@/lib/names";
+import { SaveButton, ShareButton } from "@/components/SaveShare";
 import { METHOD_LABEL, hav, norm as normQ, routesP, safeId, seqP, stopsP, type Route, type Seq, type Stop } from "@/lib/data";
 
 export default function StopDetail() {
@@ -16,6 +19,7 @@ export default function StopDetail() {
   const [routes, setRoutes] = useState<Route[]>([]);
   const [seq, setSeq] = useState<Seq | null>(null);
   const [filter, setFilter] = useState("");
+  const cfg = useSettings();
   useEffect(() => { Promise.all([stopsP(), routesP(), seqP()]).then(([s, r, q]) => { setStops(s); setRoutes(r); setSeq(q); }); }, []);
   const stop = useMemo(() => stops.find((s) => s.id === id), [stops, id]);
   useEffect(() => {
@@ -38,7 +42,7 @@ export default function StopDetail() {
   if (!stops.length) return <Loading />;
   if (!stop) return <Container className="py-10">Stop {id} not found. <Link className="btn-link" href="/stops">All stops</Link></Container>;
   const points: MapPoint[] = [
-    ...near.map(({ s }) => ({ id: s.id, lat: s.lat, lon: s.lon, color: "#94a3b8", radius: 5, label: s.en, onClick: () => router.push(`/stops/${s.id}`) })),
+    ...(cfg.showNearby ? near : []).map(({ s }) => ({ id: s.id, lat: s.lat, lon: s.lon, color: "#94a3b8", radius: 5, label: s.en, onClick: () => router.push(`/stops/${s.id}`) })),
     { id: stop.id, lat: stop.lat, lon: stop.lon, color: "#1b55b2", radius: 10, ring: true, label: stop.en },
   ];
   const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1).replace(/_/g, " ");
@@ -51,15 +55,19 @@ export default function StopDetail() {
         <div className="flex flex-wrap items-start gap-4">
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="display text-[38px] sm:text-[52px]">{stop.en}</h1>
+              <h1 className={`display text-[2.375rem] sm:text-[3.25rem] ${stopNames(stop, cfg).primary.cls}`}>{stopNames(stop, cfg).primary.text}</h1>
               <RouteChip id={stop.id} dark />
-              <ConfBadge c={stop.conf} />
+              {cfg.showAccuracy && <ConfBadge c={stop.conf} />}
             </div>
-            <p className="mt-2 text-[16px] text-muted">
-              <span className="si">{stop.si}</span>{stop.ta && <> · <span className="ta">{stop.ta}</span></>} · {cap(stop.type)} in {stop.district}{stop.province ? `, ${stop.province}` : ""}
+            <p className="mt-2 text-[1rem] text-muted">
+              {stopNames(stop, cfg).others.map((o, i) => <span key={i} className={o.cls}>{o.text} · </span>)}{cap(stop.type)} in {stop.district}{stop.province ? `, ${stop.province}` : ""}
             </p>
           </div>
-          <Link className="btn-ghost" href={`/contribute?type=stop&id=${stop.id}`}><Check size={16} />Confirm or correct stop</Link>
+          <div className="flex flex-wrap gap-2">
+            <SaveButton item={{ kind: "stop", id: stop.id, label: stop.en, sub: `${stop.district} · ${stop.id}` }} />
+            <ShareButton title={`Bus stop ${stop.en} (${stop.id})`} path={`/stops/${stop.id}`} />
+            <Link className="btn-ghost" href={`/contribute?type=stop&id=${stop.id}`}><Check size={16} />Confirm or correct stop</Link>
+          </div>
         </div>
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_480px]">
           <div className="space-y-3 min-w-0">
@@ -68,34 +76,34 @@ export default function StopDetail() {
             <div className="card flex flex-wrap items-center gap-3 p-3">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-tint text-blue"><Crosshair size={16} /></span>
               <span className="flex-1 min-w-0">
-                <span className="block font-mono text-[14px] font-semibold">{stop.lat.toFixed(5)}, {stop.lon.toFixed(5)}</span>
-                <span className="block text-[13px] text-muted">Position source: {METHOD_LABEL[stop.method] || stop.method}</span>
+                <span className="block font-mono text-[0.875rem] font-semibold">{stop.lat.toFixed(5)}, {stop.lon.toFixed(5)}</span>
+                <span className="block text-[0.8125rem] text-muted">Position source: {METHOD_LABEL[stop.method] || stop.method}</span>
               </span>
-              <a className="btn-ghost px-3 py-2 text-[13.5px]" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/?mlat=${stop.lat}&mlon=${stop.lon}#map=17/${stop.lat}/${stop.lon}`}>OpenStreetMap<ExternalLink size={14} /></a>
-              <a className="btn-ghost px-3 py-2 text-[13.5px]" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lon}`}>Google Maps<ExternalLink size={14} /></a>
+              <a className="btn-ghost px-3 py-2 text-[0.8438rem]" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/?mlat=${stop.lat}&mlon=${stop.lon}#map=17/${stop.lat}/${stop.lon}`}>OpenStreetMap<ExternalLink size={14} /></a>
+              <a className="btn-ghost px-3 py-2 text-[0.8438rem]" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lon}`}>Google Maps<ExternalLink size={14} /></a>
             </div>
           </div>
           <div className="space-y-4">
             <div className="card overflow-hidden">
-              <CardHeader title="Routes at this stop" sub={`${shown.length === serving.length ? "All" : shown.length} of ${serving.length} shown`} right={<span className="rounded-lg bg-blue-tint px-2 py-1 text-[12.5px] font-bold text-blue">{serving.length} routes</span>} />
+              <CardHeader title="Routes at this stop" sub={`${shown.length === serving.length ? "All" : shown.length} of ${serving.length} shown`} right={<span className="rounded-lg bg-blue-tint px-2 py-1 text-[0.7812rem] font-bold text-blue">{serving.length} routes</span>} />
               <div className="px-3 pb-2"><SearchInput value={filter} onChange={setFilter} placeholder="Filter by route number or destination" /></div>
               <ul className="max-h-[300px] overflow-y-auto border-t border-line">
                 {shown.map(({ r, stage }) => (
                   <li key={r.id}>
                     <Link href={`/routes/${safeId(r.id)}`} className="flex items-center gap-3 border-b border-line px-4 py-2.5 last:border-0 hover:bg-[#f7faff]">
                       <RouteChip id={r.id} />
-                      <span className="flex-1 truncate text-[14.5px] font-semibold">{r.o} – {r.d}</span>
-                      <span className="text-[12px] text-soft">Stage {stage}</span>
+                      <span className="flex-1 truncate text-[0.9062rem] font-semibold">{r.o} – {r.d}</span>
+                      <span className="text-[0.75rem] text-soft">Stage {stage}</span>
                       <RowArrow />
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
-            {near.length > 0 && (
+            {cfg.showNearby && near.length > 0 && (
               <div className="card p-4">
-                <h2 className="mb-2 text-[17px] font-bold tracking-[-0.02em]">Nearby stops</h2>
-                <ul className="divide-y divide-line text-[14px]">
+                <h2 className="mb-2 text-[1.0625rem] font-bold tracking-[-0.02em]">Nearby stops</h2>
+                <ul className="divide-y divide-line text-[0.875rem]">
                   {near.slice(0, 8).map(({ s, d }) => (
                     <li key={s.id}><Link className="flex justify-between py-1.5 hover:text-blue" href={`/stops/${s.id}`}><span className="font-semibold">{s.en}</span><span className="text-muted tabular-nums">{d < 1000 ? `${Math.round(d)} m` : `${(d / 1000).toFixed(1)} km`}</span></Link></li>
                   ))}
@@ -104,7 +112,7 @@ export default function StopDetail() {
             )}
           </div>
         </div>
-        <Community type="stop" id={stop.id} />
+        {cfg.showCommunity && <Community type="stop" id={stop.id} />}
       </Container>
     </>
   );

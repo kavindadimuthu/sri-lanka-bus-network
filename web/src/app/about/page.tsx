@@ -19,26 +19,26 @@ export default function About() {
       <PageBanner title="About Pathfinder LK" subtitle="A guide to inter-provincial bus travel in Sri Lanka." />
       <div className="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
         <section className="card p-6">
-          <h2 className="text-[21px] font-bold tracking-[-0.03em] mb-3">Planning a journey</h2>
+          <h2 className="text-[1.3125rem] font-bold tracking-[-0.03em] mb-3">Planning a journey</h2>
           <ul className="divide-y divide-line">
             {links.map(({ href, Icon, t, d }) => (
               <li key={href}>
                 <Link href={href} className="group flex items-center gap-3.5 py-3">
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-tint text-blue"><Icon size={18} /></span>
-                  <span className="flex-1"><span className="block font-semibold text-blue group-hover:underline">{t}</span><span className="text-[13.5px] text-muted">{d}</span></span>
+                  <span className="flex-1"><span className="block font-semibold text-blue group-hover:underline">{t}</span><span className="text-[0.8438rem] text-muted">{d}</span></span>
                   <ChevronRight size={17} className="text-blue" />
                 </Link>
               </li>
             ))}
           </ul>
         </section>
-        <section className="card p-6 space-y-3 text-[15px] leading-7 text-muted">
-          <h2 className="text-[21px] font-bold tracking-[-0.03em] text-ink">Routes, fares and maps</h2>
+        <section className="card p-6 space-y-3 text-[0.9375rem] leading-7 text-muted">
+          <h2 className="text-[1.3125rem] font-bold tracking-[-0.03em] text-ink">Routes, fares and maps</h2>
           <p>Every route, stop order and fare comes from the National Transport Commission (NTC) normal fare tables. Expressway services use a separate fare table and are not included; timetables are not included.</p>
           <p>Stop positions were found automatically from OpenStreetMap and Google Maps. Maps use OpenStreetMap data through OpenFreeMap. The data is open: see the <a className="font-semibold text-blue hover:underline" href={REPO}>Sri Lanka bus network dataset</a>.</p>
         </section>
-        <section className="card p-6 text-[15px] leading-7 text-muted">
-          <h2 className="text-[21px] font-bold tracking-[-0.03em] text-ink mb-2">How accurate is it?</h2>
+        <section className="card p-6 text-[0.9375rem] leading-7 text-muted">
+          <h2 className="text-[1.3125rem] font-bold tracking-[-0.03em] text-ink mb-2">How accurate is it?</h2>
           <p>Each stop shows how precisely its position is known:</p>
           <ul className="mt-2 space-y-1.5">
             <li><b className="text-emerald-700">Precise</b>: matched to a named bus stop, landmark or place.</li>
@@ -46,8 +46,8 @@ export default function About() {
             <li><b className="text-violet-700">Estimated</b>: not found on any map; placed on the road between found stops by its fare stage.</li>
           </ul>
         </section>
-        <section className="card p-6 text-[15px] leading-7 text-muted">
-          <h2 className="text-[21px] font-bold tracking-[-0.03em] text-ink mb-2">How corrections work</h2>
+        <section className="card p-6 text-[0.9375rem] leading-7 text-muted">
+          <h2 className="text-[1.3125rem] font-bold tracking-[-0.03em] text-ink mb-2">How corrections work</h2>
           <ol className="list-decimal pl-5 space-y-1.5">
             <li><Link className="font-semibold text-blue hover:underline" href="/register">Create a contributor account</Link> (name, email, password).</li>
             <li>On any stop or route, report it as correct, wrong, or give the correct details (drag a pin, fix a name).</li>
@@ -56,7 +56,7 @@ export default function About() {
           </ol>
         </section>
       </div>
-      <p className="px-1 text-[13px] text-soft">Data: Open Database License (ODbL) 1.0. Contains information from OpenStreetMap contributors, NTC fare tables and Google Maps.</p>
+      <p className="px-1 text-[0.8125rem] text-soft">Data: Open Database License (ODbL) 1.0. Contains information from OpenStreetMap contributors, NTC fare tables and Google Maps.</p>
     </Container>
   );
 }

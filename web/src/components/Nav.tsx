@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useMe, logout } from "@/lib/me";
 import Avatar from "@/components/Avatar";
-import { BarChart3, Bus, ChevronDown, ClipboardCheck, FileText, LogOut, MapPin, Route, User } from "@/components/icons";
+import { BarChart3, Bus, ChevronDown, ClipboardCheck, FileText, LogOut, MapPin, Route, Settings, User } from "@/components/icons";
 
 const LINKS = [
   { href: "/", label: "Find a path", Icon: Bus },
@@ -32,9 +32,14 @@ function ProfileMenu() {
     if (user?.role !== "admin") return;
     fetch("/api/me/stats").then((r) => r.json()).then((j) => setOpenCount(j.admin?.open ?? null)).catch(() => {});
   }, [user, path]);
-  if (!user) return <Link href="/login" className="rounded-xl bg-white px-5 py-2.5 text-[15px] font-semibold text-blue hover:bg-blue-tint">Log in</Link>;
+  if (!user) return (
+    <div className="flex items-center gap-2">
+      <Link href="/settings" aria-label="Settings" title="Settings" className="grid h-10 w-10 place-items-center rounded-xl text-navtext hover:bg-white/10 hover:text-white"><Settings size={19} /></Link>
+      <Link href="/login" className="rounded-xl bg-white px-5 py-2.5 text-[0.9375rem] font-semibold text-blue hover:bg-blue-tint">Log in</Link>
+    </div>
+  );
   const admin = user.role === "admin";
-  const item = "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14.5px] text-ink hover:bg-paper";
+  const item = "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.9062rem] text-ink hover:bg-paper";
   return (
     <div ref={box} className="relative">
       <button onClick={() => setOpenAt(open ? null : path)} aria-haspopup="menu" aria-expanded={open} aria-label="Account menu"
@@ -51,19 +56,20 @@ function ProfileMenu() {
             <Avatar name={user.name} size={44} />
             <div className="min-w-0">
               <div className="truncate font-bold">{user.name}</div>
-              <div className="truncate text-[13px] text-muted">{user.email}</div>
-              <span className={`mt-1 inline-block rounded-md px-1.5 py-0.5 text-[11px] font-bold ${admin ? "bg-navy text-white" : "bg-blue-tint text-blue"}`}>{admin ? "Admin" : "Contributor"}</span>
+              <div className="truncate text-[0.8125rem] text-muted">{user.email}</div>
+              <span className={`mt-1 inline-block rounded-md px-1.5 py-0.5 text-[0.6875rem] font-bold ${admin ? "bg-navy text-white" : "bg-blue-tint text-blue"}`}>{admin ? "Admin" : "Contributor"}</span>
             </div>
           </div>
           <div className="p-1.5">
             <Link role="menuitem" href="/profile" className={item}><User size={17} className="text-muted" />Profile</Link>
             <Link role="menuitem" href="/contributions" className={item}><FileText size={17} className="text-muted" />My contributions</Link>
+            <Link role="menuitem" href="/settings" className={item}><Settings size={17} className="text-muted" />Settings</Link>
             {admin && <>
               <div className="mx-3 my-1 border-t border-line" />
-              <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-soft">Admin</div>
+              <div className="px-3 pb-1 pt-1.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-soft">Admin</div>
               <Link role="menuitem" href="/contributions/review" className={item}>
                 <ClipboardCheck size={17} className="text-muted" /><span className="flex-1">Review contributions</span>
-                {!!openCount && <span className="rounded-full bg-blue px-2 py-0.5 text-[11.5px] font-bold text-white">{openCount}</span>}
+                {!!openCount && <span className="rounded-full bg-blue px-2 py-0.5 text-[0.7188rem] font-bold text-white">{openCount}</span>}
               </Link>
               <Link role="menuitem" href="/insights" className={item}><BarChart3 size={17} className="text-muted" />Insights &amp; analytics</Link>
             </>}
@@ -80,13 +86,13 @@ export default function Nav() {
   const path = usePathname();
   const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   const pill = (on: boolean) =>
-    `inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[15px] font-semibold transition whitespace-nowrap ${on ? "bg-white/10 text-white ring-1 ring-white/15" : "text-navtext/85 hover:text-white hover:bg-white/5"}`;
+    `inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[0.9375rem] font-semibold transition whitespace-nowrap ${on ? "bg-white/10 text-white ring-1 ring-white/15" : "text-navtext/85 hover:text-white hover:bg-white/5"}`;
   return (
     <header className="sticky top-0 z-[1000] bg-navy text-navtext">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 h-[72px] flex items-center gap-4">
         <Link href="/" className="flex items-center gap-3 shrink-0">
           <Image src="/logo.png" alt="" width={38} height={38} className="rounded-[10px] ring-1 ring-white/15" priority />
-          <span className="text-[21px] font-bold tracking-[-0.03em] text-white">Pathfinder <span className="text-[#9cc3ff]">LK</span></span>
+          <span className="text-[1.3125rem] font-bold tracking-[-0.03em] text-white">Pathfinder <span className="text-[#9cc3ff]">LK</span></span>
         </Link>
         <nav className="hidden md:flex flex-1 justify-center gap-1">
           {LINKS.map(({ href, label, Icon }) => (

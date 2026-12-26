@@ -27,8 +27,8 @@ function NameForm({ name }: { name: string }) {
       catch (err) { setMsg({ ok: false, t: (err as Error).message }); } finally { setBusy(false); }
     }}>
       <div><label className="label">Display name</label><input className="input" value={v} onChange={(e) => setV(e.target.value)} maxLength={60} required /></div>
-      <p className="text-[12.5px] text-soft">Shown with your contributions on stop and route pages.</p>
-      {msg && <p className={`text-[13px] ${msg.ok ? "text-emerald-700" : "text-red-700"}`}>{msg.t}</p>}
+      <p className="text-[0.7812rem] text-soft">Shown with your contributions on stop and route pages.</p>
+      {msg && <p className={`text-[0.8125rem] ${msg.ok ? "text-emerald-700" : "text-red-700"}`}>{msg.t}</p>}
       <button className="btn-primary" disabled={busy || v.trim() === name}>{busy ? "Saving…" : "Save name"}</button>
     </form>
   );
@@ -51,7 +51,7 @@ function PasswordForm() {
         <div><label className="label">New password (8+ characters)</label><input className="input" type="password" autoComplete="new-password" minLength={8} value={f.next} onChange={(e) => setF({ ...f, next: e.target.value })} required /></div>
         <div><label className="label">Repeat new password</label><input className="input" type="password" autoComplete="new-password" minLength={8} value={f.again} onChange={(e) => setF({ ...f, again: e.target.value })} required /></div>
       </div>
-      {msg && <p className={`text-[13px] ${msg.ok ? "text-emerald-700" : "text-red-700"}`}>{msg.t}</p>}
+      {msg && <p className={`text-[0.8125rem] ${msg.ok ? "text-emerald-700" : "text-red-700"}`}>{msg.t}</p>}
       <button className="btn-primary" disabled={busy}>{busy ? "Changing…" : "Change password"}</button>
     </form>
   );
@@ -72,9 +72,9 @@ export default function Profile() {
         <div className="flex flex-wrap items-center gap-5">
           <Avatar name={user.name} size={84} ring />
           <div className="flex-1 min-w-0">
-            <h1 className="text-[32px] sm:text-[40px] font-extrabold tracking-[-0.05em] leading-tight">{user.name}</h1>
-            <p className="text-[15px] text-[#dbe8ff]">{user.email}</p>
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-[13px]">
+            <h1 className="text-[2rem] sm:text-[2.5rem] font-extrabold tracking-[-0.05em] leading-tight">{user.name}</h1>
+            <p className="text-[0.9375rem] text-[#dbe8ff]">{user.email}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-[0.8125rem]">
               <span className={`rounded-md px-2 py-0.5 font-bold ${admin ? "bg-white text-navy" : "bg-white/15 text-white"}`}>{admin ? "Admin" : "Contributor"}</span>
               {s?.joined && <span className="flex items-center gap-1.5 text-[#dbe8ff]"><CalendarDays size={14} />Member since {new Date(s.joined).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</span>}
             </div>
@@ -84,13 +84,13 @@ export default function Profile() {
 
       <div className="card grid grid-cols-2 sm:grid-cols-5 divide-line sm:divide-x">
         {[["Contributions", s?.total], ["Accepted", s?.mine.accepted], ["Waiting", s ? s.mine.open + s.mine.needs_info : undefined], ["Rejected", s?.mine.rejected], ["Acceptance rate", rate != null ? `${rate}%` : "–"]]
-          .map(([k, v]) => <div key={k as string} className="px-4 py-3"><div className="text-[12.5px] text-muted">{k}</div><div className="text-[24px] font-extrabold tracking-[-0.03em]">{v ?? "…"}</div></div>)}
+          .map(([k, v]) => <div key={k as string} className="px-4 py-3"><div className="text-[0.7812rem] text-muted">{k}</div><div className="text-[1.5rem] font-extrabold tracking-[-0.03em]">{v ?? "…"}</div></div>)}
       </div>
 
       {admin && s?.admin && (
         <section className="card p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div><h2 className="text-[19px] font-bold tracking-[-0.03em]">Admin</h2><p className="text-[13px] text-muted">Review community findings and follow how the site is used.</p></div>
+            <div><h2 className="text-[1.1875rem] font-bold tracking-[-0.03em]">Admin</h2><p className="text-[0.8125rem] text-muted">Review community findings and follow how the site is used.</p></div>
             <div className="flex flex-wrap gap-2">
               <Link href="/contributions/review" className="btn-primary"><ClipboardCheck size={16} />Review contributions</Link>
               <Link href="/insights" className="btn-ghost"><BarChart3 size={16} />Insights &amp; analytics</Link>
@@ -98,7 +98,7 @@ export default function Profile() {
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2">
             {[["Waiting for review", s.admin.open], ["Decided this week", s.admin.decidedThisWeek], ["Contributors", s.admin.contributors]]
-              .map(([k, v]) => <div key={k as string} className="rounded-xl bg-paper px-3 py-2.5"><div className="text-[12px] text-muted">{k}</div><div className="text-[20px] font-extrabold">{v}</div></div>)}
+              .map(([k, v]) => <div key={k as string} className="rounded-xl bg-paper px-3 py-2.5"><div className="text-[0.75rem] text-muted">{k}</div><div className="text-[1.25rem] font-extrabold">{v}</div></div>)}
           </div>
         </section>
       )}
@@ -106,29 +106,29 @@ export default function Profile() {
       <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
         <section className="card overflow-hidden">
           <div className="flex items-center justify-between px-5 pt-5 pb-3">
-            <h2 className="flex items-center gap-2 text-[19px] font-bold tracking-[-0.03em]"><FileText size={18} className="text-blue" />Recent contributions</h2>
+            <h2 className="flex items-center gap-2 text-[1.1875rem] font-bold tracking-[-0.03em]"><FileText size={18} className="text-blue" />Recent contributions</h2>
             <Link href="/contributions" className="btn-link">View all<ChevronRight size={15} /></Link>
           </div>
           {!s ? <p className="px-5 pb-5 text-muted">Loading…</p> : s.recent.length === 0 ? (
-            <p className="px-5 pb-5 text-[14.5px] text-muted">Nothing yet. Open any <Link className="font-semibold text-blue" href="/stops">stop</Link> or <Link className="font-semibold text-blue" href="/routes">route</Link> and use <b>Report an issue</b> or <b>Confirm or correct</b>.</p>
+            <p className="px-5 pb-5 text-[0.9062rem] text-muted">Nothing yet. Open any <Link className="font-semibold text-blue" href="/stops">stop</Link> or <Link className="font-semibold text-blue" href="/routes">route</Link> and use <b>Report an issue</b> or <b>Confirm or correct</b>.</p>
           ) : (
             <ul className="divide-y divide-line border-t border-line">
               {s.recent.map((r) => (
                 <li key={r.id} className="px-5 py-3">
-                  <div className="flex items-center gap-2 text-[12px] text-soft"><span className="font-mono">#{r.id}</span>{TARGETS[r.target_type]} · {new Date(r.created_at).toLocaleDateString()}
-                    <span className={`ml-auto rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${STATUS_CLS[r.status]}`}>{STATUSES[r.status]}</span></div>
+                  <div className="flex items-center gap-2 text-[0.75rem] text-soft"><span className="font-mono">#{r.id}</span>{TARGETS[r.target_type]} · {new Date(r.created_at).toLocaleDateString()}
+                    <span className={`ml-auto rounded-full px-2 py-0.5 text-[0.7188rem] font-semibold ${STATUS_CLS[r.status]}`}>{STATUSES[r.status]}</span></div>
                   <div className="mt-0.5 truncate font-semibold">{r.target_label || TARGETS[r.target_type]}</div>
-                  <div className="text-[13px] text-muted">{VERDICTS[r.verdict]}</div>
-                  {r.admin_note && <div className="mt-1 rounded-lg bg-paper px-2.5 py-1.5 text-[12.5px]"><b>Maintainer:</b> {r.admin_note}</div>}
+                  <div className="text-[0.8125rem] text-muted">{VERDICTS[r.verdict]}</div>
+                  {r.admin_note && <div className="mt-1 rounded-lg bg-paper px-2.5 py-1.5 text-[0.7812rem]"><b>Maintainer:</b> {r.admin_note}</div>}
                 </li>
               ))}
             </ul>
           )}
         </section>
         <section className="space-y-4">
-          <div className="card p-5"><h2 className="mb-3 flex items-center gap-2 text-[19px] font-bold tracking-[-0.03em]"><Settings size={18} className="text-blue" />Account</h2><NameForm key={user.name} name={user.name} />
-            <p className="mt-4 border-t border-line pt-3 text-[12.5px] text-soft">Email: {user.email}. To change your email, open an issue on the project&apos;s GitHub page.</p></div>
-          <div className="card p-5"><h2 className="mb-3 flex items-center gap-2 text-[19px] font-bold tracking-[-0.03em]"><KeyRound size={18} className="text-blue" />Password</h2><PasswordForm /></div>
+          <div className="card p-5"><h2 className="mb-3 flex items-center gap-2 text-[1.1875rem] font-bold tracking-[-0.03em]"><Settings size={18} className="text-blue" />Account</h2><NameForm key={user.name} name={user.name} />
+            <p className="mt-4 border-t border-line pt-3 text-[0.7812rem] text-soft">Email: {user.email}. To change your email, open an issue on the project&apos;s GitHub page.</p></div>
+          <div className="card p-5"><h2 className="mb-3 flex items-center gap-2 text-[1.1875rem] font-bold tracking-[-0.03em]"><KeyRound size={18} className="text-blue" />Password</h2><PasswordForm /></div>
         </section>
       </div>
     </Container>

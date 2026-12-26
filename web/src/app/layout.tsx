@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import Nav from "@/components/Nav";
 import { Analytics } from "@vercel/analytics/next";
 import PageTracker from "@/components/PageTracker";
+import { EARLY_SCRIPT } from "@/lib/settings-script";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
@@ -21,14 +22,18 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`}>
+    <html lang="en" className={`${inter.variable} h-full`} suppressHydrationWarning>
+      <head>
+        {/* applies the saved text size / spacing / motion before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: EARLY_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <Suspense fallback={<header className="h-[72px] bg-navy" />}>
           <Nav />
         </Suspense>
         <main className="flex-1 w-full">{children}</main>
         <footer className="mx-auto w-full max-w-[1280px] px-5 sm:px-8">
-          <div className="border-t border-line py-5 text-[13px] text-muted flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="border-t border-line py-5 text-[0.8125rem] text-muted flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <span>Pathfinder LK <span className="text-soft">/</span> Sri Lanka bus routes &amp; stops</span>
             <span className="text-soft">Data: NTC fare tables · © OpenStreetMap contributors · Google Maps</span>
             <span className="flex gap-4">

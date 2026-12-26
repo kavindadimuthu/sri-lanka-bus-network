@@ -48,8 +48,8 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         <div className="relative hidden md:block min-h-[480px] bg-gradient-to-br from-[#10294f] via-[#163a78] to-[#2a64c4]"><Lines /></div>
         <form onSubmit={submit} className="p-7 sm:p-12 space-y-4">
           <div>
-            <h1 className="display text-[44px]">{login ? "Log in" : "Create account"}</h1>
-            <p className="mt-2 text-[15px] text-muted">
+            <h1 className="display text-[2.75rem]">{login ? "Log in" : "Create account"}</h1>
+            <p className="mt-2 text-[0.9375rem] text-muted">
               {login ? "Use your Pathfinder LK account to manage your contributions." : <>Help fix stops and routes for everyone. Your name is shown with your contributions; your email is only seen by the maintainers. See <Link className="font-semibold text-blue" href="/privacy">Privacy</Link>.</>}
             </p>
           </div>
@@ -59,13 +59,13 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             <label className="label">Password{login ? "" : " (8+ characters)"}</label>
             <div className="relative">
               <input className="input pr-16" type={show ? "text" : "password"} required minLength={login ? 1 : 8} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete={login ? "current-password" : "new-password"} />
-              <button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[13px] font-semibold text-blue">{show ? "Hide" : "Show"}</button>
+              <button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[0.8125rem] font-semibold text-blue">{show ? "Hide" : "Show"}</button>
             </div>
           </div>
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} aria-hidden="true" />
           {err && <div className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</div>}
-          <button className="btn-primary w-full justify-between py-3 text-[15px]" disabled={busy}>{busy ? "Please wait…" : login ? "Log in" : "Create account"}<ArrowRight size={17} /></button>
-          <p className="border-t border-line pt-4 text-[14px] text-muted">
+          <button className="btn-primary w-full justify-between py-3 text-[0.9375rem]" disabled={busy}>{busy ? "Please wait…" : login ? "Log in" : "Create account"}<ArrowRight size={17} /></button>
+          <p className="border-t border-line pt-4 text-[0.875rem] text-muted">
             {login ? <>New to Pathfinder LK? <Link className="font-semibold text-blue" href={`/register?next=${encodeURIComponent(safeNext)}`}>Register</Link></> : <>Already have an account? <Link className="font-semibold text-blue" href={`/login?next=${encodeURIComponent(safeNext)}`}>Log in</Link></>}
           </p>
         </form>

@@ -43,7 +43,7 @@ function Bars({ rows, label, value = "n", empty = "Nothing yet." }: { rows: Row[
 function Card({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
     <section className="card p-4">
-      <h2 className="text-[15px] font-bold">{title}</h2>
+      <h2 className="text-[0.9375rem] font-bold">{title}</h2>
       {hint && <p className="text-xs text-soft mb-3">{hint}</p>}
       {!hint && <div className="mb-3" />}
       {children}
@@ -107,15 +107,15 @@ export default function Insights() {
     <Container className="py-6 space-y-5">
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex-1 min-w-[16rem]">
-          <h1 className="display text-[38px] sm:text-[46px]">Insights &amp; analytics</h1>
-          <p className="mt-1.5 text-[15px] text-muted">What people search for, how they use the site and where the data fails them. No names, emails or IP addresses.</p>
+          <h1 className="display text-[2.375rem] sm:text-[2.875rem]">Insights &amp; analytics</h1>
+          <p className="mt-1.5 text-[0.9375rem] text-muted">What people search for, how they use the site and where the data fails them. No names, emails or IP addresses.</p>
         </div>
         <a className="btn-ghost" href="https://vercel.com/kavindadimuthus-projects/pathfinder-lk/analytics" target="_blank" rel="noreferrer"><BarChart3 size={16} />Vercel visitor stats<ExternalLink size={14} /></a>
         <div className="w-44"><Select label="Period" value={String(days)} onChange={(v) => setDays(Number(v))}>{[7, 30, 90, 365].map((d) => <option key={d} value={d}>Last {d} days</option>)}</Select></div>
       </div>
       <nav className="flex gap-6 overflow-x-auto border-b border-line">
         {TABS.map(([k, label, icon]) => (
-          <button key={k} onClick={() => pickTab(k)} className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-1 pb-3 text-[15px] font-semibold transition ${tab === k ? "border-blue text-blue" : "border-transparent text-muted hover:text-ink"}`}>{icon}{label}</button>
+          <button key={k} onClick={() => pickTab(k)} className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-1 pb-3 text-[0.9375rem] font-semibold transition ${tab === k ? "border-blue text-blue" : "border-transparent text-muted hover:text-ink"}`}>{icon}{label}</button>
         ))}
       </nav>
       {err && <div className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</div>}
@@ -126,7 +126,7 @@ export default function Insights() {
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                 {[["Visits", vis ? vis.visits.toLocaleString() : "…"], ["Visitors (daily, summed)", vis ? vis.visitors.toLocaleString() : "…"], ["Route searches", searches.toLocaleString()],
                   ["No bus found", searches ? `${Math.round((100 * failed) / searches)}%` : "–"], ["Unmatched stop names", total("stop_query_nomatch").toLocaleString()], ["New contributors", data.funnel.new_users.toLocaleString()]]
-                  .map(([k, v]) => <div key={k} className="card p-3"><div className="text-[12.5px] text-muted">{k}</div><div className="text-[22px] font-extrabold tracking-[-0.03em] tabular-nums">{v}</div></div>)}
+                  .map(([k, v]) => <div key={k} className="card p-3"><div className="text-[0.7812rem] text-muted">{k}</div><div className="text-[1.375rem] font-extrabold tracking-[-0.03em] tabular-nums">{v}</div></div>)}
               </div>
               <Card title="Activity per day" hint="All recorded events: page views, searches and form opens.">
                 {daily.length ? (
@@ -161,7 +161,7 @@ export default function Insights() {
                 <Bars rows={[{ k: "Forms opened", n: data.funnel.opened }, { k: "Sent", n: data.funnel.sent }, { k: "Decided by an admin", n: data.funnel.decided }]} label={(r) => String(r.k)} />
               </Card>
               <Card title="Contributors" hint="New accounts in the period.">
-                <div className="text-[34px] font-extrabold tracking-tight">{data.funnel.new_users}</div>
+                <div className="text-[2.125rem] font-extrabold tracking-tight">{data.funnel.new_users}</div>
                 <Link href="/contributions/review" className="btn-primary mt-3"><ClipboardCheck size={16} />Review contributions</Link>
               </Card>
             </div>

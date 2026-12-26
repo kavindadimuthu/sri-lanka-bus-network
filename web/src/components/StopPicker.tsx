@@ -29,7 +29,7 @@ export default function StopPicker({ stops, value, onChange, placeholder, label,
   const choose = (s: Stop) => { onChange(s); setQ(null); setOpen(false); };
   const input = (
     <input
-      className={boxed ? "w-full bg-transparent text-[16px] text-ink placeholder:text-soft outline-none" : "input"}
+      className={boxed ? "w-full bg-transparent text-[1rem] text-ink placeholder:text-soft outline-none" : "input"}
       value={q} placeholder={placeholder} aria-label={label}
       onChange={(e) => { setQ(e.target.value); setOpen(true); setHi(0); if (value) onChange(null); }}
       onFocus={() => setOpen(true)}
@@ -47,7 +47,7 @@ export default function StopPicker({ stops, value, onChange, placeholder, label,
         <label className={`flex items-center gap-3.5 rounded-xl border bg-white px-4 py-2.5 transition ${open ? "border-blue ring-4 ring-blue-light/60" : "border-line"}`}>
           <span className="text-blue">{icon}</span>
           <span className="flex-1 min-w-0">
-            <span className="block text-[11.5px] font-semibold text-ink">{label}</span>
+            <span className="block text-[0.7188rem] font-semibold text-ink">{label}</span>
             {input}
           </span>
         </label>

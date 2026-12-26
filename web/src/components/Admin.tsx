@@ -57,7 +57,7 @@ export default function Admin() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-end gap-3">
         <div className="flex flex-wrap gap-2">
-          <span className="self-center text-[13px] font-semibold text-muted">Export:</span>
+          <span className="self-center text-[0.8125rem] font-semibold text-muted">Export:</span>
           <a className="btn-ghost text-xs" href="/api/admin/export?status=accepted">Export accepted (CSV)</a>
           <a className="btn-ghost text-xs" href="/api/admin/export">Export all (CSV)</a>
           <a className="btn-ghost text-xs" href="/api/admin/export?format=json">All (JSON)</a>

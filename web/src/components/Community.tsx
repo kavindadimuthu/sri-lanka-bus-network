@@ -14,7 +14,7 @@ export default function Community({ type, id }: { type: string; id: string }) {
   if (!rows || !rows.length) return null;
   return (
     <div className="card p-4">
-      <h3 className="text-[15px] font-bold mb-2">Community notes ({rows.length})</h3>
+      <h3 className="text-[0.9375rem] font-bold mb-2">Community notes ({rows.length})</h3>
       <ul className="space-y-2 text-sm">
         {rows.map((r) => (
           <li key={r.id} className="border-t border-line pt-2 first:border-0 first:pt-0">

@@ -7,6 +7,9 @@ import Community from "@/components/Community";
 import { Breadcrumb, CardHeader, ConfBadge, Container, Loading, RouteChip, StatStrip } from "@/components/ui";
 import { Flag, MapPin, Route as RouteIcon } from "@/components/icons";
 import { track } from "@/lib/track";
+import { useSettings } from "@/lib/settings";
+import { routeNames, stopNames } from "@/lib/names";
+import { SaveButton, ShareButton } from "@/components/SaveShare";
 import {
   CONF_COLOR, decodePolyline, metaP, routesP, safeId, seqP, shapeP, stopsP, unsafeId, type Meta, type Route, type Seq, type Stop,
 } from "@/lib/data";
@@ -20,6 +23,7 @@ export default function RouteDetail() {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [shape, setShape] = useState<[number, number][]>([]);
   const [sel, setSel] = useState<number | null>(null);
+  const cfg = useSettings();
   useEffect(() => {
     routesP().then((rs) => setRoute(rs.find((r) => r.id === id) || null));
     Promise.all([stopsP(), seqP(), metaP()]).then(([s, q, m]) => { setStops(s); setSeq(q); setMeta(m); });
@@ -39,7 +43,8 @@ export default function RouteDetail() {
   if (route === null) return <Container className="py-10">Route {id} not found. <Link className="btn-link" href="/routes">All routes</Link></Container>;
   const fareAt = (stage: number) => meta?.fares.find((f) => f[0] === stage)?.[1];
   const last = rows.length - 1;
-  const points: MapPoint[] = rows.map((r) => ({
+  const nm = routeNames(route, cfg);
+  const points: MapPoint[] = rows.filter((r) => cfg.showEstimated || r.stop.conf !== "l" || r.k === 0 || r.k === last).map((r) => ({
     id: `${r.k}`, lat: r.stop.lat, lon: r.stop.lon, color: r.k === 0 || r.k === last ? "#1b55b2" : CONF_COLOR[r.stop.conf],
     radius: sel === r.k ? 9 : r.k === 0 || r.k === last ? 7 : 3.5,
     ring: sel === r.k, label: `${r.stage}. ${r.stop.en}`, onClick: () => { setSel(r.k); document.getElementById(`st-${r.k}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }); },
@@ -52,38 +57,43 @@ export default function RouteDetail() {
         <div className="flex flex-wrap items-start gap-4">
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="display text-[38px] sm:text-[52px]">{route.o} – {route.d}</h1>
+              <h1 className={`display text-[2.375rem] sm:text-[3.25rem] ${nm.primary.cls}`}>{nm.primary.text}</h1>
               <RouteChip id={route.id} dark />
             </div>
-            <p className="mt-2 text-[16px] text-muted"><span className="si">{route.o_si} – {route.d_si}</span>{route.via && <> · Via {route.via}</>}</p>
+            <p className="mt-2 text-[1rem] text-muted">{nm.other && <span className={nm.other.cls}>{nm.other.text}</span>}{route.via && <>{nm.other ? " · " : ""}Via {route.via}</>}</p>
             {route.parts.length > 1 && (
-              <p className="mt-1 text-[13.5px] text-muted">Through route made of {route.parts.map((p, i) => <span key={p}>{i ? " + " : ""}<Link className="font-semibold text-blue hover:underline" href={`/routes/${safeId(p)}`}>{p}</Link></span>)}</p>
+              <p className="mt-1 text-[0.8438rem] text-muted">Through route made of {route.parts.map((p, i) => <span key={p}>{i ? " + " : ""}<Link className="font-semibold text-blue hover:underline" href={`/routes/${safeId(p)}`}>{p}</Link></span>)}</p>
             )}
           </div>
-          <Link className="btn-ghost" href={`/contribute?type=route&id=${encodeURIComponent(route.id)}`}><Flag size={16} />Report an issue</Link>
+          <div className="flex flex-wrap gap-2">
+            <SaveButton item={{ kind: "route", id: route.id, label: `${route.id} · ${route.o} – ${route.d}`, sub: route.via ? `via ${route.via}` : undefined }} />
+            <ShareButton title={`Bus route ${route.id}: ${route.o} – ${route.d}`} path={`/routes/${safeId(route.id)}`} />
+            <Link className="btn-ghost" href={`/contribute?type=route&id=${encodeURIComponent(route.id)}`}><Flag size={16} />Report an issue</Link>
+          </div>
         </div>
         <StatStrip items={[["Distance", route.km != null ? `${route.km} km` : "–"], ["Stops", route.n], ["Fare stages", route.stages],
-          ["Full fare", route.fare != null ? `Rs. ${route.fare.toLocaleString()}` : "–"], ["Precisely mapped", route.hq != null ? `${Math.round(route.hq * 100)}%` : "–"]]} />
+          ...(cfg.showFares ? [["Full fare", route.fare != null ? `Rs. ${route.fare.toLocaleString()}` : "–"] as [string, string]] : []),
+          ...(cfg.showAccuracy ? [["Precisely mapped", route.hq != null ? `${Math.round(route.hq * 100)}%` : "–"] as [string, string]] : [])]} />
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_480px]">
           <div className="space-y-2 min-w-0">
             <Map lines={shape.length ? [{ id: route.id, coords: shape, weight: 5 }] : []} points={points} fitKey={`${route.id}:${shape.length > 0}:${rows.length}`}
               className="h-[52vh] min-h-[360px] lg:h-[620px]" panel={{ title: `Route ${route.id}`, sub: `${route.o} → ${route.d}`, icon: <RouteIcon size={15} /> }}
               legend={<span className="flex flex-wrap gap-x-3 gap-y-1 font-semibold">{(["h", "m", "l"] as const).map((c) => <span key={c} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: CONF_COLOR[c] }} />{({ h: "Precise", m: "Approximate", l: "Estimated" })[c]}</span>)}</span>} />
-            <p className="px-1 text-[13px] text-muted">Select a stop to highlight it. Fares are from {route.o}; between two stops the fare is the NTC fare for the stages between them.</p>
+            <p className="px-1 text-[0.8125rem] text-muted">Select a stop to highlight it. Fares are from {route.o}; between two stops the fare is the NTC fare for the stages between them.</p>
           </div>
           <div className="card flex flex-col lg:h-[620px] overflow-hidden">
-            <CardHeader title="Stops along the route" sub={`${route.o} → ${route.d}`} right={<span className="rounded-lg bg-blue-tint px-2 py-1 text-[12.5px] font-bold text-blue">{rows.length} stops</span>} />
+            <CardHeader title="Stops along the route" sub={`${route.o} → ${route.d}`} right={<span className="rounded-lg bg-blue-tint px-2 py-1 text-[0.7812rem] font-bold text-blue">{rows.length} stops</span>} />
             {s && (
               <div className="mx-3 mb-2 rounded-xl border border-blue/30 bg-blue-tint/60 p-3">
-                <div className="text-[12px] font-semibold text-muted">Stage {s.stage}</div>
+                <div className="text-[0.75rem] font-semibold text-muted">Stage {s.stage}</div>
                 <div className="font-bold">{s.stop.en} <span className="si font-normal text-muted">{s.stop.si}</span></div>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  <Link className="btn-ghost px-3 py-1.5 text-[13px]" href={`/stops/${s.stop.id}`}><MapPin size={14} />Stop page</Link>
-                  <Link className="btn-primary px-3 py-1.5 text-[13px]" href={`/contribute?type=route_stop&id=${encodeURIComponent(`${route.id}|${s.stage}`)}`}><Flag size={14} />Report this stop</Link>
+                  <Link className="btn-ghost px-3 py-1.5 text-[0.8125rem]" href={`/stops/${s.stop.id}`}><MapPin size={14} />Stop page</Link>
+                  <Link className="btn-primary px-3 py-1.5 text-[0.8125rem]" href={`/contribute?type=route_stop&id=${encodeURIComponent(`${route.id}|${s.stage}`)}`}><Flag size={14} />Report this stop</Link>
                 </div>
               </div>
             )}
-            <div className="flex justify-between border-y border-line bg-[#f3f7fd] px-4 py-2 text-[12px] font-semibold text-muted"><span>Stage · stop</span><span>Fare from {route.o}</span></div>
+            <div className="flex justify-between border-y border-line bg-[#f3f7fd] px-4 py-2 text-[0.75rem] font-semibold text-muted"><span>Stage · stop</span>{cfg.showFares && <span>Fare from {route.o}</span>}</div>
             <ol className="flex-1 overflow-y-auto">
               {rows.map((r) => (
                 <li key={r.k}>
@@ -94,12 +104,12 @@ export default function RouteDetail() {
                       <span className="relative mt-[13px] h-3.5 w-3.5 rounded-full border-[2.5px] bg-white" style={{ borderColor: r.k === 0 || r.k === last ? "#1b55b2" : CONF_COLOR[r.stop.conf] }} />
                     </span>
                     <span className="flex-1 min-w-0 py-0.5">
-                      <span className="block truncate text-[14.5px] font-semibold"><span className="mr-1.5 font-mono text-[11.5px] text-soft">{r.stage}</span>{r.stop.en}</span>
-                      <span className="si block truncate text-[12.5px] text-muted">{r.stop.si}</span>
+                      <span className={`block truncate text-[0.9062rem] font-semibold ${stopNames(r.stop, cfg).primary.cls}`}><span className="mr-1.5 font-mono text-[0.7188rem] text-soft">{r.stage}</span>{stopNames(r.stop, cfg).primary.text}</span>
+                      {stopNames(r.stop, cfg).others.slice(0, 1).map((o, i) => <span key={i} className={`block truncate text-[0.7812rem] text-muted ${o.cls}`}>{o.text}</span>)}
                     </span>
                     <span className="flex flex-col items-end gap-1">
-                      <span className="text-[13.5px] font-bold tabular-nums">{fareAt(r.stage) != null ? `Rs. ${fareAt(r.stage)!.toFixed(0)}` : ""}</span>
-                      <ConfBadge c={r.stop.conf} />
+                      {cfg.showFares && <span className="text-[0.8438rem] font-bold tabular-nums">{fareAt(r.stage) != null ? `Rs. ${fareAt(r.stage)!.toFixed(0)}` : ""}</span>}
+                      {cfg.showAccuracy && <ConfBadge c={r.stop.conf} />}
                     </span>
                   </button>
                 </li>
@@ -107,7 +117,7 @@ export default function RouteDetail() {
             </ol>
           </div>
         </div>
-        <Community type="route" id={route.id} />
+        {cfg.showCommunity && <Community type="route" id={route.id} />}
       </Container>
     </>
   );

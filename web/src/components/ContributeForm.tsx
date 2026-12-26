@@ -111,7 +111,7 @@ export default function ContributeForm() {
     <div className="mx-auto max-w-3xl px-4 py-6 space-y-4">
       <div>
         <div className="text-xs text-soft">{TARGETS[type]}</div>
-        <h1 className="display text-[34px] sm:text-[40px]">{target.label}</h1>
+        <h1 className="display text-[2.125rem] sm:text-[2.5rem]">{target.label}</h1>
         {target.stop && <div className="si text-muted">{target.stop.si}</div>}
       </div>
       <div className="card p-4 space-y-4">

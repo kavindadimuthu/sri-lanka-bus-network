@@ -32,14 +32,14 @@ export default function MyContributions() {
       <div className="flex flex-wrap items-center gap-2">
         {([["", "All"], ...Object.entries(STATUSES)] as [Status | "", string][]).map(([k, v]) => (
           <button key={k} onClick={() => setFilter(k)}
-            className={`rounded-full border px-3.5 py-1.5 text-[13.5px] font-semibold ${filter === k ? "border-blue bg-blue text-white" : "border-line bg-white text-ink hover:border-blue/40"}`}>
+            className={`rounded-full border px-3.5 py-1.5 text-[0.8438rem] font-semibold ${filter === k ? "border-blue bg-blue text-white" : "border-line bg-white text-ink hover:border-blue/40"}`}>
             {v} <span className={filter === k ? "text-white/80" : "text-soft"}>{counts[k] || 0}</span>
           </button>
         ))}
         <Link href="/contribute?type=general" className="btn-ghost ml-auto"><MessageSquarePlus size={16} />Send a general note</Link>
       </div>
       {!rows ? <p className="text-muted">Loading…</p> : shown.length === 0 ? (
-        <div className="card p-8 text-center text-[15px] text-muted">
+        <div className="card p-8 text-center text-[0.9375rem] text-muted">
           {rows.length === 0 ? <>No contributions yet. Open any <Link className="font-semibold text-blue" href="/stops">stop</Link> or <Link className="font-semibold text-blue" href="/routes">route</Link> and use <b>Report an issue</b> or <b>Confirm or correct</b>.</> : "Nothing with this status."}
         </div>
       ) : (
@@ -48,17 +48,17 @@ export default function MyContributions() {
             const href = targetHref(s);
             return (
               <li key={s.id} className="card p-4">
-                <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-soft">
+                <div className="flex flex-wrap items-center gap-2 text-[0.7812rem] text-soft">
                   <span className="font-mono">#{s.id}</span><span>{TARGETS[s.target_type]}</span><span>· {new Date(s.created_at).toLocaleString()}</span>
-                  <span className={`ml-auto rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${STATUS_CLS[s.status]}`}>{STATUSES[s.status]}</span>
+                  <span className={`ml-auto rounded-full px-2.5 py-0.5 text-[0.75rem] font-semibold ${STATUS_CLS[s.status]}`}>{STATUSES[s.status]}</span>
                 </div>
                 <div className="mt-1 flex items-center gap-2">
-                  <span className="flex-1 truncate text-[16px] font-bold">{s.target_label || TARGETS[s.target_type]}</span>
-                  {href && <Link href={href} className="btn-link text-[13px]">Open<ChevronRight size={14} /></Link>}
+                  <span className="flex-1 truncate text-[1rem] font-bold">{s.target_label || TARGETS[s.target_type]}</span>
+                  {href && <Link href={href} className="btn-link text-[0.8125rem]">Open<ChevronRight size={14} /></Link>}
                 </div>
-                <div className="text-[14px] text-muted">{VERDICTS[s.verdict]}{s.reasons?.length ? ` · ${s.reasons.map((r) => REASONS[r] || r).join(", ")}` : ""}</div>
-                {s.note && <p className="mt-1.5 text-[14px]">{s.note}</p>}
-                {s.admin_note && <div className="mt-2 rounded-xl bg-paper px-3 py-2 text-[13.5px]"><b>Maintainer:</b> {s.admin_note}</div>}
+                <div className="text-[0.875rem] text-muted">{VERDICTS[s.verdict]}{s.reasons?.length ? ` · ${s.reasons.map((r) => REASONS[r] || r).join(", ")}` : ""}</div>
+                {s.note && <p className="mt-1.5 text-[0.875rem]">{s.note}</p>}
+                {s.admin_note && <div className="mt-2 rounded-xl bg-paper px-3 py-2 text-[0.8438rem]"><b>Maintainer:</b> {s.admin_note}</div>}
               </li>
             );
           })}
