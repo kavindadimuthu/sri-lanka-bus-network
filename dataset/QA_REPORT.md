@@ -155,7 +155,7 @@ Stops can be reviewed by hand in the map's review mode (`scripts/review_server.p
 
 ### Measured accuracy (random sample)
 
-A fixed random sample of 50 stops per confidence class (`review/sample_2026.07.06-r1.csv`) is checked by hand against
+A fixed random sample of 50 stops per confidence class (`review/sample_2026.07.06-r2.csv`) is checked by hand against
 imagery / Street View. ✓ = within about 50 m of the real stop.
 
 | class | in sample | reviewed | ✓ correct | within 200 m | moved by reviewer | median move (m) | suspect |

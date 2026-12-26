@@ -6,7 +6,12 @@ from, `rN` counts corrections and rebuilds of that edition. A new NTC fare table
 Stop IDs (`LKnnnnn`) are permanent: they are kept in `registry/stop_ids.csv` and are never reused. Each
 entry below lists how many stop IDs were added, retired or renamed (from `work/stop_id_changes.json`).
 
-## Unreleased
+## 2026.07.06-r2 (2026-12-26)
+
+Same NTC fare edition (2026-07-06), rebuilt with better stop positions and fares for three service types.
+Stops 5,283 -> 5,243; high-confidence stops 1,574 -> 1,755, low 2,571 -> 2,488. Stop IDs since r1: 112 new,
+152 retired, 3 renamed (`first_release` / `last_release` in `registry/stop_ids.csv`; 19 IDs that were created and
+retired again between the two releases were never published and have both fields empty).
 
 - Manual review: the map gets a review mode (`scripts/review_server.py`) with a priority list, a fixed random sample of
   150 stops and four verdicts (verified, suspect, suggested fix, skip) for stops, route stops and routes. Verdicts go to

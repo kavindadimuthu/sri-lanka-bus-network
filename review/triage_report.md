@@ -1,6 +1,6 @@
 # Review triage report
 
-Dataset version 2026.07.06-r1 · 0 reviews · 0 open · 0 verifications
+Dataset version 2026.07.06-r2 · 0 reviews · 0 open · 0 verifications
 
 Decide each open item with `python scripts/review_resolve.py <review_id> accept|reject|needs-info --reason "..."` (add `--lat/--lon/--name-en/...` to accept with different values), then rebuild.
 
