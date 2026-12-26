@@ -1,5 +1,6 @@
 import "server-only";
 import { sql } from "./db";
+import { photoUrl } from "./auth";
 
 // Points reward accepted work, not volume (see /community):
 //   accepted fix (suggest) 10 · accepted "looks wrong" (suspect) 5 · confirmation of a correct stop or route 2
@@ -131,4 +132,13 @@ export async function allBadges(s: UserStats): Promise<Badge[]> {
   const months = await spotlightMonths(s.user_id);
   if (months.length) b.unshift({ id: "month", label: "Contributor of the month", hint: months.map(monthLabel).join(", ") });
   return b;
+}
+
+/** Adds `photo` (URL or null) to rows that have a user id; only public profiles' photos are shown to others. */
+export async function withPhotos<T extends Record<string, unknown>>(rows: T[], key = "user_id", viewerId?: number): Promise<(T & { photo: string | null })[]> {
+  const ids = [...new Set(rows.map((r) => Number(r[key])).filter(Number.isFinite))];
+  if (!ids.length) return rows.map((r) => ({ ...r, photo: null }));
+  const found = await sql()`select id, avatar_v, public_profile from users where id = any(${ids}) and avatar_v > 0`;
+  const map = new Map(found.filter((u) => u.public_profile || u.id === viewerId).map((u) => [u.id as number, photoUrl(u.id, u.avatar_v)]));
+  return rows.map((r) => ({ ...r, photo: map.get(Number(r[key])) ?? null }));
 }

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-export type Me = { id: number; email: string; name: string; role: "contributor" | "admin" };
+export type Me = { id: number; email: string; name: string; role: "contributor" | "admin"; photo?: string | null };
 let cached: Promise<Me | null> | null = null;
 const listeners = new Set<(u: Me | null) => void>();
 

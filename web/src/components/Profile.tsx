@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import Medal from "@/components/Medal";
+import PhotoEditor from "@/components/PhotoEditor";
 import { useEffect, useState } from "react";
-import Avatar from "@/components/Avatar";
 import { Container } from "@/components/ui";
 import { BarChart3, CalendarDays, ChevronRight, ClipboardCheck, FileText, KeyRound, Settings } from "@/components/icons";
 import { fetchMe, postJSON, useMe } from "@/lib/me";
@@ -88,7 +88,7 @@ export default function Profile() {
     <Container className="py-6 space-y-4">
       <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-r from-[#15326a] via-[#183d80] to-[#2059b8] px-6 py-7 sm:px-8 text-white">
         <div className="flex flex-wrap items-center gap-5">
-          <Avatar name={user.name} size={84} ring />
+          <PhotoEditor name={user.name} photo={user.photo} />
           <div className="flex-1 min-w-0">
             <h1 className="text-[2rem] sm:text-[2.5rem] font-extrabold tracking-[-0.05em] leading-tight">{user.name}</h1>
             <p className="text-[0.9375rem] text-[#dbe8ff]">{user.email}</p>

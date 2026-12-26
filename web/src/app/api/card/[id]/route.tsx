@@ -9,7 +9,7 @@ import Medal from "@/components/Medal";
 
 const COLORS = ["#1b55b2", "#0f766e", "#7c3aed", "#b45309", "#be185d", "#15803d", "#0369a1", "#9333ea", "#c2410c", "#4338ca"];
 function color(name: string) { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; }
-function initials(name: string) { const p = name.trim().split(/\s+/).filter(Boolean); return ((p[0]?.[0] || "?") + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); }
+function initials(name: string) { const p = name.trim().split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+/u, "")).filter((w) => /^[\p{L}\p{N}]/u.test(w)); return ((p[0]?.[0] || "?") + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); }
 
 // The built-in font has no Sinhala or Tamil letters. Fonts are fetched once per server instance.
 const fontCache = new Map<string, Promise<ArrayBuffer | null>>();
@@ -34,11 +34,13 @@ export async function GET(req: Request, ctx: RouteContext<"/api/card/[id]">) {
   await ready();
   const [s] = await userStats({ userId: uid });
   if (!s || (!s.public_profile && (await currentUser())?.id !== uid)) return new Response("This profile is not public.", { status: 404 });
-  const [badges, months, all, [{ n: comments }]] = await Promise.all([
+  const [badges, months, all, [{ n: comments }], [pic]] = await Promise.all([
     allBadges(s), spotlightMonths(uid),
     s.points > 0 ? userStats({ publicOnly: true }) : Promise.resolve([]),
     sql()`select count(*)::int as n from comments where user_id = ${uid} and status = 'visible'`,
+    sql()`select avatar, avatar_type from users where id = ${uid} and avatar_v > 0`,
   ]);
+  const photo = pic?.avatar && /^image\/(jpeg|png)$/.test(pic.avatar_type || "") ? `data:${pic.avatar_type || "image/jpeg"};base64,${Buffer.from(pic.avatar).toString("base64")}` : null;
   const rank = s.points > 0 ? all.findIndex((u) => u.user_id === uid) + 1 || null : null;
 
   // Passing any font replaces the built-in one, so with a Sinhala/Tamil name add Noto Sans for the rest of the card.
@@ -67,7 +69,11 @@ export async function GET(req: Request, ctx: RouteContext<"/api/card/[id]">) {
       <div style={{ ...flex, marginRight: 10 }}><Medal id="month" size={34} /></div>Contributor of the month · {monthLabel(months[0])}
     </div>
   ) : null;
-  const avatar = (
+  const D = square ? 180 : 140;
+  const avatar = photo ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={photo} width={D} height={D} alt="" style={{ flexShrink: 0, width: D, height: D, borderRadius: 999, border: "6px solid rgba(255,255,255,0.75)", objectFit: "cover" }} />
+  ) : (
     <div style={{ ...flex, alignItems: "center", justifyContent: "center", flexShrink: 0, width: square ? 180 : 140, height: square ? 180 : 140, borderRadius: 999,
       background: color(s.name), border: "6px solid rgba(255,255,255,0.75)", fontSize: square ? 72 : 56, fontWeight: 700, ...nf }}>{initials(s.name)}</div>
   );

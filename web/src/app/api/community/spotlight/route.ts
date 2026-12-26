@@ -1,16 +1,16 @@
 import { sql, ready } from "@/lib/server/db";
 import { bad, currentUser, sameOrigin } from "@/lib/server/auth";
 import { requireAdmin } from "@/lib/server/admin";
-import { ensureSpotlight, lastMonth, monthLabel, monthLeaders, notify } from "@/lib/server/community";
+import { ensureSpotlight, lastMonth, monthLabel, monthLeaders, notify, withPhotos } from "@/lib/server/community";
 
 /** Contributor of the month: the latest pick, the hall of fame, and (for admins) last month's top five. */
 export async function GET() {
   await ready();
   await ensureSpotlight();
   const month = lastMonth();
-  const rows = await sql()`
+  const rows = await withPhotos(await sql()`
     select s.month, s.points, s.note, s.chosen_by is not null as chosen, u.id as user_id, u.name
-    from spotlight s join users u on u.id = s.user_id where u.public_profile order by s.month desc limit 24`;
+    from spotlight s join users u on u.id = s.user_id where u.public_profile order by s.month desc limit 24`);
   const me = await currentUser();
   const candidates = me?.role === "admin" ? await monthLeaders(month, 5) : undefined;
   return Response.json({

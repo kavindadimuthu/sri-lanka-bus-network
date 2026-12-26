@@ -1,7 +1,7 @@
 import { sql, ready } from "@/lib/server/db";
 import { bad, sameOrigin } from "@/lib/server/auth";
 import { requireAdmin } from "@/lib/server/admin";
-import { notify } from "@/lib/server/community";
+import { notify, withPhotos } from "@/lib/server/community";
 import type { Credit } from "@/lib/server/content";
 
 
@@ -19,7 +19,9 @@ export async function GET() {
     from submissions s join users u on u.id = s.user_id
     where s.status = 'accepted' and s.reviewed_at > ${last?.at ?? new Date(0)}
     group by u.id order by accepted desc`;
-  return Response.json({ releases, pending, since: last?.at ?? null });
+  const withP = async (cs: Credit[]) => withPhotos(cs as unknown as Record<string, unknown>[]);
+  const relP = await Promise.all(releases.map(async (r) => ({ ...r, credits: await withP(r.credits || []) })));
+  return Response.json({ releases: relP, pending: await withP(pending as unknown as Credit[]), since: last?.at ?? null });
 }
 
 /** Admin: record a release; credits = contributors whose reports were accepted since the previous release. */

@@ -13,15 +13,23 @@ export default function ContributionsHeader() {
   const moderation = path.startsWith("/contributions/moderation");
   const [reported, setReported] = useState(0);
   useEffect(() => {
-    if (user?.role !== "admin") return;
-    fetch("/api/admin/comments?filter=reported").then((r) => r.json()).then((j) => setReported(j.reported || 0)).catch(() => {});
+    const load = () => {
+      if (user?.role !== "admin") return;
+      Promise.all([
+        fetch("/api/admin/comments?filter=reported").then((r) => r.json()).then((j) => j.reported || 0).catch(() => 0),
+        fetch("/api/admin/avatars").then((r) => r.json()).then((j) => (j.photos || []).length).catch(() => 0),
+      ]).then(([c, ph]) => setReported(c + ph));
+    };
+    load();
+    window.addEventListener("pf-moderation", load);
+    return () => window.removeEventListener("pf-moderation", load);
   }, [user, path]);
   const tab = (on: boolean) => `inline-flex items-center gap-2 border-b-2 px-1 pb-3 text-[0.9375rem] font-semibold transition ${on ? "border-blue text-blue" : "border-transparent text-muted hover:text-ink"}`;
   return (
     <div className="space-y-4">
       <div>
         <h1 className="display text-[2.375rem] sm:text-[2.875rem]">Contributions</h1>
-        <p className="mt-1.5 text-[0.9375rem] text-muted">{moderation ? "Reported and hidden comments from the discussions on stop and route pages." : review
+        <p className="mt-1.5 text-[0.9375rem] text-muted">{moderation ? "Reported and hidden comments from the stop and route discussions, and reported profile photos." : review
           ? "Review community findings. Decisions here don't change the dataset: export them and apply accepted fixes in the next release."
           : "What you've reported about stops and routes, and what the maintainers decided."}</p>
       </div>

@@ -4,8 +4,13 @@ import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
 import { sql, ready } from "./db";
 
-export type User = { id: number; email: string; name: string; role: "contributor" | "admin" };
+export type User = { id: number; email: string; name: string; role: "contributor" | "admin"; photo?: string | null };
 const COOKIE = "slbn_session";
+
+/** Address of a profile photo; changes with every update so it can be cached forever. */
+export function photoUrl(id: number, v: number | null | undefined): string | null {
+  return v ? `/api/avatar/${id}?v=${v}` : null;
+}
 const DAYS = 30;
 
 function secret(): Uint8Array {
@@ -43,9 +48,11 @@ export async function currentUser(): Promise<User | null> {
   try {
     const { payload } = await jwtVerify(token, secret());
     await ready();
-    const rows = await sql()<User[]>`select id, email, name, role from users where id = ${Number(payload.uid)}`;
-    const u = rows[0];
-    if (!u) return null;
+    const rows = await sql()<(Omit<User, "photo"> & { avatar_v: number })[]>`select id, email, name, role, avatar_v from users where id = ${Number(payload.uid)}`;
+    const r = rows[0];
+    if (!r) return null;
+    const { avatar_v, ...rest } = r;
+    const u: User = { ...rest, photo: photoUrl(r.id, avatar_v) };
     // ADMIN_EMAILS is the source of truth for admins
     const role = isAdminEmail(u.email) ? "admin" : "contributor";
     if (role !== u.role) await sql()`update users set role = ${role} where id = ${u.id}`;

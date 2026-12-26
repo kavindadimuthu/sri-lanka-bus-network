@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
 import { postJSON, useMe } from "@/lib/me";
 
-type Pick = { month: string; label?: string; points: number; note: string | null; chosen: boolean; user_id: number; name: string };
+type Pick = { month: string; label?: string; points: number; note: string | null; chosen: boolean; user_id: number; name: string; photo?: string | null };
 type Api = { month: string; label: string; current: Pick | null; history: (Pick & { label: string })[]; candidates?: { user_id: number; name: string; points: number }[] };
 
 /** Contributor of the month on the community page, with the hall of fame and an admin picker. */
@@ -24,7 +24,7 @@ export default function Spotlight() {
     <section className="card overflow-hidden">
       {c ? (
         <div className="flex flex-wrap items-center gap-5 bg-gradient-to-r from-amber-50 via-white to-white p-5">
-          <div className="relative"><Avatar name={c.name} size={72} /><span className="absolute -bottom-1 -right-1 text-[1.6rem]">🌟</span></div>
+          <div className="relative"><Avatar name={c.name} size={72} photo={c.photo} /><span className="absolute -bottom-1 -right-1 text-[1.6rem]">🌟</span></div>
           <div className="min-w-0 flex-1">
             <div className="text-[0.75rem] font-bold uppercase tracking-[0.08em] text-amber-700">Contributor of the month · {d.label}</div>
             <Link href={`/u/${c.user_id}`} className="text-[1.625rem] font-extrabold tracking-[-0.04em] hover:text-blue">{c.name}</Link>
@@ -43,7 +43,7 @@ export default function Spotlight() {
           <span className="font-semibold text-muted">Hall of fame</span>
           {past.slice(0, 8).map((h) => (
             <Link key={h.month} href={`/u/${h.user_id}`} className="flex items-center gap-1.5 rounded-full bg-paper py-0.5 pl-0.5 pr-2.5 hover:bg-blue-tint">
-              <Avatar name={h.name} size={20} /><b>{h.name}</b><span className="text-soft">{h.label}</span>
+              <Avatar name={h.name} size={20} photo={h.photo} /><b>{h.name}</b><span className="text-soft">{h.label}</span>
             </Link>
           ))}
         </div>

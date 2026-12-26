@@ -74,6 +74,17 @@ export function ready(): Promise<void> {
       await db`create index if not exists submissions_target on submissions(target_type, target_id)`;
       // community: profile visibility, comments, helpful votes, reports, notifications
       await db`alter table users add column if not exists public_profile boolean not null default true`;
+      // profile photos: small square images (≤ 200 KB) stored in the row; avatar_v changes on every update (0 = none)
+      await db`alter table users add column if not exists avatar bytea`;
+      await db`alter table users add column if not exists avatar_type text`;
+      await db`alter table users add column if not exists avatar_v integer not null default 0`;
+      await db`
+        create table if not exists avatar_reports (
+          user_id integer not null references users(id) on delete cascade,
+          reporter_id integer not null references users(id) on delete cascade,
+          created_at timestamptz not null default now(),
+          primary key (user_id, reporter_id)
+        )`;
       await db`
         create table if not exists comments (
           id serial primary key,

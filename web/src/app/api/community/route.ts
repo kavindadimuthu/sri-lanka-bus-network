@@ -1,5 +1,5 @@
 import { sql, ready } from "@/lib/server/db";
-import { badgesFor, userStats } from "@/lib/server/community";
+import { badgesFor, userStats, withPhotos } from "@/lib/server/community";
 
 // Community page data: leaderboard, wall of recent community work, and what has been checked by people (goal).
 // Only users who keep "show me in the community" on appear; no emails.
@@ -39,9 +39,11 @@ export async function GET(req: Request) {
   ]);
   const allTime = period === "all" ? board : await userStats({ publicOnly: true, limit: 50 });
   const badges = Object.fromEntries(allTime.map((u) => [u.user_id, badgesFor(u).map((b) => b.id)]));
+  const [leaderboard, wallP] = await Promise.all([
+    withPhotos(board.filter((u) => u.points > 0).map((u) => ({ ...u, badges: badges[u.user_id] || [] }))),
+    withPhotos(wall as unknown as Record<string, unknown>[]),
+  ]);
   return Response.json({
-    period,
-    leaderboard: board.filter((u) => u.points > 0).map((u) => ({ ...u, badges: badges[u.user_id] || [] })),
-    wall, checked, totals: totals[0], work,
+    period, leaderboard, wall: wallP, checked, totals: totals[0], work,
   });
 }

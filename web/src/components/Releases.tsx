@@ -7,7 +7,7 @@ import { Copy, Download } from "@/components/icons";
 import { metaP } from "@/lib/data";
 import { postJSON, useMe } from "@/lib/me";
 
-type Credit = { user_id: number; name: string; public: boolean; accepted: number };
+type Credit = { user_id: number; name: string; public: boolean; accepted: number; photo?: string | null };
 type Rel = { id: number; version: string; notes: string | null; released_at: string; credits: Credit[] };
 type Api = { releases: Rel[]; pending: Credit[]; since: string | null };
 
@@ -18,7 +18,7 @@ function People({ credits, empty = "No community fixes in this release." }: { cr
     <div className="flex flex-wrap gap-2">
       {named.map((c) => (
         <Link key={c.user_id} href={`/u/${c.user_id}`} className="flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-3 text-[0.875rem] hover:border-blue/40">
-          <Avatar name={c.name} size={24} /><b>{c.name}</b><span className="text-soft">{c.accepted}</span>
+          <Avatar name={c.name} size={24} photo={c.photo} /><b>{c.name}</b><span className="text-soft">{c.accepted}</span>
         </Link>
       ))}
       {hidden > 0 && <span className="rounded-full bg-paper px-3 py-1.5 text-[0.8125rem] text-muted">and {hidden} contributor{hidden === 1 ? "" : "s"} who prefer not to be named</span>}
@@ -61,7 +61,7 @@ export default function Releases() {
           e.preventDefault(); setMsg(null);
           try {
             const r = await postJSON<{ credited: number; fixes: number }>("/api/releases", f);
-            setMsg({ ok: true, t: `Release recorded: ${r.fixes} fixes from ${r.credited} contributors credited and notified.` });
+            setMsg({ ok: true, t: `Release recorded: ${r.fixes} fix${r.fixes === 1 ? "" : "es"} from ${r.credited} contributor${r.credited === 1 ? "" : "s"} credited and notified.` });
             setF({ ...f, notes: "" }); load();
           } catch (x) { setMsg({ ok: false, t: (x as Error).message }); }
         }}>

@@ -51,7 +51,7 @@ function ProfileMenu() {
       <button onClick={() => setOpenAt(open ? null : path)} aria-haspopup="menu" aria-expanded={open} aria-label="Account menu"
         className="flex items-center gap-1.5 rounded-full p-0.5 pr-1.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white">
         <span className="relative">
-          <Avatar name={user.name} size={38} ring />
+          <Avatar name={user.name} size={38} ring photo={user.photo} />
           {admin && !!openCount && <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-navy bg-mint" />}
         </span>
         <ChevronDown size={16} className={`text-navtext transition ${open ? "rotate-180" : ""}`} />
@@ -59,7 +59,7 @@ function ProfileMenu() {
       {open && (
         <div role="menu" className="absolute right-0 mt-2.5 w-72 overflow-hidden rounded-2xl border border-line bg-white text-ink shadow-[0_12px_32px_#10264733]">
           <div className="flex items-center gap-3 border-b border-line bg-paper px-4 py-3.5">
-            <Avatar name={user.name} size={44} />
+            <Avatar name={user.name} size={44} photo={user.photo} />
             <div className="min-w-0">
               <div className="truncate font-bold">{user.name}</div>
               <div className="truncate text-[0.8125rem] text-muted">{user.email}</div>

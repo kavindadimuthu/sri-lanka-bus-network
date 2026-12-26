@@ -1,6 +1,6 @@
 import { sql, ready } from "@/lib/server/db";
 import { bad, currentUser, sameOrigin } from "@/lib/server/auth";
-import { notify, targetLink } from "@/lib/server/community";
+import { notify, targetLink, withPhotos } from "@/lib/server/community";
 
 const TYPES = new Set(["stop", "route"]);
 const LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|lk|xyz|info|ru|io)\b)/i;
@@ -20,7 +20,7 @@ export async function GET(req: Request) {
     from comments c join users u on u.id = c.user_id
     where c.target_type = ${tt} and c.target_id = ${tid} and c.status = 'visible'
     order by c.created_at`;
-  return Response.json({ comments: rows });
+  return Response.json({ comments: await withPhotos(rows as unknown as Record<string, unknown>[], "user_id", me?.id) });
 }
 
 export async function POST(req: Request) {

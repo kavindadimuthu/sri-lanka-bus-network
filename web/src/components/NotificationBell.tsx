@@ -35,7 +35,12 @@ export default function NotificationBell() {
   }
   return (
     <div ref={box} className="relative">
-      <button onClick={() => setOpenAt(open ? null : path)} aria-label={`Notifications${unread ? ` (${unread} unread)` : ""}`} aria-expanded={open}
+      <button onClick={() => {
+        if (open) { setOpenAt(null); return; }
+        setOpenAt(path);
+        // Opening the bell marks everything read; the blue dots stay until the next refresh so you can see what was new.
+        if (unread > 0) { setUnread(0); postJSON("/api/notifications", {}).catch(() => {}); }
+      }} aria-label={`Notifications${unread ? ` (${unread} unread)` : ""}`} aria-expanded={open}
         className="relative grid h-10 w-10 place-items-center rounded-xl text-navtext hover:bg-white/10 hover:text-white">
         <Bell size={19} />
         {unread > 0 && <span className="absolute right-1 top-1 grid min-w-[1.1rem] place-items-center rounded-full bg-mint px-1 text-[0.625rem] font-extrabold text-navy">{unread > 9 ? "9+" : unread}</span>}

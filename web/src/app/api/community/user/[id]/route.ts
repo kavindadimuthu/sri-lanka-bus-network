@@ -1,6 +1,6 @@
 import { sql, ready } from "@/lib/server/db";
 import { currentUser } from "@/lib/server/auth";
-import { allBadges, ensureSpotlight, userStats } from "@/lib/server/community";
+import { allBadges, ensureSpotlight, userStats, withPhotos } from "@/lib/server/community";
 
 /** Public contributor page data. Hidden profiles are only visible to their owner. */
 export async function GET(_req: Request, ctx: RouteContext<"/api/community/user/[id]">) {
@@ -23,7 +23,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/community/user/
     allBadges(stats),
   ]);
   return Response.json({
-    user: { id: uid, name: stats.name, joined: stats.joined, public: stats.public_profile },
+    user: { id: uid, name: stats.name, joined: stats.joined, public: stats.public_profile, photo: (await withPhotos([{ user_id: uid }], "user_id", me?.id))[0].photo },
     stats, badges, recent, comments: comments[0].n, rank,
   });
 }

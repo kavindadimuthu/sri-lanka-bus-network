@@ -11,7 +11,7 @@ import { metaP, seqP, stopsP, type Meta, type Seq, type Stop } from "@/lib/data"
 import { BADGES, ago, districtExperts, targetHref, targetStop, type Work } from "@/lib/community";
 import { useMe } from "@/lib/me";
 
-type Leader = { user_id: number; name: string; points: number; fixes: number; flags: number; confirms: number; helpful: number; badges: string[] };
+type Leader = { user_id: number; name: string; points: number; fixes: number; flags: number; confirms: number; helpful: number; badges: string[]; photo?: string | null };
 type WallItem = { kind: "accepted" | "confirmed" | "joined" | "comment"; at: string; user_id: number; name: string; verdict: string | null; target_type: string | null; target_id: string | null; target_label: string | null; n: number };
 type Data = {
   period: "month" | "all"; leaderboard: Leader[]; wall: WallItem[]; checked: { target_type: string; target_id: string }[];
@@ -114,7 +114,7 @@ export default function CommunityPage() {
                   <li key={u.user_id}>
                     <Link href={`/u/${u.user_id}`} className={`flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-paper ${u.user_id === user?.id ? "bg-blue-tint/60" : ""}`}>
                       <span className={`w-6 text-center font-extrabold ${i < 3 ? "text-[1.1rem]" : "text-soft"}`}>{i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span>
-                      <Avatar name={u.name} size={32} />
+                      <Avatar name={u.name} size={32} photo={u.photo} />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-semibold">{u.name}</span>
                         <span className="flex items-center gap-1.5 truncate text-[0.75rem] text-soft">{u.fixes + u.flags} accepted · {u.confirms} confirmed

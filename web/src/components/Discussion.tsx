@@ -6,7 +6,7 @@ import { Flag, MessageSquarePlus, Trash2 } from "@/components/icons";
 import { ago } from "@/lib/community";
 import { postJSON, useMe } from "@/lib/me";
 
-type C = { id: number; parent_id: number | null; body: string; created_at: string; user_id: number; user_name: string; public_profile: boolean; helpful: number; voted: boolean; reported: boolean };
+type C = { id: number; parent_id: number | null; body: string; created_at: string; user_id: number; user_name: string; public_profile: boolean; helpful: number; voted: boolean; reported: boolean; photo?: string | null };
 
 /** Public discussion on a stop or route: tips and questions (corrections go through the report form). */
 export default function Discussion({ type, id, label }: { type: "stop" | "route"; id: string; label: string }) {
@@ -52,7 +52,7 @@ export default function Discussion({ type, id, label }: { type: "stop" | "route"
 
   const item = (c: C, isReply = false) => (
     <li key={c.id} id={`comment-${c.id}`} className={`flex gap-3 ${isReply ? "mt-3" : "py-4"}`}>
-      <Avatar name={c.user_name} size={isReply ? 28 : 34} />
+      <Avatar name={c.user_name} size={isReply ? 28 : 34} photo={c.photo} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 text-[0.8125rem]">
           {c.public_profile ? <Link href={`/u/${c.user_id}`} className="font-bold hover:text-blue">{c.user_name}</Link> : <b>{c.user_name}</b>}

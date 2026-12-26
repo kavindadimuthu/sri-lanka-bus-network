@@ -9,16 +9,26 @@ import { Container } from "@/components/ui";
 import { CalendarDays, ChevronRight } from "@/components/icons";
 import { seqP, stopsP, type Seq, type Stop } from "@/lib/data";
 import { BADGES, ago, districtExperts, targetHref, type Work } from "@/lib/community";
-import { useMe } from "@/lib/me";
+import { postJSON, useMe } from "@/lib/me";
 import { TARGETS, VERDICTS, type Target, type Verdict } from "@/lib/review";
 
 type Profile = {
-  user: { id: number; name: string; joined: string; public: boolean };
+  user: { id: number; name: string; joined: string; public: boolean; photo: string | null };
   stats: { points: number; fixes: number; flags: number; confirms: number; helpful: number; sent: number };
   badges: { id: string; label: string; hint: string }[];
   recent: { id: number; target_type: Target; target_id: string; target_label: string | null; verdict: Verdict; reviewed_at: string | null }[];
   comments: number; rank: number | null;
 };
+
+function ReportPhoto({ id }: { id: number }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button className="text-[0.6875rem] text-white/70 underline-offset-2 hover:text-white hover:underline disabled:no-underline" disabled={done}
+      onClick={async () => { if (!confirm("Report this profile photo as inappropriate?")) return; await postJSON(`/api/avatar/${id}/report`, {}).catch(() => {}); setDone(true); }}>
+      {done ? "Reported" : "Report photo"}
+    </button>
+  );
+}
 
 /** Public contributor page (/u/<id>). */
 export default function Contributor() {
@@ -42,7 +52,10 @@ export default function Contributor() {
     <Container className="py-6 space-y-4">
       <section className="rounded-[22px] bg-gradient-to-r from-[#15326a] via-[#183d80] to-[#2059b8] px-6 py-7 sm:px-8 text-white">
         <div className="flex flex-wrap items-center gap-5">
-          <Avatar name={p.user.name} size={80} ring />
+          <div className="flex flex-col items-center gap-1">
+            <Avatar name={p.user.name} size={80} ring photo={p.user.photo} />
+            {p.user.photo && user && user.id !== p.user.id && <ReportPhoto id={p.user.id} />}
+          </div>
           <div className="flex-1 min-w-0">
             <h1 className="text-[2rem] sm:text-[2.5rem] font-extrabold tracking-[-0.05em] leading-tight">{p.user.name}</h1>
             {badges.length > 0 && <div className="mt-2 flex flex-wrap gap-2">{badges.map((b) => <Medal key={b} id={b} size={52} title={BADGES[b]?.label} />)}</div>}
