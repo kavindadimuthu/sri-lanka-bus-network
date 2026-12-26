@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import Avatar from "@/components/Avatar";
+import ShareCard from "@/components/ShareCard";
 import { Container } from "@/components/ui";
 import { CalendarDays, ChevronRight } from "@/components/icons";
 import { seqP, stopsP, type Seq, type Stop } from "@/lib/data";
@@ -57,6 +58,7 @@ export default function Contributor() {
           .map(([k, v]) => <div key={k as string} className="px-4 py-3"><div className="text-[0.8125rem] text-muted">{k}</div><div className="text-[1.5rem] font-extrabold">{v}</div></div>)}
       </div>
       <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr] items-start">
+        <div className="space-y-4">
         <section className="card p-5">
           <h2 className="text-[1.1875rem] font-bold tracking-[-0.03em]">Badges</h2>
           {badges.length === 0 ? <p className="mt-2 text-[0.875rem] text-muted">No badges yet.</p> : (
@@ -64,13 +66,15 @@ export default function Contributor() {
               {badges.map((b) => (
                 <li key={b} className="flex items-center gap-3 rounded-xl bg-paper px-3 py-2.5">
                   <span className="text-[1.5rem]">{BADGES[b]?.emoji}</span>
-                  <span><b>{BADGES[b]?.label}</b><span className="block text-[0.8125rem] text-muted">{b === "district" ? `Top in ${districts.map((d) => d.district).join(", ")}` : BADGES[b]?.hint}</span></span>
+                  <span><b>{BADGES[b]?.label}</b><span className="block text-[0.8125rem] text-muted">{b === "district" ? `Top in ${districts.map((d) => d.district).join(", ")}` : p.badges.find((x) => x.id === b)?.hint || BADGES[b]?.hint}</span></span>
                 </li>
               ))}
             </ul>
           )}
           {user?.id === p.user.id && <Link href="/profile" className="btn-link mt-4 text-[0.875rem]">Your profile and settings<ChevronRight size={14} /></Link>}
         </section>
+        <ShareCard userId={p.user.id} name={p.user.name} mine={user?.id === p.user.id} hidden={!p.user.public} />
+        </div>
         <section className="card overflow-hidden">
           <h2 className="px-5 pt-5 pb-2 text-[1.1875rem] font-bold tracking-[-0.03em]">Accepted contributions</h2>
           {p.recent.length === 0 ? <p className="px-5 pb-5 text-[0.875rem] text-muted">None accepted yet.</p> : (

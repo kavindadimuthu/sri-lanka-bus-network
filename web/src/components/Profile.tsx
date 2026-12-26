@@ -147,7 +147,7 @@ export default function Profile() {
             <h2 className="flex items-center gap-2 text-[1.1875rem] font-bold tracking-[-0.03em]">Community</h2>
             {s && <VisibilitySwitch initial={s.public_profile} />}
             {s && s.badges.length > 0 && <div className="flex flex-wrap gap-1.5">{s.badges.map((b) => <span key={b.id} title={b.hint} className="rounded-full bg-paper px-2.5 py-1 text-[0.8125rem] font-semibold">{BADGES[b.id]?.emoji} {b.label}</span>)}</div>}
-            <Link href={`/u/${user.id}`} className="btn-link text-[0.875rem]">View your public page<ChevronRight size={14} /></Link>
+            <Link href={`/u/${user.id}`} className="btn-link text-[0.875rem]">View your public page and share your card<ChevronRight size={14} /></Link>
           </div>
           <div className="card p-5"><h2 className="mb-3 flex items-center gap-2 text-[1.1875rem] font-bold tracking-[-0.03em]"><Settings size={18} className="text-blue" />Account</h2><NameForm key={user.name} name={user.name} />
             <p className="mt-4 border-t border-line pt-3 text-[0.7812rem] text-soft">Email: {user.email}. To change your email, open an issue on the project&apos;s GitHub page.</p></div>

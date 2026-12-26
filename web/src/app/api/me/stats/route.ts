@@ -1,6 +1,6 @@
 import { sql, ready } from "@/lib/server/db";
 import { bad, currentUser } from "@/lib/server/auth";
-import { badgesFor, userStats } from "@/lib/server/community";
+import { allBadges, userStats } from "@/lib/server/community";
 
 /** Numbers for the profile page and the header menu. */
 export async function GET() {
@@ -27,5 +27,5 @@ export async function GET() {
     admin = { open: open[0].n, decidedThisWeek: week[0].n, contributors: contributors[0].n };
   }
   return Response.json({ joined: joined[0]?.created_at ?? null, public_profile: joined[0]?.public_profile ?? true,
-    points: points?.points ?? 0, badges: points ? badgesFor(points) : [], mine: by, total: Object.values(by).reduce((a, b) => a + b, 0), recent, admin });
+    points: points?.points ?? 0, badges: points ? await allBadges(points) : [], mine: by, total: Object.values(by).reduce((a, b) => a + b, 0), recent, admin });
 }

@@ -39,6 +39,7 @@ export default function Privacy() {
         <li>A <b>sign-in cookie</b> keeps you logged in for 30 days. It is needed for the site to work and is not used for tracking.</li>
         <li><b>Comments</b> you post in a stop or route discussion are public with your name. You can delete them at any time; moderators can hide or delete comments that break the rules. Reports you make about a comment are seen only by moderators.</li>
         <li><b>Community wall, leaderboard and your public page</b> show your name, points, badges and accepted contributions (never your email). Turn off &ldquo;Show me in the community&rdquo; on your profile to leave them.</li>
+        <li><b>Contributor of the month, release credits and contributor cards</b> use the same public details. Hidden profiles are never featured, named in credits or shown on a card to anyone but you.</li>
         <li><b>Notifications</b> (the bell) tell you when your reports are decided or someone replies to you. They stay inside the site; no emails are sent.</li>
       </ul>
 

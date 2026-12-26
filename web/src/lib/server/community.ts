@@ -12,21 +12,22 @@ export type UserStats = {
 };
 
 /** Points and the numbers behind them, for all users or one user; optionally only since a date. */
-export async function userStats(opts: { userId?: number; since?: Date | null; publicOnly?: boolean; limit?: number } = {}): Promise<UserStats[]> {
+export async function userStats(opts: { userId?: number; since?: Date | null; until?: Date | null; publicOnly?: boolean; limit?: number } = {}): Promise<UserStats[]> {
   const db = sql();
   const since = opts.since ?? new Date(0);
+  const until = opts.until ?? new Date("9999-01-01");
   const rows = await db<UserStats[]>`
     with s as (
       select user_id,
-        count(*) filter (where verdict = 'suggest' and status = 'accepted' and coalesce(reviewed_at, created_at) >= ${since}) as fixes,
-        count(*) filter (where verdict in ('suspect', 'comment') and status = 'accepted' and coalesce(reviewed_at, created_at) >= ${since}) as flags,
-        count(distinct target_type || ':' || target_id) filter (where verdict = 'verified' and status <> 'rejected' and created_at >= ${since}) as confirms,
-        count(distinct target_id) filter (where verdict = 'verified' and target_type = 'route' and status <> 'rejected' and created_at >= ${since}) as routes_confirmed,
-        count(*) filter (where created_at >= ${since}) as sent
+        count(*) filter (where verdict = 'suggest' and status = 'accepted' and coalesce(reviewed_at, created_at) >= ${since} and coalesce(reviewed_at, created_at) < ${until}) as fixes,
+        count(*) filter (where verdict in ('suspect', 'comment') and status = 'accepted' and coalesce(reviewed_at, created_at) >= ${since} and coalesce(reviewed_at, created_at) < ${until}) as flags,
+        count(distinct target_type || ':' || target_id) filter (where verdict = 'verified' and status <> 'rejected' and created_at >= ${since} and created_at < ${until}) as confirms,
+        count(distinct target_id) filter (where verdict = 'verified' and target_type = 'route' and status <> 'rejected' and created_at >= ${since} and created_at < ${until}) as routes_confirmed,
+        count(*) filter (where created_at >= ${since} and created_at < ${until}) as sent
       from submissions group by user_id
     ), h as (
       select c.user_id, count(*) as helpful from comment_votes v join comments c on c.id = v.comment_id
-      where c.status = 'visible' and v.created_at >= ${since} group by c.user_id
+      where c.status = 'visible' and v.created_at >= ${since} and v.created_at < ${until} group by c.user_id
     )
     select u.id as user_id, u.name, u.public_profile, u.created_at as joined,
       coalesce(s.fixes, 0)::int as fixes, coalesce(s.flags, 0)::int as flags, coalesce(s.confirms, 0)::int as confirms,
@@ -69,4 +70,65 @@ export function targetLink(type: string, id: string | null): string | null {
   if (type === "route") return `/routes/${safe(id)}`;
   if (type === "route_stop") return `/routes/${safe(id.split("|")[0])}`;
   return null;
+}
+
+// ---- Contributor of the month ----
+// Each month that has ended gets one contributor: the public profile with the most points earned in that month
+// (Sri Lanka time). The pick is stored the first time anyone asks after the month ends, and the person is notified.
+// Admins can replace it with someone else and a note.
+
+const TZ = 5.5 * 3600e3; // Asia/Colombo, no daylight saving
+
+/** "2026-11" for the month before the current one in Sri Lanka. */
+export function lastMonth(now = new Date()): string {
+  const d = new Date(now.getTime() + TZ);
+  const y = d.getUTCMonth() === 0 ? d.getUTCFullYear() - 1 : d.getUTCFullYear();
+  const m = d.getUTCMonth() === 0 ? 12 : d.getUTCMonth();
+  return `${y}-${String(m).padStart(2, "0")}`;
+}
+
+export function monthRange(month: string): [Date, Date] {
+  const [y, m] = month.split("-").map(Number);
+  return [new Date(Date.UTC(y, m - 1, 1) - TZ), new Date(Date.UTC(y, m, 1) - TZ)];
+}
+
+export function monthLabel(month: string): string {
+  const [y, m] = month.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/** Top public contributors in a month (candidates for admins; the first is the automatic pick). */
+export async function monthLeaders(month: string, limit = 5): Promise<UserStats[]> {
+  const [since, until] = monthRange(month);
+  return (await userStats({ since, until, publicOnly: true, limit })).filter((u) => u.points > 0);
+}
+
+/** Make sure last month's pick is stored (and its winner notified). Safe to call on every request. */
+export async function ensureSpotlight(): Promise<void> {
+  const month = lastMonth();
+  const db = sql();
+  const [have] = await db`select 1 from spotlight where month = ${month}`;
+  if (have) return;
+  const [top] = await monthLeaders(month, 1);
+  if (!top) return;
+  const ins = await db`insert into spotlight (month, user_id, points) values (${month}, ${top.user_id}, ${top.points})
+    on conflict (month) do nothing returning month`;
+  if (ins.length) await notify(top.user_id, {
+    kind: "spotlight", title: `You're Pathfinder LK's contributor of the month for ${monthLabel(month)}!`,
+    body: `${top.points} points that month. Thank you! Share your card from your profile.`, link: `/u/${top.user_id}`,
+  });
+}
+
+/** Months a user was contributor of the month, newest first. */
+export async function spotlightMonths(userId: number): Promise<string[]> {
+  const rows = await sql()`select month from spotlight where user_id = ${userId} order by month desc`;
+  return rows.map((r) => r.month as string);
+}
+
+/** Badges plus "Contributor of the month" when they have been picked. */
+export async function allBadges(s: UserStats): Promise<Badge[]> {
+  const b = badgesFor(s);
+  const months = await spotlightMonths(s.user_id);
+  if (months.length) b.unshift({ id: "month", label: "Contributor of the month", hint: months.map(monthLabel).join(", ") });
+  return b;
 }

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   description:
     "Pathfinder LK: find inter-provincial bus routes in Sri Lanka. Every NTC route, stop and fare on a map, with a route finder. Community corrections welcome.",
   applicationName: "Pathfinder LK",
+  metadataBase: new URL("https://pathfinder-lk.vercel.app"),
   openGraph: { title: "Pathfinder LK", description: "Every NTC bus route, stop and fare in Sri Lanka, with a route finder.", images: ["/logo-512.png"], siteName: "Pathfinder LK" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#10294f" };

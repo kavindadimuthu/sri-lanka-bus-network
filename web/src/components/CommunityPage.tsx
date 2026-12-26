@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import Avatar from "@/components/Avatar";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
+import Spotlight from "@/components/Spotlight";
 import { Container, PageBanner } from "@/components/ui";
 import { Check, Flag, MessageSquarePlus, Users } from "@/components/icons";
 import { metaP, seqP, stopsP, type Meta, type Seq, type Stop } from "@/lib/data";
@@ -72,6 +73,8 @@ export default function CommunityPage() {
           <Link href="/about" className="rounded-xl border border-white/30 px-4 py-2 text-[0.875rem] font-semibold text-white hover:bg-white/10">How it works</Link>
         </div>
       </PageBanner>
+
+      <Spotlight />
 
       <section className="card p-5">
         <div className="flex flex-wrap items-end justify-between gap-2">

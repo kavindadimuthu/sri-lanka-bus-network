@@ -139,6 +139,15 @@ export function ready(): Promise<void> {
           created_at timestamptz not null default now()
         )`;
       await db`
+        create table if not exists spotlight (
+          month text primary key,
+          user_id integer not null references users(id) on delete cascade,
+          points integer not null default 0,
+          note text,
+          chosen_by integer references users(id),
+          created_at timestamptz not null default now()
+        )`;
+      await db`
         create table if not exists releases (
           id serial primary key,
           version text not null unique,

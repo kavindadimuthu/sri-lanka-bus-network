@@ -4,6 +4,7 @@ import type { Seq, Stop } from "@/lib/data";
 import { safeId } from "@/lib/data";
 
 export const BADGES: Record<string, { label: string; hint: string; emoji: string }> = {
+  month: { label: "Contributor of the month", hint: "Picked as contributor of the month", emoji: "🌟" },
   first: { label: "First contribution", hint: "Sent a first report", emoji: "🌱" },
   fixes10: { label: "10 accepted", hint: "10 reports accepted", emoji: "🏅" },
   fixes50: { label: "50 accepted", hint: "50 reports accepted", emoji: "🏆" },
