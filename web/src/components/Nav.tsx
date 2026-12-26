@@ -78,6 +78,7 @@ function ProfileMenu() {
                 <ClipboardCheck size={17} className="text-muted" /><span className="flex-1">Review contributions</span>
                 {!!openCount && <span className="rounded-full bg-blue px-2 py-0.5 text-[0.7188rem] font-bold text-white">{openCount}</span>}
               </Link>
+              <Link role="menuitem" href="/admin/users" className={item}><Users size={17} className="text-muted" />Users</Link>
               <Link role="menuitem" href="/insights" className={item}><BarChart3 size={17} className="text-muted" />Insights &amp; analytics</Link>
             </>}
             <div className="mx-3 my-1 border-t border-line" />

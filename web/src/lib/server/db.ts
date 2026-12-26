@@ -78,6 +78,23 @@ export function ready(): Promise<void> {
       await db`alter table users add column if not exists avatar bytea`;
       await db`alter table users add column if not exists avatar_type text`;
       await db`alter table users add column if not exists avatar_v integer not null default 0`;
+      // admin user management: last active, suspend/mute, trusted reviewer badge, private note; every action is audited
+      await db`alter table users add column if not exists last_seen timestamptz`;
+      await db`alter table users add column if not exists suspended_at timestamptz`;
+      await db`alter table users add column if not exists suspend_reason text`;
+      await db`alter table users add column if not exists muted boolean not null default false`;
+      await db`alter table users add column if not exists trusted boolean not null default false`;
+      await db`alter table users add column if not exists admin_note text`;
+      await db`
+        create table if not exists admin_actions (
+          id serial primary key,
+          admin_id integer references users(id) on delete set null,
+          user_id integer references users(id) on delete cascade,
+          action text not null,
+          detail text,
+          created_at timestamptz not null default now()
+        )`;
+      await db`create index if not exists admin_actions_user on admin_actions(user_id, created_at desc)`;
       await db`
         create table if not exists avatar_reports (
           user_id integer not null references users(id) on delete cascade,

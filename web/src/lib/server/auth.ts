@@ -4,7 +4,7 @@ import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
 import { sql, ready } from "./db";
 
-export type User = { id: number; email: string; name: string; role: "contributor" | "admin"; photo?: string | null };
+export type User = { id: number; email: string; name: string; role: "contributor" | "admin"; photo?: string | null; muted?: boolean };
 const COOKIE = "slbn_session";
 
 /** Address of a profile photo; changes with every update so it can be cached forever. */
@@ -48,10 +48,14 @@ export async function currentUser(): Promise<User | null> {
   try {
     const { payload } = await jwtVerify(token, secret());
     await ready();
-    const rows = await sql()<(Omit<User, "photo"> & { avatar_v: number })[]>`select id, email, name, role, avatar_v from users where id = ${Number(payload.uid)}`;
+    const rows = await sql()<(Omit<User, "photo"> & { avatar_v: number; suspended_at: Date | null; last_seen: Date | null })[]>`
+      select id, email, name, role, avatar_v, muted, suspended_at, last_seen from users where id = ${Number(payload.uid)}`;
     const r = rows[0];
-    if (!r) return null;
-    const { avatar_v, ...rest } = r;
+    if (!r || r.suspended_at) return null; // suspended accounts lose their session everywhere
+    // "last active", written at most every 10 minutes
+    if (!r.last_seen || Date.now() - new Date(r.last_seen).getTime() > 600e3) await sql()`update users set last_seen = now() where id = ${r.id}`;
+    const { avatar_v, suspended_at: _s, last_seen: _l, ...rest } = r;
+    void _s; void _l;
     const u: User = { ...rest, photo: photoUrl(r.id, avatar_v) };
     // ADMIN_EMAILS is the source of truth for admins
     const role = isAdminEmail(u.email) ? "admin" : "contributor";

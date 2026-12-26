@@ -27,7 +27,7 @@ export const STATUSES = { open: "Open", accepted: "Accepted", rejected: "Rejecte
 export type Status = keyof typeof STATUSES;
 
 export type Submission = {
-  id: number; user_id: number; user_name?: string; user_email?: string; dataset_version: string | null;
+  id: number; user_id: number; user_name?: string; user_email?: string; user_trusted?: boolean; dataset_version: string | null;
   target_type: Target; target_id: string | null; target_label: string | null; verdict: Verdict; reasons: string[];
   note: string | null; sug_lat: number | null; sug_lon: number | null; sug_name_si: string | null; sug_name_en: string | null;
   sug_name_ta: string | null; sug_stop_type: string | null; sug_same_as: string | null; snapshot: Record<string, unknown> | null;

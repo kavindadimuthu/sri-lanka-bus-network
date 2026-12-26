@@ -35,6 +35,7 @@ export async function POST(req: Request) {
   if (LINK.test(body) && me.role !== "admin") return bad("Links aren't allowed in comments.");
   await ready();
   const db = sql();
+  if (me.muted) return bad("Commenting is turned off for your account. You can still send reports.", 403);
   const recent = await db`select count(*)::int as n from comments where user_id = ${me.id} and created_at > now() - interval '10 minutes'`;
   if (recent[0].n >= 10) return bad("You're commenting very fast. Please wait a few minutes.", 429);
   let parent: { id: number; user_id: number; parent_id: number | null } | undefined;

@@ -94,7 +94,7 @@ export default function Admin() {
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs text-soft">#{s.id}</span>
                     <span className={`chip border-transparent ${STATUS_CLS[s.status]}`}>{STATUSES[s.status]}</span>
-                    <span className="text-xs text-soft truncate">{s.user_name} · {new Date(s.created_at).toLocaleDateString()}</span>
+                    <span className="text-xs text-soft truncate">{s.user_name}{s.user_trusted && <span className="ml-1 rounded bg-emerald-50 px-1 font-semibold text-emerald-700">✓ Trusted</span>} · {new Date(s.created_at).toLocaleDateString()}</span>
                   </div>
                   <div className="mt-1 font-medium truncate">{s.target_label || TARGETS[s.target_type]}</div>
                   <div className="text-xs text-muted truncate">{VERDICTS[s.verdict]}{s.reasons?.length ? ` · ${s.reasons.map((r) => REASONS[r] || r).join(", ")}` : ""}</div>
@@ -125,7 +125,7 @@ export default function Admin() {
                 <div className="font-medium">{VERDICTS[sel.verdict]}</div>
                 {sel.reasons?.length > 0 && <div className="mt-1 flex flex-wrap gap-1">{sel.reasons.map((r) => <span key={r} className="chip border-line bg-white">{REASONS[r] || r}</span>)}</div>}
                 {sel.note && <p className="mt-2 whitespace-pre-wrap">{sel.note}</p>}
-                <div className="mt-2 text-xs text-soft">by {sel.user_name} ({sel.user_email}) · {new Date(sel.created_at).toLocaleString()}</div>
+                <div className="mt-2 text-xs text-soft">by <Link href={`/admin/users/${sel.user_id}`} className="font-semibold text-blue hover:underline">{sel.user_name}</Link> ({sel.user_email}){sel.user_trusted && <span className="ml-1 rounded bg-emerald-50 px-1 font-semibold text-emerald-700">✓ Trusted</span>} · {new Date(sel.created_at).toLocaleString()}</div>
               </div>
               {(sel.sug_name_en || sel.sug_name_si || sel.sug_name_ta || sel.sug_stop_type || sel.sug_same_as || sel.sug_lat != null) && (
                 <table className="w-full text-xs">
