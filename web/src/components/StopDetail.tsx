@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import StopDepartures from "@/components/StopDepartures";
 import Map, { type MapPoint } from "@/components/Map";
 import Community from "@/components/Community";
 import { Breadcrumb, CardHeader, ConfBadge, Container, Loading, RouteChip, RowArrow, SearchInput } from "@/components/ui";
@@ -86,6 +87,7 @@ export default function StopDetail({ stopId }: { stopId?: string }) {
             </div>
           </div>
           <div className="space-y-4">
+            {seq && <StopDepartures stop={stop} serving={serving.map((x) => x.r)} stops={stops} seq={seq} />}
             <div className="card overflow-hidden">
               <CardHeader title="Routes at this stop" sub={`${shown.length === serving.length ? "All" : shown.length} of ${serving.length} shown`} right={<span className="rounded-lg bg-blue-tint px-2 py-1 text-[0.7812rem] font-bold text-blue">{serving.length} routes</span>} />
               <div className="px-3 pb-2"><SearchInput value={filter} onChange={setFilter} placeholder="Filter by route number or destination" /></div>

@@ -63,12 +63,12 @@ export async function offlineStatus(): Promise<{ saved: number; total: number }>
   return { saved: routes.filter((r) => have.has(decodeURIComponent(shapeUrl(r.id))) || have.has(shapeUrl(r.id))).length, total: routes.length };
 }
 
-/** Saves every route's road shape and the data files, so all route pages work without a connection. */
+/** Saves every route's road shape, the timetables and the data files, so all route pages work without a connection. */
 export async function downloadForOffline(onProgress: (done: number, total: number) => void): Promise<void> {
   const cache = await caches.open(DATA);
   for (const f of ["/data/meta.json", "/data/stops.json", "/data/routes.json", "/data/seq.json", "/data/overview.json"]) await cache.add(f).catch(() => {});
   const routes = await routesP();
-  const urls = routes.map((r) => shapeUrl(r.id));
+  const urls = [...routes.map((r) => shapeUrl(r.id)), ...routes.filter((r) => r.tt).map((r) => `/data/timetables/${encodeURIComponent(safeId(r.id))}.json`)];
   let done = 0;
   const queue = [...urls];
   await Promise.all(Array.from({ length: 8 }, async () => {

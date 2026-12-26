@@ -12,8 +12,9 @@ import { ArrowRight, ArrowUpDown, Calendar, ChevronRight, CircleDot, Crosshair, 
 import { Container } from "@/components/ui";
 import { FareServiceNote, FareServicePicker } from "@/components/FareService";
 import { track } from "@/lib/track";
+import { inputClock, legDepartures, nowMinutes, parseClock, pick, useRuns, type DayType, type Dep, type Run, type When } from "@/lib/schedule";
 import {
-  decodePolyline, duration, fareFor, findTrips, hav, metaP, overviewP, routesP, safeId, seqP, shapeP, stopsP,
+  clock, decodePolyline, duration, fareFor, findTrips, hav, metaP, overviewP, routesP, safeId, seqP, shapeP, stopsP,
   type Meta, type Route, type Seq, type Service, type Stop, type Trip,
 } from "@/lib/data";
 
@@ -41,6 +42,7 @@ export default function Planner() {
   const [picked, setSel] = useState<Trip | null>(null);
   const [shapes, setShapes] = useState<Record<string, [number, number][]>>({});
   const [locating, setLocating] = useState(false);
+  const [when, setWhen] = useState<When>(() => ({ mode: "now", at: nowMinutes(), day: "normal" }));
 
   useEffect(() => {
     Promise.all([stopsP(), routesP(), seqP(), metaP()]).then(([s, r, q, m]) => {
@@ -51,6 +53,8 @@ export default function Planner() {
       if (f) setFrom(s.find((x) => x.id === f) || null);
       else if (home) setFrom(s.find((x) => x.id === home) || null); // the user's home stop
       if (t) setTo(s.find((x) => x.id === t) || null);
+      const at = parseClock(sp.get("at")), mode = sp.get("mode");
+      if (at != null || sp.get("day") === "special") setWhen({ mode: at == null ? "now" : mode === "arr" ? "arr" : "dep", at: at ?? nowMinutes(), day: sp.get("day") === "special" ? "special" : "normal" });
     });
     overviewP().then(setOverview);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- load once; the URL is only read at start
@@ -80,9 +84,15 @@ export default function Planner() {
   useEffect(() => {
     // keep the trip in the address (shareable), without a router round trip: that would fail and loop offline
     if (!from || !to) return;
-    const url = `/?${new URLSearchParams({ from: from.id, to: to.id })}`;
+    const q = new URLSearchParams({ from: from.id, to: to.id });
+    if (when.mode !== "now") { q.set("at", inputClock(when.at)); if (when.mode === "arr") q.set("mode", "arr"); }
+    if (when.day === "special") q.set("day", "special");
+    const url = `/?${q}`;
     if (location.pathname + location.search !== url) window.history.replaceState(null, "", url);
-  }, [from, to]);
+  }, [from, to, when]);
+  // timetables of the routes in the results
+  const ttIds = useMemo(() => res ? [...new Set([...res.direct, ...res.transfer].flatMap((t) => t.legs.map((l) => l.route)))].filter((id) => routeById[id]?.tt).sort() : [], [res, routeById]);
+  const runs = useRuns(ttIds);
 
   useEffect(() => {
     if (!sel) return;
@@ -140,6 +150,7 @@ export default function Planner() {
                 className="absolute right-4 top-1/2 z-10 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-xl border border-line bg-white text-ink shadow-sm hover:bg-blue-tint"><ArrowUpDown size={16} /></button>
               <StopPicker boxed label="To" icon={<MapPin size={18} />} stops={stops} value={to} onChange={setTo} placeholder="Destination town or stop" />
             </div>
+            <WhenPicker when={when} setWhen={setWhen} />
             <button className="btn-primary mt-3 w-full justify-between py-3 text-[0.9375rem]" disabled={!from || !to}
               onClick={() => document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
               {from && to && res ? `${res.direct.length + res.transfer.length ? `${res.direct.length} direct, ${res.transfer.length} with a change` : "No bus found"}` : "Find a path"}<ArrowRight size={17} />
@@ -165,7 +176,7 @@ export default function Planner() {
                   <FareServiceNote service={cfg.fareService} className="basis-full" />
                 </div>
               )}
-              <Results res={res} sel={sel} setSel={setSel} stops={stops} routeById={routeById} showFares={cfg.showFares} meta={meta} service={cfg.fareService} />
+              <Results res={res} sel={sel} setSel={setSel} stops={stops} routeById={routeById} showFares={cfg.showFares} meta={meta} service={cfg.fareService} when={when} runs={runs} seq={seq!} />
             </div>
           )}
           {!res && (saved.length > 0 || recent.length > 0) && (
@@ -220,10 +231,60 @@ export default function Planner() {
   );
 }
 
-function Results({ res, sel, setSel, stops, routeById, showFares, meta, service }: {
+const CHANGE_MIN = 5; // minimum time to change buses
+
+function WhenPicker({ when, setWhen }: { when: When; setWhen: (w: When) => void }) {
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-2 text-[0.8438rem]">
+      <label className="sr-only" htmlFor="when-mode">When</label>
+      <select id="when-mode" value={when.mode} onChange={(e) => setWhen({ ...when, mode: e.target.value as When["mode"], at: e.target.value === "now" ? nowMinutes() : when.at })}
+        className="rounded-lg border border-line bg-white px-2.5 py-2 font-semibold">
+        <option value="now">Leave now</option><option value="dep">Leave at</option><option value="arr">Arrive by</option>
+      </select>
+      {when.mode !== "now" && (
+        <input type="time" aria-label={when.mode === "arr" ? "Arrive by time" : "Leave at time"} value={inputClock(when.at)} step={300}
+          onChange={(e) => { const m = parseClock(e.target.value); if (m != null) setWhen({ ...when, at: m }); }}
+          className="rounded-lg border border-line bg-white px-2.5 py-1.5 font-semibold tabular-nums" />
+      )}
+      <select aria-label="Day type" value={when.day} onChange={(e) => setWhen({ ...when, day: e.target.value as DayType })}
+        className="rounded-lg border border-line bg-white px-2.5 py-2 font-semibold">
+        <option value="normal">Normal day</option><option value="special">Special day (holiday)</option>
+      </select>
+    </div>
+  );
+}
+
+const svcTag = (d: Dep) => d.run.service !== "normal" ? <span className="ml-1 rounded bg-[#fff1d6] px-1 text-[0.6875rem] font-semibold text-[#8a5a00]">{d.run.service === "luxury" ? "Luxury" : "Semi-lux"}</span> : null;
+
+/** "6:35 → 9:10" with estimated times in a lighter weight */
+function DepTimes({ d }: { d: Dep & { tomorrow?: boolean } }) {
+  return (
+    <span className="whitespace-nowrap tabular-nums">
+      <b className={d.depPrinted ? "" : "font-semibold text-muted"}>{clock(d.dep)}</b>{d.arr != null && <> → <span className={d.arrPrinted ? "" : "text-muted"}>{clock(d.arr)}</span></>}
+      {svcTag(d)}
+      {d.tomorrow && <span className="ml-1 text-[0.6875rem] text-soft">next day</span>}
+    </span>
+  );
+}
+
+function Results({ res, sel, setSel, stops, routeById, showFares, meta, service, when, runs, seq }: {
   res: { direct: Trip[]; transfer: Trip[] }; sel: Trip | null; setSel: (t: Trip) => void; stops: Stop[]; routeById: Record<string, Route>; showFares: boolean;
-  meta: Meta; service: Service;
+  meta: Meta; service: Service; when: When; runs: Record<string, Run[]>; seq: Seq;
 }) {
+  const deps = (route: string, a: number, b: number) => runs[route] ? legDepartures(runs[route], seq[route][0], a, b, when.day) : null;
+  /** a change trip with both buses timed: the next (or last arriving) chains of first bus + first bus after it */
+  const chains = (t: Trip) => {
+    const [l1, l2] = t.legs, d1 = deps(l1.route, l1.from, l1.to), d2 = deps(l2.route, l2.from, l2.to);
+    if (!d1 || !d2) return null;
+    const all = d1.map((a) => {
+      const b = d2.find((x) => a.arr != null && a.dep < 1440 && x.dep >= a.arr + CHANGE_MIN);
+      return b ? { a, b } : null;
+    }).filter(Boolean) as { a: Dep; b: Dep }[];
+    // drop chains that wait for the same second bus as a later first bus (take the latest first bus)
+    const best = all.filter((c, i) => !all.slice(i + 1).some((x) => x.b === c.b));
+    const list = when.mode === "arr" ? best.filter((c) => c.b.arr != null && c.b.arr <= when.at).slice(-2) : best.filter((c) => c.a.dep % 1440 >= when.at).slice(0, 2);
+    return list;
+  };
   const fare = (stages: number) => fareFor(meta, stages, service);
   // journey time of a leg: the route's own minutes per fare stage (from its timetable, or estimated from road length)
   const legMin = (rid: string, stages: number) => { const r = routeById[rid]; return r?.jm && r.stages ? Math.round((r.jm / r.stages) * stages) : null; };
@@ -233,6 +294,7 @@ function Results({ res, sel, setSel, stops, routeById, showFares, meta, service 
     return <div className="card p-5 text-[0.9375rem]">No route found with at most one change. Try a nearby bigger town.</div>;
   const item = (t: Trip, i: number) => {
     const on = sel === t;
+    const ch = t.legs.length > 1 ? chains(t) : null;
     return (
       <li key={i}>
         <div role="button" tabIndex={0} onClick={() => setSel(t)} onKeyDown={(e) => e.key === "Enter" && setSel(t)}
@@ -250,10 +312,15 @@ function Results({ res, sel, setSel, stops, routeById, showFares, meta, service 
                   <span className="truncate">{stops[l.from].en} → {stops[l.to].en} · {l.stages} stage{l.stages === 1 ? "" : "s"}{legMin(l.route, l.stages) ? ` · about ${duration(legMin(l.route, l.stages)!)}` : ""}</span>
                   <Link href={`/routes/${safeId(l.route)}`} onClick={(e) => e.stopPropagation()} className="btn-link text-[0.8125rem] shrink-0">Route<ChevronRight size={14} /></Link>
                 </div>
+                {(t.legs.length === 1 || (k === 0 && ch == null)) && <LegTimes d={deps(l.route, l.from, l.to)} hasTT={!!r?.tt} when={when} />}
               </div>
             );
           })}
-          {t.legs.length > 1 && <div className="mt-3 rounded-lg bg-paper px-3 py-2 text-[0.8125rem]">Change at <b>{stops[t.transfer!].en}</b>{showFares && total(t) != null && <> · total about <b>Rs. {total(t)!.toFixed(0)}</b></>}{tripMin(t) ? <> · about <b>{duration(tripMin(t)!)}</b> on the buses</> : null}</div>}
+          {t.legs.length > 1 && <div className="mt-3 rounded-lg bg-paper px-3 py-2 text-[0.8125rem]">Change at <b>{stops[t.transfer!].en}</b>{showFares && total(t) != null && <> · total about <b>Rs. {total(t)!.toFixed(0)}</b></>}{tripMin(t) ? <> · about <b>{duration(tripMin(t)!)}</b> on the buses</> : null}
+            {ch && (ch.length ? <div className="mt-1.5 space-y-0.5 tabular-nums">{ch.map(({ a, b }, j) => (
+              <div key={j}>Leave <b>{clock(a.dep)}</b>{svcTag(a)}, at {stops[t.transfer!].en} {clock(a.arr!)}, next bus <b>{clock(b.dep)}</b>{svcTag(b)}, arrive <b>{clock(b.arr!)}</b> <span className="text-muted">({duration(b.arr! - a.dep)})</span></div>
+            ))}</div> : <div className="mt-1 text-muted">No timed connection {when.mode === "arr" ? "arrives by then" : "later that day"} in the timetables.</div>)}
+            {!ch && t.legs.some((l) => routeById[l.route]?.tt) && <div className="mt-1 text-muted">{t.legs.every((l) => routeById[l.route]?.tt) ? "Loading times…" : "Only one of the two buses has a timetable."}</div>}</div>}
         </div>
       </li>
     );
@@ -262,7 +329,20 @@ function Results({ res, sel, setSel, stops, routeById, showFares, meta, service 
     <div className="space-y-5">
       {res.direct.length > 0 && <div><h2 className="mb-2.5 text-[0.9375rem] font-bold">Direct buses <span className="font-normal text-muted">({res.direct.length})</span></h2><ul className="space-y-2.5">{res.direct.map(item)}</ul></div>}
       {res.transfer.length > 0 && <div><h2 className="mb-2.5 text-[0.9375rem] font-bold">With one change</h2><ul className="space-y-2.5">{res.transfer.map(item)}</ul></div>}
-      <p className="text-[0.7812rem] text-soft">Fares are estimates from the NTC normal fare scale. Check with the conductor; timetables are not included.</p>
+      <p className="text-[0.7812rem] text-soft">Fares are estimates from the NTC fare tables; check with the conductor. Bus times are scheduled times from NTC timetables (lighter times are estimated between timing points), not live times.</p>
+    </div>
+  );
+}
+
+function LegTimes({ d, hasTT, when }: { d: Dep[] | null; hasTT: boolean; when: When }) {
+  if (!hasTT) return null;
+  if (!d) return <div className="mt-1 text-[0.8125rem] text-soft">Loading times…</div>;
+  if (!d.length) return <div className="mt-1 text-[0.8125rem] text-soft">No bus in the timetable runs this whole way{when.day === "special" ? " on special days" : ""}.</div>;
+  const shown = pick(d, when);
+  return (
+    <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-[0.8125rem]">
+      <span className="text-muted">{when.mode === "arr" ? "Arrive by:" : when.mode === "dep" ? "From then:" : "Next:"}</span>
+      {shown.length ? shown.map((x, i) => <DepTimes key={i} d={x} />) : <span className="text-soft">none in time; first bus {clock(d[0].dep)}</span>}
     </div>
   );
 }

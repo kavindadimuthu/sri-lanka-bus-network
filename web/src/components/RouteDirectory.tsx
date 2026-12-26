@@ -23,6 +23,7 @@ export default function RouteDirectory() {
   const [q, setQ] = useState("");
   const [type, setType] = useState("");
   const [prov, setProv] = useState("");
+  const [has, setHas] = useState<"" | "tt" | "lux">("");
   const [meta, setMeta] = useState<Meta | null>(null);
   useEffect(() => { routesP().then(setRoutes); metaP().then(setMeta).catch(() => {}); }, []);
   const svc = st.fareService;
@@ -34,13 +35,14 @@ export default function RouteDirectory() {
     return routes
       .filter((r) => !type || r.type === type)
       .filter((r) => !prov || r.prov.includes(prov))
+      .filter((r) => !has || (has === "tt" ? r.tt : r.sv?.length))
       .filter((r) => !n || norm(r.id).startsWith(n) || [r.o, r.d, r.via, r.o_si, r.d_si, ...r.dist].some((x) => x && norm(x).includes(n)))
       .sort(st.routeSort === "fare" ? (a, b) => (a.fare ?? 1e9) - (b.fare ?? 1e9)
         : st.routeSort === "distance" ? (a, b) => (a.km ?? 1e9) - (b.km ?? 1e9)
         : st.routeSort === "stops" ? (a, b) => a.n - b.n
         : (a, b) => routeKey(a.id).localeCompare(routeKey(b.id)));
-  }, [routes, q, type, prov, st.routeSort]);
-  const fkey = `${q}|${type}|${prov}|${st.routeSort}|${PER}`;
+  }, [routes, q, type, prov, has, st.routeSort]);
+  const fkey = `${q}|${type}|${prov}|${has}|${st.routeSort}|${PER}`;
   const [pg, setPg] = useState({ key: "", page: 0 });
   const page = pg.key === fkey ? pg.page : 0;
   const setPage = (p: number) => setPg({ key: fkey, page: p });
@@ -62,6 +64,12 @@ export default function RouteDirectory() {
       <div className="flex items-center justify-between px-1 text-[0.8125rem] font-semibold text-muted">
         <span>{list.length.toLocaleString()} route{list.length === 1 ? "" : "s"} · <span className="font-normal">numbers like 001-002 are variants of 001; numbers joined with / are through routes</span></span>
         <Pager page={page} pages={pages} setPage={setPage} />
+      </div>
+      <div role="radiogroup" aria-label="Show" className="flex flex-wrap gap-1.5 px-1">
+        {([["", "All routes"], ["tt", `With timetable (${routes.filter((r) => r.tt).length})`], ["lux", `Luxury or semi-luxury buses (${routes.filter((r) => r.sv?.length).length})`]] as const).map(([v, l]) => (
+          <button key={v} role="radio" aria-checked={has === v} onClick={() => setHas(v)}
+            className={`rounded-full border px-3 py-1 text-[0.8125rem] font-semibold ${has === v ? "border-blue bg-blue text-white" : "border-line bg-white text-muted hover:text-ink"}`}>{l}</button>
+        ))}
       </div>
       <div className="card overflow-hidden">
         <table className="w-full text-[0.9375rem] hidden md:table">

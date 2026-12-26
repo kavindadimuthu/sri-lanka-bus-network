@@ -34,7 +34,8 @@ export default function About() {
         </section>
         <section className="card p-6 space-y-3 text-[0.9375rem] leading-7 text-muted">
           <h2 className="text-[1.3125rem] font-bold tracking-[-0.03em] text-ink">Routes, fares and maps</h2>
-          <p>Every route, stop order and fare comes from the National Transport Commission (NTC) normal fare tables. Expressway services use a separate fare table and are not included; timetables are not included.</p>
+          <p>Every route, stop order and fare comes from the National Transport Commission (NTC) normal fare tables. Expressway services use a separate fare table and are not included.</p>
+          <p>Bus times come from the timetables the NTC publishes, for the routes that have one. They are scheduled times, not live times; times between the printed timing points are estimated from the road distance.</p>
           <p>Stop positions were found automatically from OpenStreetMap and Google Maps. Maps use OpenStreetMap data through OpenFreeMap. The data is open: see the <a className="font-semibold text-blue hover:underline" href={REPO}>Sri Lanka bus network dataset</a>.</p>
         </section>
         <section className="card p-6 text-[0.9375rem] leading-7 text-muted">

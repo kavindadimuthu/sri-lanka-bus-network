@@ -17,7 +17,7 @@ entry below lists how many stop IDs were added, retired or renamed (from `work/s
   2012 timetables (to add later). First routes in phase 2: Colombo - Kegalle (with the Warakapola and
   Galapitamada short trips), Kandy - Colombo luxury (normal and special days) and Matara - Colombo, typed into
   `sources/timetables/ntc/` and checked by `scripts/timetables.py` (new pipeline stage `timetables`). New files
-  `timetable_sources.csv`, `trips.csv` (586 trips) and `trip_times.csv` (times at every stop: printed, from the
+  `timetable_sources.csv`, `trips.csv` and `trip_times.csv` (times at every stop: printed, from the
   timetable's section running times, or estimated by road distance). GTFS gets `trips.txt`, `stop_times.txt`,
   `calendar.txt` and `feed_info.txt` for these routes (special-day trips left out: NTC does not say which days
   they are). `routes.csv` gets `journey_min` and `journey_min_source`: from the timetable where there is one,
