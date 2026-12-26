@@ -75,7 +75,9 @@ def main():
         s = seq.setdefault(row["route_id"], [[], []])
         s[0].append(idx[row["stop_id"]])
         s[1].append(int(row["stage"]))
-    fares = [[int(r["stages_travelled"]), float(r["fare_lkr"])] for r in csv.DictReader(open(os.path.join(D, "fare_scale.csv")))]
+    # [stages, normal, semi-luxury, luxury]; normal stays second so older cached pages still read it
+    fares = [[int(r["stages_travelled"]), float(r["fare_lkr"]), float(r["fare_semi_luxury_lkr"]), float(r["fare_luxury_lkr"])]
+             for r in csv.DictReader(open(os.path.join(D, "fare_scale.csv")))]
     gj = json.load(open(os.path.join(D, "route_shapes.geojson")))
     overview = {}
     for f in gj["features"]:

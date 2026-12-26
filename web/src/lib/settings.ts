@@ -2,7 +2,7 @@
 // Personal display settings, saved items and recent searches. Kept in the browser (localStorage) only:
 // nothing here is sent to the server.
 import { useSyncExternalStore } from "react";
-import { safeId } from "@/lib/data";
+import { safeId, type Service } from "@/lib/data";
 
 export type Settings = {
   textSize: "sm" | "md" | "lg" | "xl";
@@ -19,6 +19,7 @@ export type Settings = {
   stopSort: "routes" | "name";
   perPage: 25 | 50 | 100;
   showFares: boolean;
+  fareService: Service;
   showAccuracy: boolean;
   showCommunity: boolean;
   showNearby: boolean;
@@ -39,7 +40,7 @@ export const DEFAULTS: Settings = {
   stopFilters: { district: true, type: true, sort: true },
   stopSort: "routes",
   perPage: 50,
-  showFares: true, showAccuracy: true, showCommunity: true, showNearby: true,
+  showFares: true, fareService: "normal", showAccuracy: true, showCommunity: true, showNearby: true,
   mapStyle: "color", showEstimated: true, homeNetwork: true,
   homeStop: null, showTransfers: true,
 };

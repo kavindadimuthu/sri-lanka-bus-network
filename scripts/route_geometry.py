@@ -2,14 +2,37 @@
 """Stage 2: per route, build the road path through located stops (anchors), reject inconsistent
 anchors, put anchors on the road, and estimate an on-road position for every unlocated stage.
 
-Input : work/occ.json (+ optional work/occ_google.json overrides from stage 3)
+Input : work/occ.json (+ optional work/occ_google.json overrides from stage 3; with USE_LOCAL also
+        work/occ_local.json and work/occ_pins.json, the Google bus-stop pins from locate_pins.py)
 Output: work/occ_geo.json, work/route_paths.json
 """
-import json, os, sys, collections, math
+import json, os, sys, collections, math, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import WORK, hav, Line, osrm_route
 
 KM_ROAD_PER_STAGE = 1.9
+# Geocoding answers that are only an area centre (village, GN/DS division, neighbourhood) or a road cannot place a
+# named facility (junction, school, office, temple ...): they are refused for those stops so a better source can win
+AREA_TYPES = {"locality", "sublocality", "sublocality_level_1", "neighborhood", "administrative_area_level_3",
+              "administrative_area_level_4", "route"}
+PLACE_NAME_TYPES = {"locality", "town"}
+
+
+def weak_geocode(a, o):
+    """reason text when a Geocoding answer cannot place this named facility, else None"""
+    if a.get("src") != "google_geocode" or o["stop_type"] in PLACE_NAME_TYPES:
+        return None
+    area = set(a.get("types", [])) & AREA_TYPES
+    if area:
+        return f"Geocoding returned only an area centre or a road ({', '.join(sorted(area))}), not the named {o['stop_type']}"
+    # an establishment matched only through its address (e.g. a guesthouse called "A2" in Mahalewaya)
+    from rapidfuzz import fuzz
+    from sinhala_text import match_key, romanise, expand_abbr_si
+    mine = match_key(romanise(expand_abbr_si(o["core_si"])))[0]
+    theirs = match_key(a.get("name") or "")[0]
+    if mine and (len(theirs) < 3 or fuzz.partial_ratio(mine, theirs) < 85):
+        return f"Geocoding returned '{a.get('name')}', a place in that area whose own name does not match"
+    return None
 
 
 def leg_bad(leg_km, gap):
@@ -71,7 +94,10 @@ def process(route_occ, _depth=0):
         if r:
             legs = r["legs"]
             for k in range(1, len(anchors) - 1):
-                if anchors[k]["anchor"].get("cat") in ("bus_stop", "bus_station"):
+                a_ = anchors[k]["anchor"]
+                # buses do turn into bus stands: OSM stops/stations and Google bus stations are never detours
+                if (a_.get("cat") in ("bus_stop", "bus_station", "google:bus_station") or "bus_station" in a_.get("types", [])
+                        or re.search(r"bus (stand|station|terminal)|central bus", (a_.get("name") or "").lower())):
                     continue
                 direct = osrm_route([pts[k - 1], pts[k + 1]], overview="false")
                 if direct and legs[k - 1] + legs[k] - direct["distance"] > 600 + 0.25 * direct["distance"]:
@@ -165,14 +191,29 @@ def main():
     google = json.load(open(gpath)) if os.path.exists(gpath) else {}
     lpath = os.path.join(WORK, "occ_local.json")
     local = json.load(open(lpath)) if (os.path.exists(lpath) and os.environ.get("USE_LOCAL")) else {}
+    ppath = os.path.join(WORK, "occ_pins.json")
+    pins = json.load(open(ppath)) if (os.path.exists(ppath) and os.environ.get("USE_LOCAL")) else {}
+    n_weak = 0
     by = collections.defaultdict(list)
     for o in occ:
         for k in ("anchor", "rejected", "spur", "ch", "pos", "geo", "uncert_km", "bracket", "ref_stage", "snap_m", "resid_km",
                   "resid_two_sided", "rej_log", "anchor_layer"):
             o.pop(k, None)
         gk = f'{o["route"]}|{o["stage"]}'
-        # one candidate per stage, by priority: Google result > relaxed local OSM match > OSM route matching
-        if gk in google:
+        # one candidate per stage, by priority: Google bus-stop pin > Google result > relaxed local OSM match >
+        # OSM route matching. A Geocoding area/road answer for a named facility is refused (kept in the log).
+        g = google.get(gk)
+        why = weak_geocode(g, o) if g else None
+        if why:
+            o.setdefault("rej_log", []).append({
+                "layer": "google", "src": g.get("src"), "id": g.get("place_id"), "name": g.get("name"),
+                "reason": "weak_geocode", "detail": why})
+            google_ok = False; n_weak += 1
+        else:
+            google_ok = g is not None
+        if gk in pins:
+            o["anchor"], o["anchor_layer"] = pins[gk], "google_pin"
+        elif google_ok:
             o["anchor"], o["anchor_layer"] = google[gk], "google"
         elif gk in local:
             o["anchor"], o["anchor_layer"] = local[gk], "osm_local"
@@ -190,7 +231,8 @@ def main():
     json.dump(out, open(os.path.join(WORK, "occ_geo.json"), "w"), ensure_ascii=False)
     json.dump(paths, open(os.path.join(WORK, "route_paths.json"), "w"))
     c = collections.Counter(o["geo"] for o in out)
-    print(dict(c), dict(flags), "routes with path", len(paths))
+    print(dict(c), dict(flags), "routes with path", len(paths), "| pins offered", len(pins),
+          "| weak geocodes refused", n_weak)
 
 
 if __name__ == "__main__":

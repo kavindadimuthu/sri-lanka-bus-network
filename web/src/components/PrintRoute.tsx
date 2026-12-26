@@ -1,9 +1,10 @@
 "use client";
-import type { Meta, Route, Stop } from "@/lib/data";
+import { fareFor, SERVICES, type Meta, type Route, type Stop } from "@/lib/data";
 
 /** Printable route sheet: hidden on screen, shown only when printing (window.print()). */
 export default function PrintRoute({ route, rows, meta }: { route: Route; rows: { stop: Stop; stage: number; k: number }[]; meta: Meta | null }) {
-  const fareAt = (stage: number) => meta?.fares.find((f) => f[0] === stage)?.[1];
+  const services = SERVICES.filter((s) => fareFor(meta, 1, s.id) != null);   // older data: normal only
+  const money = (v: number | null) => (v != null ? v.toFixed(0) : "");
   const url = typeof window !== "undefined" ? window.location.href.split("#")[0] : "";
   return (
     <div className="hidden print:block text-black text-[10.5pt] leading-snug">
@@ -24,7 +25,7 @@ export default function PrintRoute({ route, rows, meta }: { route: Route; rows: 
       <table className="mt-3 w-full border-collapse text-[10pt]">
         <thead>
           <tr className="border-y border-black text-left">
-            <th className="w-[3.2rem] py-1 pr-2 text-right">Stage</th><th className="py-1 pr-2">Stop</th><th className="py-1 pr-2">සිංහල</th><th className="w-[5.5rem] py-1 text-right">Fare (Rs.)</th>
+            <th className="w-[3.2rem] py-1 pr-2 text-right">Stage</th><th className="py-1 pr-2">Stop</th><th className="py-1 pr-2">සිංහල</th>{services.map((s) => <th key={s.id} className="w-[5.2rem] py-1 pl-1 text-right">{services.length > 1 ? s.label : "Fare"} (Rs.)</th>)}
           </tr>
         </thead>
         <tbody>
@@ -33,7 +34,7 @@ export default function PrintRoute({ route, rows, meta }: { route: Route; rows: 
               <td className="py-[3px] pr-2 text-right font-mono">{r.stage}</td>
               <td className="py-[3px] pr-2 font-semibold">{r.stop.en}</td>
               <td className="si py-[3px] pr-2">{r.stop.si}</td>
-              <td className="py-[3px] text-right tabular-nums">{fareAt(r.stage) != null ? fareAt(r.stage)!.toFixed(0) : ""}</td>
+              {services.map((s) => <td key={s.id} className="py-[3px] pl-1 text-right tabular-nums">{money(fareFor(meta, r.stage, s.id))}</td>)}
             </tr>
           ))}
         </tbody>

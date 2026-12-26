@@ -36,7 +36,7 @@ declare -A DESC=(
   [router]="road-class fixes + local OSRM router (expressways excluded) -> osm/sri-lanka-routing.osrm"
   [locate]="match stages to OSM per route + road geometry"
   [google]="Google passes: text search x3, nearby, place refine, terminals [--with-google]"
-  [local]="relaxed local OSM matching + final road geometry"
+  [local]="relaxed local OSM matching, Google bus-stop pins (saved results) + final road geometry"
   [build]="consolidate stops, permanent IDs, names, admin areas, elevation, shapes"
   [export]="CSV, GeoJSON, GeoPackage, GTFS subset -> dataset/"
   [map]="interactive map -> dataset/network_map.html"
@@ -102,6 +102,7 @@ need_key() { [[ -f "$ROOT/.env" ]] || { echo "Google stage needs .env with GOOGL
 geometry_with_local() {  # final road geometry using OSM + Google + relaxed local matches
   step route_geometry.py
   step locate_local.py
+  step locate_pins.py
   step USE_LOCAL=1 route_geometry.py
 }
 

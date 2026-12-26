@@ -10,8 +10,16 @@ export type Route = {
 };
 export type Meta = {
   version: string; built?: string; n_routes: number; n_stops: number; n_route_stops: number;
-  fares: [number, number][]; fare_date: string; repo: string;
+  /** [stages travelled, normal, semi-luxury, luxury] (older data files have the normal fare only) */
+  fares: number[][]; fare_date: string; repo: string;
 };
+/** NTC service types; each has its own national fare table */
+export type Service = "normal" | "semi_luxury" | "luxury";
+export const SERVICES: { id: Service; label: string }[] = [
+  { id: "normal", label: "Normal" }, { id: "semi_luxury", label: "Semi-luxury" }, { id: "luxury", label: "Luxury" },
+];
+const SERVICE_COL: Record<Service, number> = { normal: 1, semi_luxury: 2, luxury: 3 };
+export const serviceLabel = (s: Service) => SERVICES.find((x) => x.id === s)?.label ?? "Normal";
 export type Seq = Record<string, [number[], number[]]>;
 
 const cache = new Map<string, Promise<unknown>>();
@@ -58,9 +66,10 @@ export function decodePolyline(s: string): [number, number][] {
   return out;
 }
 
-export function fareFor(meta: Meta, stages: number): number | null {
-  const f = meta.fares.find((x) => x[0] === stages);
-  return f ? f[1] : null;
+/** NTC fare for a number of stages travelled, for one service type */
+export function fareFor(meta: Meta | null | undefined, stages: number, service: Service = "normal"): number | null {
+  const f = meta?.fares.find((x) => x[0] === stages);
+  return f?.[SERVICE_COL[service]] ?? null;
 }
 
 export function hav(a: [number, number], b: [number, number]): number {

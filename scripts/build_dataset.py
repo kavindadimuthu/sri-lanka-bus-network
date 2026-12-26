@@ -18,8 +18,10 @@ from stop_ids import Registry, release_label
 import provenance
 import copy
 import review_lib as RL
+import fare_tables as FT
 
 TODAY = datetime.date.today().isoformat()
+FARE_DATE = "2026-07-06"
 OUT = os.path.join(ROOT, "dataset")
 os.makedirs(OUT, exist_ok=True)
 SI_RX = re.compile(r"[඀-෿]")
@@ -30,6 +32,8 @@ NO_VIA = {"ඔබට අවශ්‍ය බස් ගාස්තුව දැ�
 def method_of(o):
     if o["geo"] == "anchor":
         a = o["anchor"]
+        if a.get("via") == "bus_stop_pin":
+            return "google_bus_stop"
         if a["src"] == "google_places":
             return "google_place"
         if a["src"] == "google_geocode":
@@ -51,8 +55,14 @@ def method_of(o):
 # (only one side for a first/last stop) is more than NEIGHBOUR_RATIO x and NEIGHBOUR_EXCESS_KM km beyond what the
 # fare stages imply (route median km per stage)
 NEIGHBOUR_RATIO, NEIGHBOUR_EXCESS_KM = 1.3, 8.0
-BASE_CONF = {"google_place": 0.88, "google_geocode": 0.78, "osm_bus_stop": 0.9, "osm_bus_station": 0.92,
+BASE_CONF = {"google_bus_stop": 0.9, "google_place": 0.88, "google_geocode": 0.78, "osm_bus_stop": 0.9, "osm_bus_station": 0.92,
              "osm_feature": 0.82, "osm_poi": 0.84, "osm_place": 0.7, "manual_review": 1.0}
+
+
+def pos_close(o, rep, km=3.0):
+    """the OSM match of an appearance is near the stop's position (same place, not a namesake)"""
+    p = rep.get("pos")
+    return bool(p) and hav(p, (o["osm"]["lat"], o["osm"]["lon"])) <= km * 1000
 
 
 def confidence(o, m):
@@ -68,7 +78,7 @@ def confidence(o, m):
             c -= 0.2
         elif o.get("resid_km", 0) > 0.7:
             c -= 0.08
-        if (o.get("snap_m") or 0) > 300 and m not in ("google_place",):
+        if (o.get("snap_m") or 0) > 300 and m not in ("google_place", "google_bus_stop"):
             c -= 0.08
         if m == "osm_poi" and a.get("compat", 0) <= 0:
             c -= 0.12
@@ -211,6 +221,27 @@ def main():
     paths = {k: Line([tuple(p) for p in v]) for k, v in json.load(open(os.path.join(WORK, "route_paths.json"))).items()}
     build_si2en(feats)
     print("si2en", len(SI2EN), file=sys.stderr)
+
+    # 0. fares: NTC's national fare tables are the source; every fare printed in the route PDF is checked
+    #    against the normal table and a mismatch (a misprint in the route PDF) takes the table's value
+    fare_path = FT.table_path(FARE_DATE)
+    fare_tab = FT.load(fare_path)
+    probs = FT.check(fare_tab)
+    if probs:
+        raise SystemExit(f"fare table {fare_path} fails its checks (run scripts/fare_tables.py):\n  " + "\n  ".join(probs[:20]))
+    fare_mismatch = {}
+    for code, r in routes.items():
+        for x in r["rows"]:
+            t = fare_tab.get(x["stage"])
+            if t is None:
+                raise SystemExit(f"route {code} stage {x['stage']} is beyond the fare table (max {max(fare_tab)})")
+            if x["fare"] != t["normal"]:
+                fare_mismatch[(code, x["stage"])] = {"route_id": code, "stage": x["stage"], "printed": x["fare"],
+                                                     "table": t["normal"], "pages": r["pages"]}
+                x["fare"] = t["normal"]
+    for o in occ:
+        o["fare"] = fare_tab[o["stage"]]["normal"]
+    print(f"fares: table {os.path.basename(fare_path)}, route PDF misprints corrected: {len(fare_mismatch)}", file=sys.stderr)
 
     # 1. method / confidence (stop type re-parsed from the name with the current rules)
     for o in occ:
@@ -455,6 +486,15 @@ def main():
                 src_id = f'google:{a.get("place_id")}'
                 src_name = a.get("name")
                 raw = (a.get("raw_lat", a["lat"]), a.get("raw_lon", a["lon"]))
+        if not name_ta:
+            # position from Google, but OSM matched the same name: keep OSM's Tamil name
+            for o in [rep] + mem:
+                f = feat_by_id.get((o["osm"].get("type"), o["osm"].get("id"))) if o.get("osm") and o["osm"].get("sim", 0) >= 0.9 else None
+                if f and f["names"].get("name:ta") and (not pos_close(o, rep)):
+                    continue
+                if f and f["names"].get("name:ta"):
+                    name_ta = f["names"]["name:ta"]
+                    break
         pos = rep.get("pos")
         spread = 0
         if pos:
@@ -464,7 +504,7 @@ def main():
         core_si, typ = rep["core_si"], rep["stop_type"]
         checks = []
         if rep["method"] in BASE_CONF:
-            checks.append("on_route_road" if (rep.get("snap_m") or 0) <= 300 or rep["method"] == "google_place" else "off_road_snapped")
+            checks.append("on_route_road" if (rep.get("snap_m") or 0) <= 300 or rep["method"] in ("google_place", "google_bus_stop") else "off_road_snapped")
             checks.append("route_order_ok")
             checks.append("stage_distance_ok" if rep.get("resid_km", 0) <= 1.2 else "stage_distance_outlier")
             if len({o["route"] for o in mem if o["method"] in BASE_CONF}) >= 2:
@@ -606,6 +646,8 @@ def main():
             flags = []
             if gap > 1:
                 flags.append(f"source_stage_gap_{gap - 1}")
+            if (code, o["stage"]) in fare_mismatch:
+                flags.append("source_fare_corrected")
             prev_loc_stage = None
             if leg is not None:
                 # stages since previous *located* stop
@@ -669,14 +711,16 @@ def main():
             "via_si": via_list, "via_en": ", ".join(english_name(v.strip(), parse_stop(v.strip())[0], "locality", None) for v in re.split(r"[,،.]", via_list) if v.strip()),
             "first_stop_id": first["stop_id"], "last_stop_id": last["stop_id"],
             "n_stops_listed": n_st, "max_stage": max_stage, "source_stage_gaps": max_stage + 1 - n_st,
-            "full_fare_lkr": lst[-1][0]["fare"], "length_km": round(length, 2) if length else None,
+            "full_fare_lkr": lst[-1][0]["fare"],
+            "full_fare_semi_luxury_lkr": fare_tab[lst[-1][0]["stage"]]["semi_luxury"],
+            "full_fare_luxury_lkr": fare_tab[lst[-1][0]["stage"]]["luxury"], "length_km": round(length, 2) if length else None,
             "km_per_stage": round(length / max_stage, 3) if length and max_stage else None,
             "provinces": ";".join(provinces), "districts": ";".join(districts), "n_provinces": len(set(provinces)),
             "n_districts": len(set(districts)),
             "share_high_conf": round(sum(c >= 0.8 for c in conf) / n_st, 3),
             "share_located_from_source": round(sum(meth[m] for m in BASE_CONF) / n_st, 3),
             "share_interpolated": round((meth["route_interpolated"] + meth["route_extrapolated"]) / n_st, 3),
-            "source_pages": ";".join(map(str, r["pages"])), "fare_effective_date": "2026-07-06",
+            "source_pages": ";".join(map(str, r["pages"])), "fare_effective_date": FARE_DATE,
         })
     # stops with a route appearance far from its neighbours: no longer "routes agree"
     for r in rows:
@@ -687,10 +731,7 @@ def main():
           "stops:", len(far_stops), file=sys.stderr)
 
     # fare scale
-    scale = {}
-    for r in routes.values():
-        for x in r["rows"]:
-            scale[x["stage"]] = x["fare"]
+    scale = {k: fare_tab[k]["normal"] for k in sorted(fare_tab)}
 
     # manual review status (verified / suspect / corrected / auto) for stops, route stops and routes
     reviews, resolutions = RL.load_reviews(), RL.load_resolutions()
@@ -720,7 +761,8 @@ def main():
         r.pop("_rep", None); r.pop("_name_en_source", None); r.pop("_manual", None)
     print("provenance", {k: len(v) for k, v in prov.items()}, file=sys.stderr)
     json.dump({"provenance": prov, "stops": rows, "route_stops": rs_rows, "routes": route_rows, "shapes": {k: [[round(a, 6), round(b, 6)] for a, b in v] for k, v in shapes.items()},
-               "fare_scale": scale}, open(os.path.join(WORK, "dataset_build.json"), "w"), ensure_ascii=False)
+               "fare_scale": scale, "fare_tables": {k: fare_tab[k] for k in sorted(fare_tab)},
+               "fare_table_source": os.path.relpath(fare_path, ROOT), "fare_mismatches": list(fare_mismatch.values())}, open(os.path.join(WORK, "dataset_build.json"), "w"), ensure_ascii=False)
     # only a completed build updates the permanent id history
     id_reg.save()
     json.dump(id_report, open(os.path.join(WORK, "stop_id_changes.json"), "w"), ensure_ascii=False, indent=1)

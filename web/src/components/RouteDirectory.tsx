@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { norm, routesP, safeId, type Route } from "@/lib/data";
+import { fareFor, metaP, norm, routesP, safeId, serviceLabel, type Meta, type Route } from "@/lib/data";
 import { useRouter } from "next/navigation";
 import { Container, PageBanner, Pager, RouteChip, RowArrow, SearchInput, Select } from "@/components/ui";
 import { Route as RouteIcon } from "@/components/icons";
@@ -23,7 +23,11 @@ export default function RouteDirectory() {
   const [q, setQ] = useState("");
   const [type, setType] = useState("");
   const [prov, setProv] = useState("");
-  useEffect(() => { routesP().then(setRoutes); }, []);
+  const [meta, setMeta] = useState<Meta | null>(null);
+  useEffect(() => { routesP().then(setRoutes); metaP().then(setMeta).catch(() => {}); }, []);
+  const svc = st.fareService;
+  const fullFare = (r: Route) => fareFor(meta, r.stages, svc) ?? (svc === "normal" ? r.fare : null);
+  const fareHead = svc === "normal" ? "Full fare" : `Full fare (${serviceLabel(svc).toLowerCase()})`;
   const provinces = useMemo(() => [...new Set(routes.flatMap((r) => r.prov))].sort(), [routes]);
   const list = useMemo(() => {
     const n = norm(q);
@@ -61,7 +65,7 @@ export default function RouteDirectory() {
       </div>
       <div className="card overflow-hidden">
         <table className="w-full text-[0.9375rem] hidden md:table">
-          <thead className="bg-[#eef4fd] border-b border-line"><tr><th className="th">Route no.</th><th className="th">Route</th>{cols.via && <th className="th">Via</th>}{cols.distance && <th className="th text-right">Distance</th>}{cols.stops && <th className="th text-right">Stops</th>}{cols.fare && <th className="th text-right">Full fare</th>}<th className="w-10" /></tr></thead>
+          <thead className="bg-[#eef4fd] border-b border-line"><tr><th className="th">Route no.</th><th className="th">Route</th>{cols.via && <th className="th">Via</th>}{cols.distance && <th className="th text-right">Distance</th>}{cols.stops && <th className="th text-right">Stops</th>}{cols.fare && <th className="th text-right">{fareHead}</th>}<th className="w-10" /></tr></thead>
           <tbody>
             {list.slice(page * PER, page * PER + PER).map((r) => { const nm = routeNames(r, st); return (
               <tr key={r.id} className="group border-t border-line first:border-0 hover:bg-[#f7faff] cursor-pointer" onClick={() => router.push(`/routes/${safeId(r.id)}`)}>
@@ -70,7 +74,7 @@ export default function RouteDirectory() {
                 {cols.via && <td className="px-4 py-2.5 text-muted">{r.via || "–"}</td>}
                 {cols.distance && <td className="px-4 py-2.5 text-right tabular-nums">{r.km != null ? `${r.km} km` : "–"}</td>}
                 {cols.stops && <td className="px-4 py-2.5 text-right tabular-nums">{r.n}</td>}
-                {cols.fare && <td className="px-4 py-2.5 text-right font-bold tabular-nums">{r.fare != null ? `Rs. ${r.fare.toLocaleString()}` : "–"}</td>}
+                {cols.fare && <td className="px-4 py-2.5 text-right font-bold tabular-nums">{fullFare(r) != null ? `Rs. ${fullFare(r)!.toLocaleString()}` : "–"}</td>}
                 <td className="pr-4"><RowArrow /></td>
               </tr>
             ); })}
@@ -86,7 +90,7 @@ export default function RouteDirectory() {
                   {nm.other && <span className={`block text-[0.8125rem] text-muted ${nm.other.cls}`}>{nm.other.text}</span>}
                   <span className="mt-0.5 block text-[0.7812rem] text-soft">{[cols.distance && r.km != null ? `${r.km} km` : "", cols.stops ? `${r.n} stops` : "", cols.via && r.via ? `via ${r.via}` : ""].filter(Boolean).join(" · ")}</span>
                 </span>
-                {cols.fare && <span className="font-bold tabular-nums">{r.fare != null ? `Rs. ${r.fare.toLocaleString()}` : ""}</span>}
+                {cols.fare && <span className="font-bold tabular-nums">{fullFare(r) != null ? `Rs. ${fullFare(r)!.toLocaleString()}` : ""}</span>}
               </Link>
             </li>
           ); })}

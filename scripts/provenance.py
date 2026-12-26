@@ -30,6 +30,7 @@ FOUND_BY = {
 LAYER_FOUND_BY = {
     "osm_route_match": "OpenStreetMap matching along the route (best-scoring sequence in stage order)",
     "osm_local": "OpenStreetMap relaxed match near the estimated position on the route's road",
+    "google_pin": "Google bus-stop pin with the same name, from saved Places results (no extra search)",
 }
 DECISION = {"anchor": "matched", "adopted": "borrowed_from_other_route", "interpolated": "estimated_between_neighbours",
             "extrapolated": "estimated_beyond_last_found_stop", "none": "not_located"}
@@ -100,6 +101,10 @@ def build(occ, occ_stop, rows, merge_edges, routes, route_rows, shape_info, exon
         center, radius = None, None
         if a and layer == "google":
             ps, q, center, radius, note = _search(a, _key(src_o), groups, exonym, src_o["name_si"])
+        elif a and layer == "google_pin":
+            rp = a.get("replaced") or {}
+            what = {"weak": "a village/area centre or road", "place": "a matched place", "estimate": "an estimate"}.get(rp.get("kind"), "")
+            ps, note = "bus_stop_pin", f"pin {rp.get('dist_km')} km from the earlier position ({what}" + (f": {rp['name']}" if rp.get("name") else "") + ")"
         osm = o.get("osm")
         rej = o.get("rej_log", [])
         rep_i = rep_of_stop.get(sid)

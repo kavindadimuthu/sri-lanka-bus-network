@@ -10,10 +10,11 @@ import { addRecent, clearRecent, getSettings, removeSaved, savedHref, useRecent,
 import { Star, Trash2 } from "@/components/icons";
 import { ArrowRight, ArrowUpDown, Calendar, ChevronRight, CircleDot, Crosshair, MapIcon, MapPin, Route as RouteIcon } from "@/components/icons";
 import { Container } from "@/components/ui";
+import { FareServiceNote, FareServicePicker } from "@/components/FareService";
 import { track } from "@/lib/track";
 import {
-  decodePolyline, findTrips, hav, metaP, overviewP, routesP, safeId, seqP, shapeP, stopsP,
-  type Meta, type Route, type Seq, type Stop, type Trip,
+  decodePolyline, fareFor, findTrips, hav, metaP, overviewP, routesP, safeId, seqP, shapeP, stopsP,
+  type Meta, type Route, type Seq, type Service, type Stop, type Trip,
 } from "@/lib/data";
 
 const LEG_COLORS = ["#1b55b2", "#ea580c"];
@@ -158,7 +159,13 @@ export default function Planner() {
                 <SaveButton item={{ kind: "trip", id: `${from.id}>${to.id}`, label: `${from.en} → ${to.en}`, sub: res.direct.length ? `${res.direct.length} direct bus${res.direct.length === 1 ? "" : "es"}` : undefined }} />
                 <ShareButton title={`Bus from ${from.en} to ${to.en}`} path={`/?from=${from.id}&to=${to.id}`} />
               </div>
-              <Results res={res} sel={sel} setSel={setSel} stops={stops} routeById={routeById} showFares={cfg.showFares} />
+              {cfg.showFares && (res.direct.length > 0 || res.transfer.length > 0) && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                  <span className="text-[0.8125rem] font-semibold text-muted">Fares for</span><FareServicePicker />
+                  <FareServiceNote service={cfg.fareService} className="basis-full" />
+                </div>
+              )}
+              <Results res={res} sel={sel} setSel={setSel} stops={stops} routeById={routeById} showFares={cfg.showFares} meta={meta} service={cfg.fareService} />
             </div>
           )}
           {!res && (saved.length > 0 || recent.length > 0) && (
@@ -213,9 +220,12 @@ export default function Planner() {
   );
 }
 
-function Results({ res, sel, setSel, stops, routeById, showFares }: {
+function Results({ res, sel, setSel, stops, routeById, showFares, meta, service }: {
   res: { direct: Trip[]; transfer: Trip[] }; sel: Trip | null; setSel: (t: Trip) => void; stops: Stop[]; routeById: Record<string, Route>; showFares: boolean;
+  meta: Meta; service: Service;
 }) {
+  const fare = (stages: number) => fareFor(meta, stages, service);
+  const total = (t: Trip) => t.legs.reduce<number | null>((sum, l) => { const f = fare(l.stages); return sum == null || f == null ? null : sum + f; }, 0);
   if (!res.direct.length && !res.transfer.length)
     return <div className="card p-5 text-[0.9375rem]">No route found with at most one change. Try a nearby bigger town.</div>;
   const item = (t: Trip, i: number) => {
@@ -231,7 +241,7 @@ function Results({ res, sel, setSel, stops, routeById, showFares }: {
                 <div className="flex items-center gap-2.5">
                   <span className="rounded-md px-2 py-0.5 font-mono text-[0.7812rem] font-bold text-white" style={{ background: LEG_COLORS[k] }}>{l.route}</span>
                   <span className="flex-1 truncate font-semibold">{r ? `${r.o} – ${r.d}` : ""}</span>
-                  {showFares && l.fare != null && <span className="font-bold tabular-nums">Rs. {l.fare.toFixed(0)}</span>}
+                  {showFares && fare(l.stages) != null && <span className="font-bold tabular-nums">Rs. {fare(l.stages)!.toFixed(0)}</span>}
                 </div>
                 <div className="mt-1.5 flex items-center justify-between gap-3 text-[0.8125rem] text-muted">
                   <span className="truncate">{stops[l.from].en} → {stops[l.to].en} · {l.stages} stage{l.stages === 1 ? "" : "s"}</span>
@@ -240,7 +250,7 @@ function Results({ res, sel, setSel, stops, routeById, showFares }: {
               </div>
             );
           })}
-          {t.legs.length > 1 && <div className="mt-3 rounded-lg bg-paper px-3 py-2 text-[0.8125rem]">Change at <b>{stops[t.transfer!].en}</b>{showFares && <> · total about <b>Rs. {t.fare?.toFixed(0)}</b></>}</div>}
+          {t.legs.length > 1 && <div className="mt-3 rounded-lg bg-paper px-3 py-2 text-[0.8125rem]">Change at <b>{stops[t.transfer!].en}</b>{showFares && total(t) != null && <> · total about <b>Rs. {total(t)!.toFixed(0)}</b></>}</div>}
         </div>
       </li>
     );

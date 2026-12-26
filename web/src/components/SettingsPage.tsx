@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import StopPicker from "@/components/StopPicker";
 import { Container } from "@/components/ui";
 import { Bus, MapIcon, MapPin, Route as RouteIcon, Star, Trash2 } from "@/components/icons";
-import { stopsP, type Stop } from "@/lib/data";
+import { SERVICES, stopsP, type Service, type Stop } from "@/lib/data";
 import { clearOffline, downloadForOffline, offlineStatus, promptInstall, usePwa } from "@/lib/pwa";
 import {
   clearRecent, removeSaved, savedHref, resetSettings, updateSettings, useRecent, useSaved, useSettings, type SavedItem, type Settings,
@@ -147,6 +147,9 @@ export default function SettingsPage() {
 
           <Section title="Route and stop pages">
             <Row label="Fares"><Switch label="Fares" checked={s.showFares} onChange={set("showFares")} /></Row>
+            <Row label="Fares for" hint="NTC fare tables for each bus type. Not every route has semi-luxury or luxury buses.">
+              <Segmented value={s.fareService} onChange={set("fareService")} options={SERVICES.map((x) => [x.id, x.label] as [Service, string])} />
+            </Row>
             <Row label="Location accuracy badges" hint="Precise / Approximate / Estimated."><Switch label="Accuracy badges" checked={s.showAccuracy} onChange={set("showAccuracy")} /></Row>
             <Row label="Community notes"><Switch label="Community notes" checked={s.showCommunity} onChange={set("showCommunity")} /></Row>
             <Row label="Nearby stops" hint="On stop pages."><Switch label="Nearby stops" checked={s.showNearby} onChange={set("showNearby")} /></Row>

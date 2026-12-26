@@ -8,12 +8,13 @@ import { Breadcrumb, CardHeader, ConfBadge, Container, Loading, RouteChip, StatS
 import { Flag, MapPin, Printer, Route as RouteIcon } from "@/components/icons";
 import { track } from "@/lib/track";
 import { useSettings } from "@/lib/settings";
+import { FareServiceNote, FareServicePicker } from "@/components/FareService";
 import { routeNames, stopNames } from "@/lib/names";
 import { SaveButton, ShareButton } from "@/components/SaveShare";
 import PrintRoute from "@/components/PrintRoute";
 import Discussion from "@/components/Discussion";
 import {
-  CONF_COLOR, decodePolyline, metaP, routesP, safeId, seqP, shapeP, stopsP, unsafeId, type Meta, type Route, type Seq, type Stop,
+  CONF_COLOR, decodePolyline, fareFor, metaP, routesP, safeId, seqP, serviceLabel, shapeP, stopsP, unsafeId, type Meta, type Route, type Seq, type Stop,
 } from "@/lib/data";
 
 export default function RouteDetail({ routeId }: { routeId?: string }) {
@@ -43,7 +44,8 @@ export default function RouteDetail({ routeId }: { routeId?: string }) {
   }, [seq, stops, id]);
   if (route === undefined) return <Loading />;
   if (route === null) return <Container className="py-10">Route {id} not found. <Link className="btn-link" href="/routes">All routes</Link></Container>;
-  const fareAt = (stage: number) => meta?.fares.find((f) => f[0] === stage)?.[1];
+  const fareAt = (stage: number) => fareFor(meta, stage, cfg.fareService);
+  const fullFare = fareFor(meta, route.stages, cfg.fareService) ?? (cfg.fareService === "normal" ? route.fare : null);
   const last = rows.length - 1;
   const nm = routeNames(route, cfg);
   const points: MapPoint[] = rows.filter((r) => cfg.showEstimated || r.stop.conf !== "l" || r.k === 0 || r.k === last).map((r) => ({
@@ -77,7 +79,7 @@ export default function RouteDetail({ routeId }: { routeId?: string }) {
           </div>
         </div>
         <StatStrip items={[["Distance", route.km != null ? `${route.km} km` : "–"], ["Stops", route.n], ["Fare stages", route.stages],
-          ...(cfg.showFares ? [["Full fare", route.fare != null ? `Rs. ${route.fare.toLocaleString()}` : "–"] as [string, string]] : []),
+          ...(cfg.showFares ? [[cfg.fareService === "normal" ? "Full fare" : `Full fare (${serviceLabel(cfg.fareService).toLowerCase()})`, fullFare != null ? `Rs. ${fullFare.toLocaleString()}` : "–"] as [string, string]] : []),
           ...(cfg.showAccuracy ? [["Precisely mapped", route.hq != null ? `${Math.round(route.hq * 100)}%` : "–"] as [string, string]] : [])]} />
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_480px]">
           <div className="space-y-2 min-w-0">
@@ -96,6 +98,12 @@ export default function RouteDetail({ routeId }: { routeId?: string }) {
                   <Link className="btn-ghost px-3 py-1.5 text-[0.8125rem]" href={`/stops/${s.stop.id}`}><MapPin size={14} />Stop page</Link>
                   <Link className="btn-primary px-3 py-1.5 text-[0.8125rem]" href={`/contribute?type=route_stop&id=${encodeURIComponent(`${route.id}|${s.stage}`)}`}><Flag size={14} />Report this stop</Link>
                 </div>
+              </div>
+            )}
+            {cfg.showFares && (
+              <div className="border-t border-line px-4 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-[0.8125rem] font-semibold text-muted">Fares for</span><FareServicePicker /></div>
+                <FareServiceNote service={cfg.fareService} className="mt-1.5 text-[0.75rem]" />
               </div>
             )}
             <div className="flex justify-between border-y border-line bg-[#f3f7fd] px-4 py-2 text-[0.75rem] font-semibold text-muted"><span>Stage · stop</span>{cfg.showFares && <span>Fare from {route.o}</span>}</div>

@@ -42,8 +42,9 @@
 | osm_feature | matched to a named OSM junction / bridge / railway station |
 | osm_poi | matched to a named OSM school, temple, hospital, police station, etc. |
 | osm_place | matched to an OSM place (town/village/hamlet) and moved onto the route's road |
+| google_bus_stop | matched to a Google Maps bus-stop pin with the same name (from saved Places results) |
 | google_place | matched to a Google Maps place (Places Text Search) on the route's road |
-| google_geocode | matched to a Google Geocoding result (locality) on the route's road |
+| google_geocode | matched to a Google Geocoding result (locality) on the route's road; area-centre or road answers are not used for named facilities |
 | route_interpolated | not found on any map; placed on the route's road between the nearest located stops, by fare stage |
 | route_extrapolated | not found; beyond the last located stop of its route - position is a rough estimate |
 | unlocated | no position (route had too few located stops) |
@@ -64,7 +65,7 @@
 | leg_km | road distance from the previous located stop |
 | lat, lon | stop position |
 | loc_method, loc_confidence | provenance of the position used for this row |
-| flags | `source_stage_gap_N` (PDF skips N stage numbers before this row), `leg_distance_outlier`, `far_from_neighbours` (found stop more than 1.3x and 8 km farther, in a straight line, from the found stops around it than the fare stages allow: likely a different place with the same name) |
+| flags | `source_stage_gap_N` (PDF skips N stage numbers before this row), `leg_distance_outlier`, `source_fare_corrected` (the PDF prints a wrong fare here; corrected from NTC's national fare table), `far_from_neighbours` (found stop more than 1.3x and 8 km farther, in a straight line, from the found stops around it than the fare stages allow: likely a different place with the same name) |
 | review_status | manual review of this route stop (`verified`, `corrected`, `suspect`), empty if none |
 
 ## routes.csv
@@ -80,7 +81,8 @@
 | first_stop_id, last_stop_id | terminal stops |
 | n_stops_listed, max_stage | rows printed / highest stage number |
 | source_stage_gaps | stage numbers missing in the PDF |
-| full_fare_lkr | fare origin -> destination |
+| full_fare_lkr | normal fare origin -> destination |
+| full_fare_semi_luxury_lkr, full_fare_luxury_lkr | the same trip at semi-luxury and luxury fares (whether such buses run on the route is not in the source) |
 | length_km | road length through the located stops |
 | km_per_stage | length_km / max_stage (typically ~2.0) |
 | provinces, districts, n_provinces, n_districts | areas traversed, in route order |
@@ -95,6 +97,8 @@
 |---|---|
 | stages_travelled | number of fare stages between boarding and alighting |
 | fare_lkr | normal fare (LKR) |
+| fare_semi_luxury_lkr | semi-luxury fare (LKR) |
+| fare_luxury_lkr | luxury fare (LKR) |
 
 ## review/ (manual review, in the repository)
 
@@ -120,7 +124,7 @@ Appearance keys are `route_id|stage`.
 | route_id, stage, stop_id, name_si_source | the route stop (as printed in the PDF) and the stop it belongs to |
 | decision | `matched`: own candidate accepted after the route checks; `borrowed_from_other_route`: no own match, took the position of the same-named stop found on another route after checking it lies on this route's road; `estimated_between_neighbours`: placed on the road in proportion to fare stages between the located stops before and after it; `estimated_beyond_last_found_stop`: no located stop on one side, placed at the nearest located stop with a large uncertainty; `not_located` |
 | row_loc_method, row_confidence | this appearance's own method and confidence (the stop as a whole may use a better appearance) |
-| candidate_layer | where the accepted candidate came from: `google`, `osm_local` (relaxed OSM match), `osm_route_match` (OSM matching along the route) |
+| candidate_layer | where the accepted candidate came from: `google_pin` (a Google bus-stop pin with the same name, from saved Places results; `search_query_note` says what it replaced and how far it moved), `google`, `osm_local` (relaxed OSM match), `osm_route_match` (OSM matching along the route) |
 | found_by | the search that found it, in words |
 | candidate_id, candidate_name | OSM object or Google place accepted, and its name |
 | candidate_name_score | name similarity 0-1 between the PDF name and the candidate |
@@ -132,7 +136,7 @@ Appearance keys are `route_id|stage`.
 | search_center_lat/lon, search_radius_km | where Google was asked to look |
 | osm_route_match_id, osm_route_match_name, osm_route_match_score | the OSM matching result for this stage (kept even when a Google result replaced it) |
 | osm_candidates_considered | OSM candidates scored for this stage |
-| n_rejected, rejected_candidates | candidates refused, each with reason (`leg_distance`: road distance to the next located stop does not fit the fare stages; `stage_residual`: too far from where the stage number predicts) |
+| n_rejected, rejected_candidates | candidates refused, each with reason (`leg_distance`: road distance to the next located stop does not fit the fare stages; `stage_residual`: too far from where the stage number predicts; `weak_geocode`: Geocoding gave only an area centre, a road, or a place whose own name does not match, for a named facility) |
 | placed_by_projection_detour | the candidate made the road path detour, so it was projected onto the path instead |
 | borrowed_from, borrowed_dist_m | appearance whose position was borrowed, and how far it was from this stop's estimate |
 | estimated_between_stages | the two located stages an estimated position lies between |

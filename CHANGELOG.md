@@ -33,6 +33,25 @@ entry below lists how many stop IDs were added, retired or renamed (from `work/s
 - New check: a found stop farther, in a straight line, from the found stops around it than the fare stages allow
   (1.3x and 8 km) is flagged `far_from_neighbours` on the route stop and `neighbour_distance_outlier` on the stop,
   goes to the top of the map's review list and is listed in the QA report. Current data: none.
+- Stops use Google's own bus-stop pins. Earlier passes only looked at Google's place lists for stops that were still
+  unplaced, so a weak early answer blocked the real bus stop (route 032-008: "Hambanthota Ds Office" and "Maha Lewaya
+  Office" pins were in saved results, but the stops sat on Hambantota town centre and on a guesthouse called "A2").
+  New step `scripts/locate_pins.py` (no Google calls) matches stops against 7,324 bus-stop pins from saved responses,
+  with NTC abbreviations expanded (ප්‍රා:ලේ = DS Office, ගො:ජ:සේ = Agrarian Services) and spelling/spacing folded;
+  new method `google_bus_stop` (6,474 route-stop rows). Geocoding answers that are only an area centre, a road or an
+  address match are no longer used for named facilities (933 refused, logged as `weak_geocode`). Named bus stands are
+  never treated as detours. Tamil names are also taken from the stop's OSM match when the position comes from Google.
+  Result: high-confidence route stops 47.8% -> 53.0%, estimated 16,145 (was 17,160), stops 5,262 -> 5,243, Tamil names
+  192 -> 247; stop IDs: 72 new, 91 retired, 3 renamed. Google: 352 Place Details (Tamil names of new pins), 40
+  elevation.
+- Fares come from NTC's national fare tables for three service types (normal, semi-luxury, luxury; stages 1-350),
+  typed into `sources/fare_tables/2026-07-06.csv` and checked by `scripts/fare_tables.py` (complete, steady steps,
+  usual ratios between service types). The build refuses a table that fails the checks and compares every fare in
+  the route PDF with the normal column. One misprint found: route 032-004/087 prints Rs 2,080 at stage 299, the
+  table says Rs 2,480 (now corrected, flagged `source_fare_corrected`). `fare_scale.csv` gets
+  `fare_semi_luxury_lkr` and `fare_luxury_lkr` and now covers stages 0-350 (was 0-302); `routes.csv` gets
+  `full_fare_semi_luxury_lkr` and `full_fare_luxury_lkr`. The source does not say which routes run semi-luxury or
+  luxury buses.
 
 ## 2026.07.06-r1 (2026-12-25)
 

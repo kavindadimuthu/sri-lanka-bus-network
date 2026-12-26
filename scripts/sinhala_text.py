@@ -175,6 +175,77 @@ def core_en(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+# ---------------------------------------------------------------- matching names against map labels
+# NTC abbreviations (Sinhala), expanded before romanising
+SI_ABBR = {
+    "ප්‍රා:ලේ": "ප්‍රාදේශීය ලේකම්",      # Divisional Secretariat (DS)
+    "ප්‍රා:ස": "ප්‍රාදේශීය සභා",          # Pradeshiya Sabha (PS)
+    "ගො:ජ:සේ": "ගොවිජන සේවා",          # Agrarian Services
+    "රජ:ම": "රජමහා",
+    "රා:දැව": "රාජ්‍ය දැව",
+}
+
+
+def expand_abbr_si(s):
+    s = s.replace("\u200d", "\u200d")
+    for a, b in SI_ABBR.items():
+        s = s.replace(a, b).replace(a.replace("\u200d", ""), b)
+    return s
+
+
+# words that mean the same thing in NTC romanisation and in English map labels -> one token
+_SYN = [
+    (r"prad[ea]sh[ei]+ya lekam(a|e)?( karyalaya| office)?|divisional secretar(iat|y)( office)?|pra ?le( office| karyalaya)?|d\.? ?s\.?( office)?", " ds "),
+    (r"prad[ea]sh[ei]+ya sabha(wa|we)?|p\.? ?s\.?( office)?", " ps "),
+    (r"govijana sewa?( karyalaya| office)?|agrarian( service(s)?)?( cent(er|re)| office)?|go ja se", " agrarian "),
+    (r"maha vidyalaya|vidyalaya|vidyalayam|pasala|paasala|school|college|m\.? ?v\.?", " school "),
+    (r"karyalaya|kaaryalaya|office", " office "),
+    (r"handiya|handhiya|hantiya|hanthiya|junction|jn|jct", " junction "),
+    (r"viharaya|vihara|pansala|temple|kovil|devalaya|aramaya|raja ?maha", " temple "),
+    (r"rohala|hospital", " hospital "),
+    (r"polisiya|police( station)?", " police "),
+    (r"pola|market", " market "),
+    (r"palama|bridge", " bridge "),
+    (r"kanuwa|kanua|post", " post "),
+    (r"depo|depot", " depot "),
+    (r"bus stand|bus station|bus stop|bus halt|halt|stop|bus", " "),
+]
+TYPE_TOKENS = {"ds", "ps", "agrarian", "school", "office", "junction", "temple", "hospital", "police", "market", "bridge",
+               "post", "depot"}
+INSTITUTION = {"ds", "ps", "agrarian", "office", "hospital", "police", "depot", "school"}
+
+
+def match_key(s):
+    """(base, types) for comparing a stop name with a map label: base = folded letters of the non-type words,
+    types = set of type words (school, office, ds, junction ...). 'Maha Lewaya Office' and 'Mahalewaya Karyalaya' agree."""
+    s = " " + re.sub(r"[^a-z0-9\s]", " ", s.lower().replace(":", " ")) + " "
+    for rx, rep in _SYN:
+        s = re.sub(r"(?<![a-z])(" + rx + r")(?![a-z])", rep, s)
+    toks = s.split()
+    types = {t for t in toks if t in TYPE_TOKENS}
+    base = key_lat("".join(t for t in toks if t not in TYPE_TOKENS and not t.isdigit()))
+    nums = "".join(t for t in toks if t.isdigit())
+    return base + nums, types
+
+
+def names_match(a, b, min_ratio=None):
+    """score 0-100 for two (base, types) keys; 0 when the type words say they are different kinds of place."""
+    from rapidfuzz import fuzz
+    (ba, ta), (bb, tb) = a, b
+    if len(ba) < 4 or len(bb) < 4:
+        return 0
+    if ta and tb and not (ta & tb):
+        return 0
+    if bool(ta) != bool(tb) and ((ta | tb) & INSTITUTION):
+        return 0                       # "Hambantota DS Office" is not the town "Hambantota"
+    if (ta ^ tb) & {"ds", "ps", "agrarian"}:
+        return 0
+    sc = 100 if ba == bb else fuzz.ratio(ba, bb)
+    if min_ratio is None:   # one letter in ten may differ (Sippikulama / Sippukulama); short names must be closer
+        min_ratio = 90 if min(len(ba), len(bb)) >= 8 else 94
+    return sc if sc >= min_ratio else 0
+
+
 if __name__ == "__main__":
     import sys
     for a in sys.argv[1:]:

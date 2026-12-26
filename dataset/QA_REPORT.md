@@ -1,13 +1,15 @@
 # QA report
 
-Built 2026-12-25.
+Built 2026-12-26.
 
 ## 1. Extraction and decoding
 
 * 906 pages -> 630 routes (long routes span 2-4 pages and were joined), 62,614 route-stage rows.
-* Fare scale consistency: every stage number carries exactly one fare across all routes (303 stages).
+* Fares checked against NTC's national fare tables (`sources/fare_tables/2026-07-06.csv`, stages 1-350, three service
+  types; the table passes its own checks: complete, rising steadily, fixed ratios between service types).
 * Stage numbering: 10 routes skip a stage number in the PDF itself
   (flagged `source_stage_gap_N`; nothing is missing from extraction).
+* Fare misprints in the route PDF (corrected from the table, flagged `source_fare_corrected`): route 032-004/087 stage 299: printed Rs. 2,080, table Rs. 2,480 (route on PDF pages 303-305).
 * Decoder check vs hand-read names (route 122, 93 names): all differences traced to the reader, PDF spelling or
   spacing; one glyph corrected (`’` = රැ). A second correction (`¡` = ඕ) came from rendering the font's glyphs
   next to the decoded text for every glyph with a low OCR agreement.
@@ -19,35 +21,37 @@ Built 2026-12-25.
 ### Physical stops by method
 | value | count | share |
 |---|---:|---:|
-| route_interpolated | 2,199 | 41.8% |
-| google_place | 1,653 | 31.4% |
-| osm_place | 419 | 8.0% |
-| google_geocode | 263 | 5.0% |
-| osm_feature | 212 | 4.0% |
-| osm_poi | 157 | 3.0% |
-| route_extrapolated | 147 | 2.8% |
-| osm_bus_stop | 143 | 2.7% |
-| osm_bus_station | 69 | 1.3% |
+| route_interpolated | 2,165 | 41.3% |
+| google_place | 1,476 | 28.2% |
+| osm_place | 417 | 8.0% |
+| google_bus_stop | 385 | 7.3% |
+| google_geocode | 157 | 3.0% |
+| osm_bus_stop | 149 | 2.8% |
+| osm_feature | 144 | 2.7% |
+| osm_poi | 144 | 2.7% |
+| route_extrapolated | 138 | 2.6% |
+| osm_bus_station | 68 | 1.3% |
 
 ### Route-stage rows by method (weighted by use)
 | value | count | share |
 |---|---:|---:|
-| google_place | 27,970 | 44.7% |
-| route_interpolated | 17,160 | 27.4% |
-| osm_place | 4,309 | 6.9% |
-| osm_feature | 3,743 | 6.0% |
-| google_geocode | 3,121 | 5.0% |
-| osm_bus_stop | 3,019 | 4.8% |
-| osm_poi | 1,741 | 2.8% |
-| osm_bus_station | 1,352 | 2.2% |
-| route_extrapolated | 199 | 0.3% |
+| google_place | 25,461 | 40.7% |
+| route_interpolated | 16,145 | 25.8% |
+| google_bus_stop | 6,474 | 10.3% |
+| osm_place | 4,118 | 6.6% |
+| osm_bus_stop | 3,158 | 5.0% |
+| osm_feature | 2,342 | 3.7% |
+| google_geocode | 1,829 | 2.9% |
+| osm_poi | 1,565 | 2.5% |
+| osm_bus_station | 1,335 | 2.1% |
+| route_extrapolated | 187 | 0.3% |
 
 ### Confidence (route-stage rows)
 | value | count | share |
 |---|---:|---:|
-| high | 28,021 | 44.8% |
-| low | 19,705 | 31.5% |
-| medium | 14,888 | 23.8% |
+| high | 31,784 | 50.8% |
+| low | 18,588 | 29.7% |
+| medium | 12,242 | 19.6% |
 
 ### Checks applied to every located stop
 * **Route order** - stops of a route must appear in order along the road (Viterbi search).
@@ -71,39 +75,39 @@ Built 2026-12-25.
 | 609 | Avissawella - Dayigala | 6.06 | 6 | 1.009 |
 | 449 | Horana - Karandana | 49.3 | 17 | 2.9 |
 | 218-011-001 | Ihala Ellewewa - Dehiattakandiya | 14.79 | 11 | 1.344 |
-| 018/727 | Colombo - Udupussellawa | 164.95 | 112 | 1.473 |
-| 079/743-001 | Colombo - Udupussellawa | 182.25 | 120 | 1.519 |
-| 363-018 | Walasmulla - Weliara | 54.27 | 35 | 1.551 |
+| 018/727 | Colombo - Udupussellawa | 164.43 | 112 | 1.468 |
+| 079/743-001 | Colombo - Udupussellawa | 180.09 | 120 | 1.501 |
 | 218-011/283 | Yakkure - Dehiattakandiya | 17.1 | 11 | 1.554 |
 | 311/310 | Nuwara Eliya - Bandarawela | 45.59 | 29 | 1.572 |
+| 363-018 | Walasmulla - Weliara | 56.12 | 35 | 1.603 |
 | 311-002 | Nuwara Eliya - Welimada | 25.67 | 16 | 1.604 |
-| 218-003-002 | Mahiyanganaya - Ransalathenna | 96.6 | 60 | 1.61 |
-| 022-005 | Kandy - Mahiyanganaya | 74.5 | 46 | 1.62 |
-| 013-004 | Hatton - Badulla | 102.1 | 63 | 1.621 |
+| 218-003-002 | Mahiyanganaya - Ransalathenna | 96.9 | 60 | 1.615 |
+| 013-004 | Hatton - Badulla | 102.06 | 63 | 1.62 |
+| 022-006-003 | Kandy - Keselpotha | 93.98 | 58 | 1.62 |
 
 * Routes with the lowest share of high-confidence stops:
 
 | route | origin - destination | high-conf share | interpolated share |
 |---|---|---:|---:|
-| 835-001 | Horowpathana - Trincomalee | 0.037 | 0.667 |
-| 901/943 | Kalpitiya - Mannar | 0.054 | 0.753 |
-| 363/001 | Middeniya - Welioya | 0.07 | 0.674 |
 | 168/002 | Oorubokka - Kella | 0.083 | 0.583 |
-| 218-011-001 | Ihala Ellewewa - Dehiattakandiya | 0.083 | 0.5 |
-| 218-011/283 | Yakkure - Dehiattakandiya | 0.083 | 0.5 |
+| 901/943 | Kalpitiya - Mannar | 0.086 | 0.753 |
+| 363/001 | Middeniya - Welioya | 0.093 | 0.674 |
 | 488 | Balangoda - Hatton | 0.103 | 0.641 |
-| 004/827 | Kalpitiya - Mannar | 0.106 | 0.628 |
-| 088/816-001 | Trincomalee - Mullaitivu | 0.108 | 0.608 |
-| 088-002 | Vavuniya - Trincomalee | 0.115 | 0.654 |
-| 088/816-005 | Trincomalee - Nattankandal | 0.12 | 0.598 |
-| 088/816 | Trincomalee - Thunukayi | 0.128 | 0.581 |
+| 004/827 | Kalpitiya - Mannar | 0.124 | 0.619 |
+| 075-001 | Badulla - Ampara | 0.13 | 0.636 |
+| 819-005/867 | Mullaitivu - Trincomalee | 0.134 | 0.627 |
+| 083 | Vavuniya - Mannar | 0.146 | 0.488 |
+| 088/816-001 | Trincomalee - Mullaitivu | 0.147 | 0.578 |
+| 835-001 | Horowpathana - Trincomalee | 0.148 | 0.556 |
+| 088-006 | Trincomalee - Mannar | 0.163 | 0.565 |
+| 088/816-005 | Trincomalee - Nattankandal | 0.163 | 0.565 |
 
 ## 4. Independent check (pilot route)
 
-Route 122 (Colombo - Embilipitiya, 93 stops) was located first in a separate pilot (Google Places/Geocoding + manual checks). Against the 77 pilot stops that were map-matched there, this dataset's positions differ by a median of **70 m** (75th pct 196 m, 90th pct 684 m); 2 differ by more than 1 km.
+Route 122 (Colombo - Embilipitiya, 93 stops) was located first in a separate pilot (Google Places/Geocoding + manual checks). Against the 77 pilot stops that were map-matched there, this dataset's positions differ by a median of **69 m** (75th pct 223 m, 90th pct 684 m); 2 differ by more than 1 km.
 
 Route-stop rows flagged `leg_distance_outlier` (road distance from the previous located stop implausible for the
-stage gap): 35 of 62,614.
+stage gap): 47 of 62,614.
 
 Route-stop rows flagged `far_from_neighbours` (a found stop farther, even in a straight line, from the found stops
 around it than the fare stages allow; usually a different place with the same name): 0.
@@ -123,12 +127,12 @@ around it than the fare stages allow; usually a different place with the same na
 
 | SKU | requests | free cap |
 |---|---:|---:|
-| directions | 10 | 10,000 |
-| elevation | 170 | 10,000 |
+| directions | 11 | 10,000 |
+| elevation | 210 | 10,000 |
 | geocoding | 3,113 | 10,000 |
-| nearby_search_pro | 2,565 | 5,000 |
+| nearby_search_pro | 2,566 | 5,000 |
 | place_details_essentials | 5 | 10,000 |
-| place_details_pro | 1,951 | 5,000 |
+| place_details_pro | 2,303 | 5,000 |
 | places_textsearch_legacy | 3,874 | 5,000 |
 | places_textsearch_pro | 2,752 | 5,000 |
 | routes_essentials | 5 | 10,000 |

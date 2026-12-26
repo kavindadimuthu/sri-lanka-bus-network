@@ -6,6 +6,9 @@ from common import ROOT, WORK
 
 OUT = os.path.join(ROOT, "dataset")
 D = json.load(open(os.path.join(WORK, "dataset_build.json")))
+FT_ = D["fare_tables"]; FT_TOP = str(max(map(int, FT_)))
+FMIS = D.get("fare_mismatches", [])
+fmis_txt = "; ".join(f"route {m['route_id']} stage {m['stage']}: printed Rs. {m['printed']:,.0f}, table Rs. {m['table']:,.0f} (route on PDF pages {'-'.join(map(str, (m['pages'][0], m['pages'][-1]))) if len(m['pages']) > 1 else m['pages'][0]})" for m in FMIS) or "none"
 S, RS, R = D["stops"], D["route_stops"], D["routes"]
 ocr = [l for l in open(os.path.join(WORK, "ocr_check.log"), encoding="utf-8")][:1]
 ledger = json.load(open(os.path.join(ROOT, "google_usage_ledger.json")))
@@ -43,8 +46,9 @@ METHOD_DESC = {
     "osm_feature": "matched to a named OSM junction / bridge / railway station",
     "osm_poi": "matched to a named OSM school, temple, hospital, police station, etc.",
     "osm_place": "matched to an OSM place (town/village/hamlet) and moved onto the route's road",
+    "google_bus_stop": "matched to a Google Maps bus-stop pin with the same name (from saved Places results)",
     "google_place": "matched to a Google Maps place (Places Text Search) on the route's road",
-    "google_geocode": "matched to a Google Geocoding result (locality) on the route's road",
+    "google_geocode": "matched to a Google Geocoding result (locality) on the route's road; area-centre or road answers are not used for named facilities",
     "route_interpolated": "not found on any map; placed on the route's road between the nearest located stops, by fare stage",
     "route_extrapolated": "not found; beyond the last located stop of its route - position is a rough estimate",
     "unlocated": "no position (route had too few located stops)",
@@ -68,7 +72,7 @@ Built {TODAY}.
 | Routes crossing a province boundary | {interprov} |
 | Route length (road, km) | median {statistics.median(lens):.0f}, max {max(lens):.0f} |
 | Road km per fare stage | median {statistics.median(kmps):.2f} (5th-95th pct {sorted(kmps)[len(kmps)//20]:.2f}-{sorted(kmps)[-len(kmps)//20]:.2f}) |
-| Fare scale | {len(D['fare_scale'])} stages, Rs. {D['fare_scale']['1']:.0f} (1 stage) to Rs. {max(D['fare_scale'].values()):,.0f} |
+| Fare scale | stages 1-{FT_TOP}: normal Rs. {FT_['1']['normal']:.0f}-{FT_[FT_TOP]['normal']:,.0f}, semi-luxury Rs. {FT_['1']['semi_luxury']:.0f}-{FT_[FT_TOP]['semi_luxury']:,.0f}, luxury Rs. {FT_['1']['luxury']:.0f}-{FT_[FT_TOP]['luxury']:,.0f} |
 
 **Stop position quality** (route-stop rows, i.e. weighted by use): high {pct(rs_cls['high'], len(RS))},
 medium {pct(rs_cls['medium'], len(RS))}, low/estimated {pct(rs_cls['low'], len(RS))}, none {pct(rs_cls['none'], len(RS))}.
@@ -82,7 +86,7 @@ Every stop carries `loc_method` and `loc_confidence`, so you can filter by quali
 | `stops.csv` / `stops.geojson` | one row per physical stop: names (si/en/ta), type, coordinates, admin areas, elevation, location provenance |
 | `route_stops.csv` | ordered stop sequence of every route with fare from origin, cumulative road km, QA flags |
 | `route_shapes.geojson` | road geometry of every route (OSRM on OpenStreetMap roads, through the route's stops; expressways excluded) |
-| `fare_scale.csv` | national fare scale: fare for N stages travelled |
+| `fare_scale.csv` | national fare scale: fare for N stages travelled, for normal, semi-luxury and luxury buses |
 | `sri_lanka_bus_network.gpkg` | GeoPackage with layers `stops`, `route_shapes`, `route_stops` |
 | `gtfs_subset/` | GTFS-compatible `agency.txt`, `stops.txt`, `routes.txt`, `shapes.txt` (the source has no timetables, so no trips/stop_times) |
 | `network_map.html` | interactive map (open in a browser) |
@@ -92,10 +96,17 @@ Every stop carries `loc_method` and `loc_confidence`, so you can filter by quali
 
 ## How fares work
 
-The source lists, for each route, the fare from the origin to every fare stage. The fare depends only on the
-number of stages travelled and is the same national scale on every route (verified: every stage number has one
-fare across all {len(R)} routes). Fare between stops *a* and *b* of one route =
+The route PDF lists, for each route, the normal fare from the origin to every fare stage. The fare depends
+only on the number of stages travelled. Fare between stops *a* and *b* of one route =
 `fare_scale[|stage_b - stage_a|]` (this is the rule printed on the source pages).
+
+The fares come from NTC's national fare tables, published with each revision for three service types
+(normal, semi-luxury, luxury; stages 1-{FT_TOP}) and typed into `{D['fare_table_source']}`. Every fare printed in
+the route PDF is checked against the normal table ({len(RS):,} rows; misprints corrected: {len(FMIS)}).
+
+Semi-luxury and luxury fares are what those services charge for the same stages. The source does not say which
+routes have semi-luxury or luxury buses, so the dataset gives their fares for every route without implying the
+service exists. Expressway services have their own fares and are not covered.
 
 ## How it was built
 
@@ -109,6 +120,11 @@ fare across all {len(R)} routes). Fare between stops *a* and *b* of one route =
    place, accepting only results on the route's road, near the stage-based estimate, with a matching name;
    (d) cross-route sharing - a stop found on one route is reused by other routes that pass it;
    (e) remaining stops placed on the road between located neighbours by fare stage (`route_interpolated`).
+   (f) Google bus-stop pins: every saved Places response is scanned for places typed as bus stops; a pin whose
+   name matches (NTC abbreviations such as ප්‍රා:ලේ = DS Office expanded, spelling and spacing folded) and lies near
+   where the route puts the stop replaces a village/area centre, an estimate or a nearby matched place
+   (`google_bus_stop`). Geocoding answers that are only an area centre or a road are not used for junctions,
+   schools, offices, temples and other named facilities.
    All road paths avoid expressways (normal-fare buses do not use them): the local router is queried with
    `exclude=motorway`. Ordinary roads that OSM tags as motorway are reclassified first
    (`scripts/osm_routing_overrides.py`: B658 Padawkema-Udamattala-Andarawewa Road, Golden Gate Kalyani bridge).
@@ -119,7 +135,8 @@ fare across all {len(R)} routes). Fare between stops *a* and *b* of one route =
 
 ## Sources and licences
 
-* NTC fare tables (2026-07-06) - primary source for routes, stop names, order and fares.
+* NTC fare tables (2026-07-06) - primary source for routes, stop names, order and stages.
+* NTC national fare tables (2026-07-06; normal, semi-luxury, luxury, stages 1-350) - fares.
 * OpenStreetMap contributors - road network, stop/place matches (ODbL 1.0). **This dataset contains data derived
   from OpenStreetMap and is distributed under the Open Database License (ODbL) 1.0** - attribution
   "© OpenStreetMap contributors" required; share-alike applies to derived databases.
@@ -218,7 +235,7 @@ dd = """# Data dictionary
 | leg_km | road distance from the previous located stop |
 | lat, lon | stop position |
 | loc_method, loc_confidence | provenance of the position used for this row |
-| flags | `source_stage_gap_N` (PDF skips N stage numbers before this row), `leg_distance_outlier`, `far_from_neighbours` (found stop more than 1.3x and 8 km farther, in a straight line, from the found stops around it than the fare stages allow: likely a different place with the same name) |
+| flags | `source_stage_gap_N` (PDF skips N stage numbers before this row), `leg_distance_outlier`, `source_fare_corrected` (the PDF prints a wrong fare here; corrected from NTC's national fare table), `far_from_neighbours` (found stop more than 1.3x and 8 km farther, in a straight line, from the found stops around it than the fare stages allow: likely a different place with the same name) |
 | review_status | manual review of this route stop (`verified`, `corrected`, `suspect`), empty if none |
 
 ## routes.csv
@@ -234,7 +251,8 @@ dd = """# Data dictionary
 | first_stop_id, last_stop_id | terminal stops |
 | n_stops_listed, max_stage | rows printed / highest stage number |
 | source_stage_gaps | stage numbers missing in the PDF |
-| full_fare_lkr | fare origin -> destination |
+| full_fare_lkr | normal fare origin -> destination |
+| full_fare_semi_luxury_lkr, full_fare_luxury_lkr | the same trip at semi-luxury and luxury fares (whether such buses run on the route is not in the source) |
 | length_km | road length through the located stops |
 | km_per_stage | length_km / max_stage (typically ~2.0) |
 | provinces, districts, n_provinces, n_districts | areas traversed, in route order |
@@ -249,6 +267,8 @@ dd = """# Data dictionary
 |---|---|
 | stages_travelled | number of fare stages between boarding and alighting |
 | fare_lkr | normal fare (LKR) |
+| fare_semi_luxury_lkr | semi-luxury fare (LKR) |
+| fare_luxury_lkr | luxury fare (LKR) |
 
 ## review/ (manual review, in the repository)
 
@@ -274,7 +294,7 @@ Appearance keys are `route_id|stage`.
 | route_id, stage, stop_id, name_si_source | the route stop (as printed in the PDF) and the stop it belongs to |
 | decision | `matched`: own candidate accepted after the route checks; `borrowed_from_other_route`: no own match, took the position of the same-named stop found on another route after checking it lies on this route's road; `estimated_between_neighbours`: placed on the road in proportion to fare stages between the located stops before and after it; `estimated_beyond_last_found_stop`: no located stop on one side, placed at the nearest located stop with a large uncertainty; `not_located` |
 | row_loc_method, row_confidence | this appearance's own method and confidence (the stop as a whole may use a better appearance) |
-| candidate_layer | where the accepted candidate came from: `google`, `osm_local` (relaxed OSM match), `osm_route_match` (OSM matching along the route) |
+| candidate_layer | where the accepted candidate came from: `google_pin` (a Google bus-stop pin with the same name, from saved Places results; `search_query_note` says what it replaced and how far it moved), `google`, `osm_local` (relaxed OSM match), `osm_route_match` (OSM matching along the route) |
 | found_by | the search that found it, in words |
 | candidate_id, candidate_name | OSM object or Google place accepted, and its name |
 | candidate_name_score | name similarity 0-1 between the PDF name and the candidate |
@@ -286,7 +306,7 @@ Appearance keys are `route_id|stage`.
 | search_center_lat/lon, search_radius_km | where Google was asked to look |
 | osm_route_match_id, osm_route_match_name, osm_route_match_score | the OSM matching result for this stage (kept even when a Google result replaced it) |
 | osm_candidates_considered | OSM candidates scored for this stage |
-| n_rejected, rejected_candidates | candidates refused, each with reason (`leg_distance`: road distance to the next located stop does not fit the fare stages; `stage_residual`: too far from where the stage number predicts) |
+| n_rejected, rejected_candidates | candidates refused, each with reason (`leg_distance`: road distance to the next located stop does not fit the fare stages; `stage_residual`: too far from where the stage number predicts; `weak_geocode`: Geocoding gave only an area centre, a road, or a place whose own name does not match, for a named facility) |
 | placed_by_projection_detour | the candidate made the road path detour, so it was projected onto the path instead |
 | borrowed_from, borrowed_dist_m | appearance whose position was borrowed, and how far it was from this stop's estimate |
 | estimated_between_stages | the two located stages an estimated position lies between |
@@ -357,9 +377,11 @@ Built {TODAY}.
 ## 1. Extraction and decoding
 
 * 906 pages -> {len(R)} routes (long routes span 2-4 pages and were joined), {len(RS):,} route-stage rows.
-* Fare scale consistency: every stage number carries exactly one fare across all routes ({len(D['fare_scale'])} stages).
+* Fares checked against NTC's national fare tables (`{D['fare_table_source']}`, stages 1-{FT_TOP}, three service
+  types; the table passes its own checks: complete, rising steadily, fixed ratios between service types).
 * Stage numbering: {sum(1 for r in R if r['source_stage_gaps'])} routes skip a stage number in the PDF itself
   (flagged `source_stage_gap_N`; nothing is missing from extraction).
+* Fare misprints in the route PDF (corrected from the table, flagged `source_fare_corrected`): {fmis_txt}.
 * Decoder check vs hand-read names (route 122, 93 names): all differences traced to the reader, PDF spelling or
   spacing; one glyph corrected (`’` = රැ). A second correction (`¡` = ඕ) came from rendering the font's glyphs
   next to the decoded text for every glyph with a low OCR agreement.

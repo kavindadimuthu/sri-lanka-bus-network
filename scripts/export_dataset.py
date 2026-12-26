@@ -18,7 +18,7 @@ RS_COLS = ["route_id", "stage", "stop_id", "name_si", "name_si_source", "name_en
            "lat", "lon", "loc_method", "loc_confidence", "flags", "review_status"]
 ROUTE_COLS = ["route_id", "route_base", "route_type", "component_routes", "origin_si", "destination_si", "origin_en",
               "destination_en", "via_si", "via_en", "first_stop_id", "last_stop_id", "n_stops_listed", "max_stage",
-              "source_stage_gaps", "full_fare_lkr", "length_km", "km_per_stage", "provinces", "districts", "n_provinces",
+              "source_stage_gaps", "full_fare_lkr", "full_fare_semi_luxury_lkr", "full_fare_luxury_lkr", "length_km", "km_per_stage", "provinces", "districts", "n_provinces",
               "n_districts", "share_high_conf", "share_located_from_source", "share_interpolated", "source_pages",
               "fare_effective_date", "review_status"]
 
@@ -50,9 +50,9 @@ write_csv("stops.csv", stops, STOP_COLS)
 write_csv("route_stops.csv", rs, RS_COLS)
 write_csv("routes.csv", routes, ROUTE_COLS)
 with open(os.path.join(OUT, "fare_scale.csv"), "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["stages_travelled", "fare_lkr"])
-    for k in sorted(scale, key=int):
-        w.writerow([k, scale[k]])
+    w = csv.writer(f); w.writerow(["stages_travelled", "fare_lkr", "fare_semi_luxury_lkr", "fare_luxury_lkr"])
+    for k, t in sorted(D["fare_tables"].items(), key=lambda kv: int(kv[0])):
+        w.writerow([k, t["normal"], t["semi_luxury"], t["luxury"]])
 
 # GeoJSON
 def fc(features):

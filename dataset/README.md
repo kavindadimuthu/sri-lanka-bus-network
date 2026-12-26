@@ -4,7 +4,7 @@ A route-level and stop-level dataset of Sri Lanka's **inter-provincial bus route
 National Transport Commission (NTC) fare tables *"Normal Fares (Effect from 2026-07-06)"* (906 pages, Sinhala,
 legacy Thibus font), decoded to Unicode, geolocated, verified and enriched.
 
-Built 2026-12-25.
+Built 2026-12-26.
 
 ## At a glance
 
@@ -12,14 +12,14 @@ Built 2026-12-25.
 |---|---:|
 | Routes | **630** (80 base, 297 variants, 253 combined/through routes) |
 | Route-stop rows (fare stages) | **62,614** |
-| Physical stops | **5,262** (5,262 with coordinates) |
+| Physical stops | **5,243** (5,243 with coordinates) |
 | Routes crossing a province boundary | 623 |
-| Route length (road, km) | median 175, max 626 |
-| Road km per fare stage | median 1.99 (5th-95th pct 1.74-2.17) |
-| Fare scale | 303 stages, Rs. 34 (1 stage) to Rs. 2,504 |
+| Route length (road, km) | median 175, max 628 |
+| Road km per fare stage | median 1.99 (5th-95th pct 1.75-2.17) |
+| Fare scale | stages 1-350: normal Rs. 34-2,902, semi-luxury Rs. 51-4,353, luxury Rs. 66-5,571 |
 
-**Stop position quality** (route-stop rows, i.e. weighted by use): high 44.8%,
-medium 23.8%, low/estimated 31.5%, none 0.0%.
+**Stop position quality** (route-stop rows, i.e. weighted by use): high 50.8%,
+medium 19.6%, low/estimated 29.7%, none 0.0%.
 Every stop carries `loc_method` and `loc_confidence`, so you can filter by quality.
 
 ## Files
@@ -30,7 +30,7 @@ Every stop carries `loc_method` and `loc_confidence`, so you can filter by quali
 | `stops.csv` / `stops.geojson` | one row per physical stop: names (si/en/ta), type, coordinates, admin areas, elevation, location provenance |
 | `route_stops.csv` | ordered stop sequence of every route with fare from origin, cumulative road km, QA flags |
 | `route_shapes.geojson` | road geometry of every route (OSRM on OpenStreetMap roads, through the route's stops; expressways excluded) |
-| `fare_scale.csv` | national fare scale: fare for N stages travelled |
+| `fare_scale.csv` | national fare scale: fare for N stages travelled, for normal, semi-luxury and luxury buses |
 | `sri_lanka_bus_network.gpkg` | GeoPackage with layers `stops`, `route_shapes`, `route_stops` |
 | `gtfs_subset/` | GTFS-compatible `agency.txt`, `stops.txt`, `routes.txt`, `shapes.txt` (the source has no timetables, so no trips/stop_times) |
 | `network_map.html` | interactive map (open in a browser) |
@@ -40,10 +40,17 @@ Every stop carries `loc_method` and `loc_confidence`, so you can filter by quali
 
 ## How fares work
 
-The source lists, for each route, the fare from the origin to every fare stage. The fare depends only on the
-number of stages travelled and is the same national scale on every route (verified: every stage number has one
-fare across all 630 routes). Fare between stops *a* and *b* of one route =
+The route PDF lists, for each route, the normal fare from the origin to every fare stage. The fare depends
+only on the number of stages travelled. Fare between stops *a* and *b* of one route =
 `fare_scale[|stage_b - stage_a|]` (this is the rule printed on the source pages).
+
+The fares come from NTC's national fare tables, published with each revision for three service types
+(normal, semi-luxury, luxury; stages 1-350) and typed into `sources/fare_tables/2026-07-06.csv`. Every fare printed in
+the route PDF is checked against the normal table (62,614 rows; misprints corrected: 1).
+
+Semi-luxury and luxury fares are what those services charge for the same stages. The source does not say which
+routes have semi-luxury or luxury buses, so the dataset gives their fares for every route without implying the
+service exists. Expressway services have their own fares and are not covered.
 
 ## How it was built
 
@@ -57,6 +64,11 @@ fare across all 630 routes). Fare between stops *a* and *b* of one route =
    place, accepting only results on the route's road, near the stage-based estimate, with a matching name;
    (d) cross-route sharing - a stop found on one route is reused by other routes that pass it;
    (e) remaining stops placed on the road between located neighbours by fare stage (`route_interpolated`).
+   (f) Google bus-stop pins: every saved Places response is scanned for places typed as bus stops; a pin whose
+   name matches (NTC abbreviations such as ප්‍රා:ලේ = DS Office expanded, spelling and spacing folded) and lies near
+   where the route puts the stop replaces a village/area centre, an estimate or a nearby matched place
+   (`google_bus_stop`). Geocoding answers that are only an area centre or a road are not used for junctions,
+   schools, offices, temples and other named facilities.
    All road paths avoid expressways (normal-fare buses do not use them): the local router is queried with
    `exclude=motorway`. Ordinary roads that OSM tags as motorway are reclassified first
    (`scripts/osm_routing_overrides.py`: B658 Padawkema-Udamattala-Andarawewa Road, Golden Gate Kalyani bridge).
@@ -67,7 +79,8 @@ fare across all 630 routes). Fare between stops *a* and *b* of one route =
 
 ## Sources and licences
 
-* NTC fare tables (2026-07-06) - primary source for routes, stop names, order and fares.
+* NTC fare tables (2026-07-06) - primary source for routes, stop names, order and stages.
+* NTC national fare tables (2026-07-06; normal, semi-luxury, luxury, stages 1-350) - fares.
 * OpenStreetMap contributors - road network, stop/place matches (ODbL 1.0). **This dataset contains data derived
   from OpenStreetMap and is distributed under the Open Database License (ODbL) 1.0** - attribution
   "© OpenStreetMap contributors" required; share-alike applies to derived databases.
