@@ -5,16 +5,17 @@ import { useEffect, useMemo, useState } from "react";
 import Map, { type MapPoint } from "@/components/Map";
 import Community from "@/components/Community";
 import { Breadcrumb, CardHeader, ConfBadge, Container, Loading, RouteChip, StatStrip } from "@/components/ui";
-import { Flag, MapPin, Printer, Route as RouteIcon } from "@/components/icons";
+import { Clock, Flag, MapPin, Printer, Route as RouteIcon } from "@/components/icons";
 import { track } from "@/lib/track";
 import { useSettings } from "@/lib/settings";
 import { FareServiceNote, FareServicePicker } from "@/components/FareService";
+import RouteTimetable from "@/components/RouteTimetable";
 import { routeNames, stopNames } from "@/lib/names";
 import { SaveButton, ShareButton } from "@/components/SaveShare";
 import PrintRoute from "@/components/PrintRoute";
 import Discussion from "@/components/Discussion";
 import {
-  CONF_COLOR, decodePolyline, fareFor, metaP, routesP, safeId, seqP, serviceLabel, shapeP, stopsP, unsafeId, type Meta, type Route, type Seq, type Stop,
+  CONF_COLOR, decodePolyline, duration, fareFor, metaP, routesP, safeId, seqP, serviceLabel, shapeP, stopsP, unsafeId, type Meta, type Route, type Seq, type Stop,
 } from "@/lib/data";
 
 export default function RouteDetail({ routeId }: { routeId?: string }) {
@@ -78,7 +79,9 @@ export default function RouteDetail({ routeId }: { routeId?: string }) {
             <Link className="btn-ghost" href={`/contribute?type=route&id=${encodeURIComponent(route.id)}`}><Flag size={16} />Report an issue</Link>
           </div>
         </div>
-        <StatStrip items={[["Distance", route.km != null ? `${route.km} km` : "–"], ["Stops", route.n], ["Fare stages", route.stages],
+        <StatStrip items={[["Distance", route.km != null ? `${route.km} km` : "–"],
+          ["Journey" + (route.js === "e" ? " (estimated)" : route.js === "tl" ? " (luxury)" : route.js === "ts" ? " (semi-luxury)" : ""), route.jm ? `${route.js === "e" ? "~" : ""}${duration(route.jm)}` : "–"],
+          ["Stops", route.n], ["Fare stages", route.stages],
           ...(cfg.showFares ? [[cfg.fareService === "normal" ? "Full fare" : `Full fare (${serviceLabel(cfg.fareService).toLowerCase()})`, fullFare != null ? `Rs. ${fullFare.toLocaleString()}` : "–"] as [string, string]] : []),
           ...(cfg.showAccuracy ? [["Precisely mapped", route.hq != null ? `${Math.round(route.hq * 100)}%` : "–"] as [string, string]] : [])]} />
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_480px]">
@@ -130,6 +133,10 @@ export default function RouteDetail({ routeId }: { routeId?: string }) {
             </ol>
           </div>
         </div>
+        {route.tt ? <RouteTimetable routeId={route.id} rows={rows} sel={sel} /> : (
+          <p className="card flex items-center gap-2 px-4 py-3 text-[0.875rem] text-muted"><Clock size={16} className="shrink-0" />
+            No timetable for this route yet.{route.jm ? ` The journey takes about ${duration(route.jm)}, estimated from the road distance.` : ""}</p>
+        )}
         <Discussion type="route" id={route.id} label={`route ${route.id}`} />
         {cfg.showCommunity && <Community type="route" id={route.id} />}
       </Container>

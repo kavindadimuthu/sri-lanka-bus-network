@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write dataset/README.md, DATA_DICTIONARY.md and QA_REPORT.md from the built data."""
-import json, os, sys, collections, statistics, datetime
+import csv, json, os, sys, collections, statistics, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, WORK
 
@@ -10,6 +10,15 @@ FT_ = D["fare_tables"]; FT_TOP = str(max(map(int, FT_)))
 FMIS = D.get("fare_mismatches", [])
 fmis_txt = "; ".join(f"route {m['route_id']} stage {m['stage']}: printed Rs. {m['printed']:,.0f}, table Rs. {m['table']:,.0f} (route on PDF pages {'-'.join(map(str, (m['pages'][0], m['pages'][-1]))) if len(m['pages']) > 1 else m['pages'][0]})" for m in FMIS) or "none"
 S, RS, R = D["stops"], D["route_stops"], D["routes"]
+# timetables (pipeline stage "timetables" writes these after "export")
+_tp = lambda f: os.path.join(ROOT, "dataset", f)
+TS = list(csv.DictReader(open(_tp("timetable_sources.csv")))) if os.path.exists(_tp("timetable_sources.csv")) else []
+TR = list(csv.DictReader(open(_tp("trips.csv")))) if os.path.exists(_tp("trips.csv")) else []
+RJ = {r["route_id"]: r for r in csv.DictReader(open(_tp("routes.csv")))} if os.path.exists(_tp("routes.csv")) else {}
+tt_routes = sorted({t["route_id"] for t in TR})
+est = [r for r in RJ.values() if r.get("journey_min_source") == "estimated" and r.get("journey_min") and r["length_km"]]
+KMH = statistics.median(float(r["length_km"]) / (int(r["journey_min"]) / 60) for r in est) if est else 0
+n_gtfs_trips = sum(1 for t in TR if t["days"] != "special_day")
 ocr = [l for l in open(os.path.join(WORK, "ocr_check.log"), encoding="utf-8")][:1]
 ledger = json.load(open(os.path.join(ROOT, "google_usage_ledger.json")))
 TODAY = datetime.date.today().isoformat()
@@ -88,7 +97,10 @@ Every stop carries `loc_method` and `loc_confidence`, so you can filter by quali
 | `route_shapes.geojson` | road geometry of every route (OSRM on OpenStreetMap roads, through the route's stops; expressways excluded) |
 | `fare_scale.csv` | national fare scale: fare for N stages travelled, for normal, semi-luxury and luxury buses |
 | `sri_lanka_bus_network.gpkg` | GeoPackage with layers `stops`, `route_shapes`, `route_stops` |
-| `gtfs_subset/` | GTFS-compatible `agency.txt`, `stops.txt`, `routes.txt`, `shapes.txt` (the source has no timetables, so no trips/stop_times) |
+| `timetable_sources.csv` | the timetables used (NTC), with service type, day type and effective date |
+| `trips.csv` | one row per scheduled bus from those timetables |
+| `trip_times.csv` | time of each trip at every stop of its route: printed in the timetable or estimated between printed times |
+| `gtfs_subset/` | GTFS: `agency.txt`, `stops.txt`, `routes.txt`, `shapes.txt`, plus `trips.txt`, `stop_times.txt`, `calendar.txt` and `feed_info.txt` for the routes with a timetable |
 | `network_map.html` | interactive map (open in a browser) |
 | `provenance/` | decision log: why each route stop, stop and route looks the way it does (see DATA_DICTIONARY.md) |
 | `DATA_DICTIONARY.md` | every field explained |
@@ -137,6 +149,7 @@ service exists. Expressway services have their own fares and are not covered.
 
 * NTC fare tables (2026-07-06) - primary source for routes, stop names, order and stages.
 * NTC national fare tables (2026-07-06; normal, semi-luxury, luxury, stages 1-350) - fares.
+* NTC bus timetables (from NTC's timetable page, ntc.gov.lk) - trips and times for the routes in `timetable_sources.csv`.
 * OpenStreetMap contributors - road network, stop/place matches (ODbL 1.0). **This dataset contains data derived
   from OpenStreetMap and is distributed under the Open Database License (ODbL) 1.0** - attribution
   "© OpenStreetMap contributors" required; share-alike applies to derived databases.
@@ -168,7 +181,7 @@ Stages, in order (scripts in `../scripts/`):
 5. `locate` - `locate_osm.py` + `route_geometry.py`: OSM matching, per-route Viterbi, road paths, interpolation
 6. `google` - `locate_google.py` (3 passes), `locate_google_nearby.py` (+ `REFINE_PLACES=1`), `locate_terminals.py` (optional, `--with-google`)
 7. `local` - `route_geometry.py`, `locate_local.py`, `USE_LOCAL=1 route_geometry.py`: relaxed local OSM matching
-8. `build` - `build_dataset.py`, then `export` (`export_dataset.py`), `map` (`make_map.py`), `docs` (`write_docs.py`)
+8. `build` - `build_dataset.py`, then `export` (`export_dataset.py`), `timetables` (`timetables.py --write`), `map` (`make_map.py`), `docs` (`write_docs.py`)
 9. `package` - `package_release.py`: release zips + checksums (`--package`)
 
 Stop IDs are matched to `../registry/stop_ids.csv` during `build_dataset.py` (see the project README), so a
@@ -260,6 +273,44 @@ dd = """# Data dictionary
 | source_pages | PDF page numbers |
 | fare_effective_date | 2026-07-06 |
 | review_status | manual review of the whole route: `verified`, `suspect`, `auto` |
+| journey_min | typical journey time origin -> destination in minutes |
+| journey_min_source | `timetable` (median of the route's timetable trips), `timetable_luxury` / `timetable_semi_luxury` (only a luxury or semi-luxury timetable exists), `estimated` (road length at the average speed of the timetables) |
+
+## timetable_sources.csv
+
+| field | description |
+|---|---|
+| source_id | timetable id: publisher, route, service, day type, effective date |
+| publisher | `NTC` |
+| route_ids | routes the timetable covers (`;`-separated) |
+| title, service, days | title; `normal` / `semi_luxury` / `luxury`; `all` (every day), `normal_day`, `special_day` (NTC does not say which days are special) |
+| effective_date, seen_date | when the timetable took effect; when it was downloaded |
+| length_km, running_times | route length and section running times printed on the timetable |
+| source_url, file | NTC's Google Drive folder and the file in it |
+| notes | what was left out or needs care |
+
+## trips.csv
+
+| field | description |
+|---|---|
+| trip_id | `<source_id>:<direction>:<row>` |
+| route_id, source_id, direction | route, timetable and direction (`<from>-<to>` as printed) |
+| from_stop_id, to_stop_id | first and last stop with a time |
+| service, days | from the timetable |
+| operator | `SLTB` or `private` where the timetable prints it, else empty |
+| note | as printed: buses starting or ending elsewhere (`starts at Dickwella 2:35`, `continues to Polonnaruwa`) |
+| departure, arrival | first and last time (`H:MM`; after midnight past 24:00, as in GTFS) |
+| n_timetable_times | times printed for this trip (the rest are estimated) |
+| effective_date | of the timetable |
+
+## trip_times.csv
+
+| field | description |
+|---|---|
+| trip_id, seq | trip and stop order along the trip |
+| stage, stop_id | fare stage and stop on the route (`route_stops.csv`) |
+| time | `H:MM` (past 24:00 after midnight) |
+| kind | `timetable` (printed), `section_time` (from the timetable's section running times), `estimated` (between those, by road distance) |
 
 ## fare_scale.csv
 
@@ -426,6 +477,15 @@ Built {TODAY}.
 |---|---|---:|---:|
 """ + "\n".join(f"| {r['route_id']} | {r['origin_en']} - {r['destination_en']} | {r['share_high_conf']} | {r['share_interpolated']} |" for r in lowq) + f"""
 
+## Timetables
+
+{len(TS)} NTC timetables, {len(TR):,} trips on {len(tt_routes)} routes ({", ".join(tt_routes)}); {n_gtfs_trips:,} of them in GTFS
+(special-day trips are left out of GTFS because NTC does not say which dates they run). Every trip passes
+`scripts/timetables.py`: times valid and increasing, rows in order, speed between timing points 12-60 km/h
+against the dataset's road distance. Text PDFs were extracted by script; the scanned route 2 timetable was
+read by OCR, every cell that broke the table's regular pattern was checked by eye, and a random sample of
+unflagged rows matched the scan exactly.
+
 ## 4. Independent check (pilot route)
 
 {PILOT}
@@ -446,7 +506,10 @@ around it than the fare stages allow; usually a different place with the same na
   hundred metres away.
 * One stop per place: the PDF lists each route in one direction, so stops are not split by side of the road.
 * The same stop name can be written differently on different pages (`name_si_source_variants`).
-* No timetables or frequencies exist in the source.
+* Timetables exist for {len(tt_routes)} routes only ({", ".join(tt_routes)}); other journey times are estimates at
+  {KMH:.1f} km/h, the average speed of the timetables near Colombo, so long open-road routes are probably slower
+  in the data than in reality. Timetables are schedules: actual times vary, and older ones (the oldest is
+  {min((t["effective_date"] for t in TS), default="-")}) may be out of date.
 
 ## 6. Google Maps Platform usage (this month, all within the free tier)
 

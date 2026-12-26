@@ -102,6 +102,15 @@ Built 2026-12-26.
 | 088-006 | Trincomalee - Mannar | 0.163 | 0.565 |
 | 088/816-005 | Trincomalee - Nattankandal | 0.163 | 0.565 |
 
+## Timetables
+
+4 NTC timetables, 586 trips on 5 routes (001, 001-001, 001-003, 001-004, 002); 428 of them in GTFS
+(special-day trips are left out of GTFS because NTC does not say which dates they run). Every trip passes
+`scripts/timetables.py`: times valid and increasing, rows in order, speed between timing points 12-60 km/h
+against the dataset's road distance. Text PDFs were extracted by script; the scanned route 2 timetable was
+read by OCR, every cell that broke the table's regular pattern was checked by eye, and a random sample of
+unflagged rows matched the scan exactly.
+
 ## 4. Independent check (pilot route)
 
 Route 122 (Colombo - Embilipitiya, 93 stops) was located first in a separate pilot (Google Places/Geocoding + manual checks). Against the 77 pilot stops that were map-matched there, this dataset's positions differ by a median of **69 m** (75th pct 223 m, 90th pct 684 m); 2 differ by more than 1 km.
@@ -121,7 +130,10 @@ around it than the fare stages allow; usually a different place with the same na
   hundred metres away.
 * One stop per place: the PDF lists each route in one direction, so stops are not split by side of the road.
 * The same stop name can be written differently on different pages (`name_si_source_variants`).
-* No timetables or frequencies exist in the source.
+* Timetables exist for 5 routes only (001, 001-001, 001-003, 001-004, 002); other journey times are estimates at
+  34.2 km/h, the average speed of the timetables near Colombo, so long open-road routes are probably slower
+  in the data than in reality. Timetables are schedules: actual times vary, and older ones (the oldest is
+  2014-09-11) may be out of date.
 
 ## 6. Google Maps Platform usage (this month, all within the free tier)
 

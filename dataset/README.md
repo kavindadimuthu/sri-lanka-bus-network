@@ -32,7 +32,10 @@ Every stop carries `loc_method` and `loc_confidence`, so you can filter by quali
 | `route_shapes.geojson` | road geometry of every route (OSRM on OpenStreetMap roads, through the route's stops; expressways excluded) |
 | `fare_scale.csv` | national fare scale: fare for N stages travelled, for normal, semi-luxury and luxury buses |
 | `sri_lanka_bus_network.gpkg` | GeoPackage with layers `stops`, `route_shapes`, `route_stops` |
-| `gtfs_subset/` | GTFS-compatible `agency.txt`, `stops.txt`, `routes.txt`, `shapes.txt` (the source has no timetables, so no trips/stop_times) |
+| `timetable_sources.csv` | the timetables used (NTC), with service type, day type and effective date |
+| `trips.csv` | one row per scheduled bus from those timetables |
+| `trip_times.csv` | time of each trip at every stop of its route: printed in the timetable or estimated between printed times |
+| `gtfs_subset/` | GTFS: `agency.txt`, `stops.txt`, `routes.txt`, `shapes.txt`, plus `trips.txt`, `stop_times.txt`, `calendar.txt` and `feed_info.txt` for the routes with a timetable |
 | `network_map.html` | interactive map (open in a browser) |
 | `provenance/` | decision log: why each route stop, stop and route looks the way it does (see DATA_DICTIONARY.md) |
 | `DATA_DICTIONARY.md` | every field explained |
@@ -81,6 +84,7 @@ service exists. Expressway services have their own fares and are not covered.
 
 * NTC fare tables (2026-07-06) - primary source for routes, stop names, order and stages.
 * NTC national fare tables (2026-07-06; normal, semi-luxury, luxury, stages 1-350) - fares.
+* NTC bus timetables (from NTC's timetable page, ntc.gov.lk) - trips and times for the routes in `timetable_sources.csv`.
 * OpenStreetMap contributors - road network, stop/place matches (ODbL 1.0). **This dataset contains data derived
   from OpenStreetMap and is distributed under the Open Database License (ODbL) 1.0** - attribution
   "© OpenStreetMap contributors" required; share-alike applies to derived databases.
@@ -112,7 +116,7 @@ Stages, in order (scripts in `../scripts/`):
 5. `locate` - `locate_osm.py` + `route_geometry.py`: OSM matching, per-route Viterbi, road paths, interpolation
 6. `google` - `locate_google.py` (3 passes), `locate_google_nearby.py` (+ `REFINE_PLACES=1`), `locate_terminals.py` (optional, `--with-google`)
 7. `local` - `route_geometry.py`, `locate_local.py`, `USE_LOCAL=1 route_geometry.py`: relaxed local OSM matching
-8. `build` - `build_dataset.py`, then `export` (`export_dataset.py`), `map` (`make_map.py`), `docs` (`write_docs.py`)
+8. `build` - `build_dataset.py`, then `export` (`export_dataset.py`), `timetables` (`timetables.py --write`), `map` (`make_map.py`), `docs` (`write_docs.py`)
 9. `package` - `package_release.py`: release zips + checksums (`--package`)
 
 Stop IDs are matched to `../registry/stop_ids.csv` during `build_dataset.py` (see the project README), so a

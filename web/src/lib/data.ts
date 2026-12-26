@@ -7,11 +7,17 @@ export type Route = {
   id: string; base: string; type: string; o: string; d: string; o_si: string; d_si: string; via: string;
   km: number | null; fare: number | null; n: number; stages: number; prov: string[]; dist: string[]; hq: number | null;
   parts: string[];
+  /** journey time in minutes; js: "t" timetable, "tl"/"ts" luxury/semi-luxury timetable, "e" estimated from road length */
+  jm?: number | null; js?: "t" | "tl" | "ts" | "e" | null;
+  /** 1 when the route has an NTC timetable (timetables/<id>.json) */
+  tt?: number;
 };
 export type Meta = {
   version: string; built?: string; n_routes: number; n_stops: number; n_route_stops: number;
   /** [stages travelled, normal, semi-luxury, luxury] (older data files have the normal fare only) */
   fares: number[][]; fare_date: string; repo: string;
+  /** average speed used for estimated journey times */
+  kmh?: number | null;
 };
 /** NTC service types; each has its own national fare table */
 export type Service = "normal" | "semi_luxury" | "luxury";
@@ -49,6 +55,25 @@ export const metaP = () => load<Meta>("/data/meta.json");
 export const overviewP = () => load<Record<string, string>>("/data/overview.json");
 export const safeId = (id: string) => id.replace(/\//g, "~");
 export const unsafeId = (s: string) => decodeURIComponent(s).replace(/~/g, "/");
+// ---------------------------------------------------------------- timetables
+export type TTTrip = {
+  /** first position in the route's stop list; t[i] = minutes after midnight at position k0 + i (null = no time) */
+  k0: number; t: (number | null)[];
+  /** positions with a printed (timetable) time; the rest are estimated */
+  p: number[]; end: number; o: string; n: string;
+};
+export type TTGroup = { src: string; dir: string; rev: boolean; cols: number[]; names?: string[]; days: string; service: Service; trips: TTTrip[] };
+export type TTSource = { title: string; service: Service; days: string; eff: string; url: string; pub: string };
+export type Timetable = { id: string; sources: Record<string, TTSource>; groups: TTGroup[] };
+export const timetableP = (id: string) => load<Timetable>(`/data/timetables/${encodeURIComponent(safeId(id))}.json`);
+export const DAY_LABEL: Record<string, string> = { all: "Every day", normal_day: "Normal days", special_day: "Special days" };
+/** minutes after midnight -> "6:35" (times past midnight wrap: 24:15 -> "0:15") */
+export const clock = (m: number) => `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, "0")}`;
+/** minutes -> "2 h 20 min" */
+export const duration = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);
+/** time of a trip at a stop position, or null */
+export const tripTime = (t: TTTrip, k: number) => (k >= t.k0 && k < t.k0 + t.t.length ? t.t[k - t.k0] : null);
+
 export const shapeP = (id: string) => load<{ id: string; p: string }>(`/data/shapes/${encodeURIComponent(safeId(id))}.json`);
 
 export function decodePolyline(s: string): [number, number][] {

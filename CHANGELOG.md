@@ -6,6 +6,17 @@ from, `rN` counts corrections and rebuilds of that edition. A new NTC fare table
 Stop IDs (`LKnnnnn`) are permanent: they are kept in `registry/stop_ids.csv` and are never reused. Each
 entry below lists how many stop IDs were added, retired or renamed (from `work/stop_id_changes.json`).
 
+## Unreleased
+
+- Timetables (first routes): NTC timetables for Colombo - Kegalle (with the Warakapola and Galapitamada short
+  trips), Kandy - Colombo luxury (normal and special days) and Matara - Colombo, typed into
+  `sources/timetables/ntc/` and checked by `scripts/timetables.py` (new pipeline stage `timetables`). New files
+  `timetable_sources.csv`, `trips.csv` (586 trips) and `trip_times.csv` (times at every stop: printed, from the
+  timetable's section running times, or estimated by road distance). GTFS gets `trips.txt`, `stop_times.txt`,
+  `calendar.txt` and `feed_info.txt` for these routes (special-day trips left out: NTC does not say which days
+  they are). `routes.csv` gets `journey_min` and `journey_min_source`: from the timetable where there is one,
+  otherwise estimated from road length at the timetables' average speed (34.2 km/h).
+
 ## 2026.07.06-r2 (2026-12-26)
 
 Same NTC fare edition (2026-07-06), rebuilt with better stop positions and fares for three service types.

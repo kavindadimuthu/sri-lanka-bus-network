@@ -1,5 +1,29 @@
 "use client";
-import { fareFor, SERVICES, type Meta, type Route, type Stop } from "@/lib/data";
+import { useEffect, useState } from "react";
+import { clock, DAY_LABEL, fareFor, serviceLabel, SERVICES, timetableP, type Meta, type Route, type Stop, type Timetable } from "@/lib/data";
+
+/** departures from each end, for the printed sheet */
+function PrintTimetable({ route, rows }: { route: Route; rows: { stop: Stop }[] }) {
+  const [tt, setTt] = useState<Timetable | null>(null);
+  useEffect(() => { if (route.tt) timetableP(route.id).then(setTt).catch(() => {}); }, [route]);
+  if (!tt) return null;
+  return (
+    <div className="mt-4 break-inside-avoid">
+      <b className="text-[11pt]">Departures</b>
+      {tt.groups.map((g, i) => {
+        const first = g.cols[0], src = tt.sources[g.src];
+        const deps = g.trips.map((t) => (first >= t.k0 && first < t.k0 + t.t.length ? t.t[first - t.k0] : null)).filter((m): m is number => m != null).sort((a, b) => a - b);
+        return (
+          <div key={i} className="mt-1.5">
+            <div className="text-[9.5pt] font-semibold">From {rows[first]?.stop.en} to {rows[g.cols[g.cols.length - 1]]?.stop.en} · {DAY_LABEL[g.days] ?? g.days}{g.service !== "normal" ? ` · ${serviceLabel(g.service)}` : ""} · NTC timetable {src.eff}</div>
+            <div className="text-[9pt] tabular-nums leading-snug">{deps.map(clock).join("  ")}</div>
+          </div>
+        );
+      })}
+      <p className="mt-1 text-[8.5pt]">Scheduled times, not live times. Buses starting at other places are not listed.</p>
+    </div>
+  );
+}
 
 /** Printable route sheet: hidden on screen, shown only when printing (window.print()). */
 export default function PrintRoute({ route, rows, meta }: { route: Route; rows: { stop: Stop; stage: number; k: number }[]; meta: Meta | null }) {
@@ -39,6 +63,7 @@ export default function PrintRoute({ route, rows, meta }: { route: Route; rows: 
           ))}
         </tbody>
       </table>
+      <PrintTimetable route={route} rows={rows} />
       <p className="mt-3 text-[8.5pt]">
         Fares are from {route.o}; between two stops the fare is the NTC normal fare for the number of stages between them
         {meta?.fare_date ? ` (fare table effective ${meta.fare_date})` : ""}. Check with the conductor. Printed {new Date().toLocaleDateString("en-GB")} from {url}

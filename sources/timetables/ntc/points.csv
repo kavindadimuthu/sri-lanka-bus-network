@@ -1,0 +1,14 @@
+point,name_si,stop_id,match
+Colombo,කොළඹ,LK01870,exact
+Nittambuwa,නිට්ටඹුව,LK02866,exact
+Warakapola,වරකාපොල,LK04553,exact
+Galapitamada,ගලපිටමඩ,LK01957,exact (dataset spells it Galapitimada)
+Kegalle,කෑගල්ල,LK01548,exact
+Kandy,මහනුවර,LK03855,exact
+Payagala,පයාගල,LK03001,approximate (dataset stop: Payagala South / Nagahathuduwa)
+Aluthgama,අලුත්ගම,LK00839,exact
+Ambalangoda,අම්බලන්ගොඩ,LK00724,exact
+Hikkaduwa,හික්කඩුව,LK05181,exact
+Kumarakanda,කුමාරකන්ද,LK01691,exact (Kumarakanda Junction)
+Galle,ගාල්ල,LK02037,exact (Galle Bus Stand)
+Matara,මාතර,LK03912,exact

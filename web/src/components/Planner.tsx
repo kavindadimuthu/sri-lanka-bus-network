@@ -13,7 +13,7 @@ import { Container } from "@/components/ui";
 import { FareServiceNote, FareServicePicker } from "@/components/FareService";
 import { track } from "@/lib/track";
 import {
-  decodePolyline, fareFor, findTrips, hav, metaP, overviewP, routesP, safeId, seqP, shapeP, stopsP,
+  decodePolyline, duration, fareFor, findTrips, hav, metaP, overviewP, routesP, safeId, seqP, shapeP, stopsP,
   type Meta, type Route, type Seq, type Service, type Stop, type Trip,
 } from "@/lib/data";
 
@@ -225,6 +225,9 @@ function Results({ res, sel, setSel, stops, routeById, showFares, meta, service 
   meta: Meta; service: Service;
 }) {
   const fare = (stages: number) => fareFor(meta, stages, service);
+  // journey time of a leg: the route's own minutes per fare stage (from its timetable, or estimated from road length)
+  const legMin = (rid: string, stages: number) => { const r = routeById[rid]; return r?.jm && r.stages ? Math.round((r.jm / r.stages) * stages) : null; };
+  const tripMin = (t: Trip) => t.legs.reduce<number | null>((sum, l) => { const m = legMin(l.route, l.stages); return sum == null || m == null ? null : sum + m; }, 0);
   const total = (t: Trip) => t.legs.reduce<number | null>((sum, l) => { const f = fare(l.stages); return sum == null || f == null ? null : sum + f; }, 0);
   if (!res.direct.length && !res.transfer.length)
     return <div className="card p-5 text-[0.9375rem]">No route found with at most one change. Try a nearby bigger town.</div>;
@@ -244,13 +247,13 @@ function Results({ res, sel, setSel, stops, routeById, showFares, meta, service 
                   {showFares && fare(l.stages) != null && <span className="font-bold tabular-nums">Rs. {fare(l.stages)!.toFixed(0)}</span>}
                 </div>
                 <div className="mt-1.5 flex items-center justify-between gap-3 text-[0.8125rem] text-muted">
-                  <span className="truncate">{stops[l.from].en} → {stops[l.to].en} · {l.stages} stage{l.stages === 1 ? "" : "s"}</span>
+                  <span className="truncate">{stops[l.from].en} → {stops[l.to].en} · {l.stages} stage{l.stages === 1 ? "" : "s"}{legMin(l.route, l.stages) ? ` · about ${duration(legMin(l.route, l.stages)!)}` : ""}</span>
                   <Link href={`/routes/${safeId(l.route)}`} onClick={(e) => e.stopPropagation()} className="btn-link text-[0.8125rem] shrink-0">Route<ChevronRight size={14} /></Link>
                 </div>
               </div>
             );
           })}
-          {t.legs.length > 1 && <div className="mt-3 rounded-lg bg-paper px-3 py-2 text-[0.8125rem]">Change at <b>{stops[t.transfer!].en}</b>{showFares && total(t) != null && <> · total about <b>Rs. {total(t)!.toFixed(0)}</b></>}</div>}
+          {t.legs.length > 1 && <div className="mt-3 rounded-lg bg-paper px-3 py-2 text-[0.8125rem]">Change at <b>{stops[t.transfer!].en}</b>{showFares && total(t) != null && <> · total about <b>Rs. {total(t)!.toFixed(0)}</b></>}{tripMin(t) ? <> · about <b>{duration(tripMin(t)!)}</b> on the buses</> : null}</div>}
         </div>
       </li>
     );

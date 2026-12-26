@@ -27,7 +27,7 @@ S="$ROOT/scripts"
 export OSRM_URL="${OSRM_URL:-http://127.0.0.1:5000}"
 export NTC_PDF="${NTC_PDF:-$HOME/Downloads/Normal Fares (Effect from 2026-07-06).pdf}"
 
-STAGES=(extract merge ocr osm router locate google local build export map docs web triage package)
+STAGES=(extract merge ocr osm router locate google local build export timetables map docs web triage package)
 declare -A DESC=(
   [extract]="PDF -> work/pages_raw.json (Thibus-encoded rows)"
   [merge]="pages -> 630 routes, decoded titles (work/routes_merged.json)"
@@ -39,6 +39,7 @@ declare -A DESC=(
   [local]="relaxed local OSM matching, Google bus-stop pins (saved results) + final road geometry"
   [build]="consolidate stops, permanent IDs, names, admin areas, elevation, shapes"
   [export]="CSV, GeoJSON, GeoPackage, GTFS subset -> dataset/"
+  [timetables]="NTC timetables (sources/timetables/) -> trips, stop times, GTFS trips, journey times"
   [map]="interactive map -> dataset/network_map.html"
   [docs]="README, data dictionary, QA report"
   [web]="compact data for the web platform -> web/public/data (commit + push to update the site)"
@@ -128,6 +129,7 @@ run_stage() {
     local)   need_osrm; geometry_with_local ;;
     build)   need_osrm; step build_dataset.py; BUILD_RAN=1 ;;
     export)  step export_dataset.py ;;
+    timetables) step timetables.py --write ;;
     map)     step make_map.py ;;
     docs)    step write_docs.py ;;
     web)     step export_web.py ;;

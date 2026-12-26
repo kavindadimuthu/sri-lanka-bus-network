@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Pack dataset/ into release files for a GitHub Release -> releases/<VERSION>/
 
-  sri_lanka_bus_network_<v>_csv.zip       CSV tables + decision log + docs + stop ID registry
+  sri_lanka_bus_network_<v>_csv.zip       CSV tables (incl. timetables) + decision log + docs + stop ID registry
   sri_lanka_bus_network_<v>_geo.zip       GeoPackage + GeoJSON (stops, route shapes) + docs
-  sri_lanka_bus_network_<v>_gtfs.zip      GTFS-compatible subset
+  sri_lanka_bus_network_<v>_gtfs.zip      GTFS (trips and stop times for routes with a timetable)
   network_map_<v>.html                    interactive map (single file)
   SHA256SUMS                              checksums of the files above
 
@@ -22,7 +22,8 @@ DOCS = ["README.md", "DATA_DICTIONARY.md", "QA_REPORT.md"]
 EXTRA = [(os.path.join(ROOT, "LICENSE"), "LICENSE"), (os.path.join(ROOT, "CHANGELOG.md"), "CHANGELOG.md")]
 
 PACKS = {
-    f"sri_lanka_bus_network_{v}_csv.zip": ["stops.csv", "routes.csv", "route_stops.csv", "fare_scale.csv"] + DOCS
+    f"sri_lanka_bus_network_{v}_csv.zip": ["stops.csv", "routes.csv", "route_stops.csv", "fare_scale.csv",
+                                                "timetable_sources.csv", "trips.csv", "trip_times.csv"] + DOCS
     + [f"provenance/{f}" for f in sorted(os.listdir(os.path.join(DS, "provenance")))],
     f"sri_lanka_bus_network_{v}_geo.zip": ["sri_lanka_bus_network.gpkg", "stops.geojson", "route_shapes.geojson"] + DOCS,
     f"sri_lanka_bus_network_{v}_gtfs.zip": [f"gtfs_subset/{f}" for f in sorted(os.listdir(os.path.join(DS, "gtfs_subset")))] + ["README.md"],

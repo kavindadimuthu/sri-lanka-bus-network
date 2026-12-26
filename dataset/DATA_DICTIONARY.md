@@ -90,6 +90,44 @@
 | source_pages | PDF page numbers |
 | fare_effective_date | 2026-07-06 |
 | review_status | manual review of the whole route: `verified`, `suspect`, `auto` |
+| journey_min | typical journey time origin -> destination in minutes |
+| journey_min_source | `timetable` (median of the route's timetable trips), `timetable_luxury` / `timetable_semi_luxury` (only a luxury or semi-luxury timetable exists), `estimated` (road length at the average speed of the timetables) |
+
+## timetable_sources.csv
+
+| field | description |
+|---|---|
+| source_id | timetable id: publisher, route, service, day type, effective date |
+| publisher | `NTC` |
+| route_ids | routes the timetable covers (`;`-separated) |
+| title, service, days | title; `normal` / `semi_luxury` / `luxury`; `all` (every day), `normal_day`, `special_day` (NTC does not say which days are special) |
+| effective_date, seen_date | when the timetable took effect; when it was downloaded |
+| length_km, running_times | route length and section running times printed on the timetable |
+| source_url, file | NTC's Google Drive folder and the file in it |
+| notes | what was left out or needs care |
+
+## trips.csv
+
+| field | description |
+|---|---|
+| trip_id | `<source_id>:<direction>:<row>` |
+| route_id, source_id, direction | route, timetable and direction (`<from>-<to>` as printed) |
+| from_stop_id, to_stop_id | first and last stop with a time |
+| service, days | from the timetable |
+| operator | `SLTB` or `private` where the timetable prints it, else empty |
+| note | as printed: buses starting or ending elsewhere (`starts at Dickwella 2:35`, `continues to Polonnaruwa`) |
+| departure, arrival | first and last time (`H:MM`; after midnight past 24:00, as in GTFS) |
+| n_timetable_times | times printed for this trip (the rest are estimated) |
+| effective_date | of the timetable |
+
+## trip_times.csv
+
+| field | description |
+|---|---|
+| trip_id, seq | trip and stop order along the trip |
+| stage, stop_id | fare stage and stop on the route (`route_stops.csv`) |
+| time | `H:MM` (past 24:00 after midnight) |
+| kind | `timetable` (printed), `section_time` (from the timetable's section running times), `estimated` (between those, by road distance) |
 
 ## fare_scale.csv
 
