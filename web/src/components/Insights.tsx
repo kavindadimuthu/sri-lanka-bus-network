@@ -4,10 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import { routesP, safeId, stopsP, type Route, type Stop } from "@/lib/data";
 import { useMe } from "@/lib/me";
 import { Container, Select } from "@/components/ui";
-import { BarChart3, ClipboardCheck, ExternalLink, LayoutDashboard, Search, Users } from "@/components/icons";
+import { BarChart3, ClipboardCheck, ExternalLink, LayoutDashboard, Search, User as UserIcon, Users } from "@/components/icons";
+import InsightsPeople from "@/components/InsightsPeople";
 
 type Row = Record<string, string | number | null>;
-type Tab = "overview" | "searches" | "visits" | "contributions";
+type Tab = "overview" | "searches" | "visits" | "contributions" | "people";
 type Visits = {
   days: number; visits: number; visitors: number; pagesPerVisit: number; bounceRate: number; medianSeconds: number;
   hours: Row[]; sources: Row[]; refs: Row[]; campaigns: Row[]; cities: Row[]; browsers: Row[]; oses: Row[]; devices: Row[];
@@ -57,7 +58,7 @@ export default function Insights() {
   const [tab, setTab] = useState<Tab>("overview");
   useEffect(() => {
     const h = location.hash.slice(1) as Tab;
-    if (["overview", "searches", "visits", "contributions"].includes(h)) setTab(h); // eslint-disable-line react-hooks/set-state-in-effect -- read the section from the address once
+    if (["overview", "searches", "visits", "contributions", "people"].includes(h)) setTab(h); // eslint-disable-line react-hooks/set-state-in-effect -- read the section from the address once
   }, []);
   const pickTab = (t: Tab) => { setTab(t); history.replaceState(null, "", `#${t}`); };
   const [data, setData] = useState<Data | null>(null);
@@ -90,7 +91,7 @@ export default function Insights() {
   const maxDay = Math.max(1, ...daily.map((d) => d.n));
   const TABS: [Tab, string, React.ReactNode][] = [
     ["overview", "Overview", <LayoutDashboard key="o" size={16} />], ["searches", "Searches & data gaps", <Search key="s" size={16} />],
-    ["visits", "Visits & journeys", <Users key="v" size={16} />], ["contributions", "Contributions", <ClipboardCheck key="c" size={16} />],
+    ["visits", "Visits & journeys", <Users key="v" size={16} />], ["contributions", "Contributions", <ClipboardCheck key="c" size={16} />], ["people", "People", <UserIcon key="p" size={16} />],
   ];
   const tripsCard = (rows: Row[], n?: number) => (
     <Card title="Most searched trips" hint="Check these routes and stops first: the most people depend on them.">
@@ -108,7 +109,7 @@ export default function Insights() {
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex-1 min-w-[16rem]">
           <h1 className="display text-[2.375rem] sm:text-[2.875rem]">Insights &amp; analytics</h1>
-          <p className="mt-1.5 text-[0.9375rem] text-muted">What people search for, how they use the site and where the data fails them. No names, emails or IP addresses.</p>
+          <p className="mt-1.5 text-[0.9375rem] text-muted">What people search for, how they use the site, where the data fails them, and how the contributor community grows. Visit data has no names, emails or IP addresses.</p>
         </div>
         <a className="btn-ghost" href="https://vercel.com/kavindadimuthus-projects/pathfinder-lk/analytics" target="_blank" rel="noreferrer"><BarChart3 size={16} />Vercel visitor stats<ExternalLink size={14} /></a>
         <div className="w-44"><Select label="Period" value={String(days)} onChange={(v) => setDays(Number(v))}>{[7, 30, 90, 365].map((d) => <option key={d} value={d}>Last {d} days</option>)}</Select></div>
@@ -155,6 +156,7 @@ export default function Insights() {
             </div>
           )}
           {tab === "visits" && (vis ? <VisitsSection v={vis} /> : <p className="text-muted">Loading…</p>)}
+          {tab === "people" && <InsightsPeople days={days} />}
           {tab === "contributions" && (
             <div className="grid gap-4 lg:grid-cols-2">
               <Card title="Contribution funnel" hint={`For the period. Median time to an admin decision: ${data.medianDecisionHours != null ? `${Number(data.medianDecisionHours).toFixed(1)} h` : "–"}.`}>

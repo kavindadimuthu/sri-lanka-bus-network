@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
 import Medal from "@/components/Medal";
-import { Container } from "@/components/ui";
+import { Breadcrumb, Container } from "@/components/ui";
 import { ChevronRight } from "@/components/icons";
 import { UserFlags, rate } from "@/components/UsersAdmin";
 import { BADGES, ago, targetHref } from "@/lib/community";
@@ -46,7 +46,7 @@ export default function UserAdmin() {
 
   if (loading) return <Container className="py-10 text-muted">Loading…</Container>;
   if (me?.role !== "admin") return <Container className="py-10 text-muted">This page is for admins.</Container>;
-  if (!d) return <Container className="py-10 text-muted">{err || "Loading…"}</Container>;
+  if (!d) return <><Breadcrumb items={[["Users", "/admin/users"], [err ? "Not found" : "…", null]]} /><Container className="py-10 text-muted">{err || "Loading…"}</Container></>;
   const u = d.user, s = d.stats;
   const accepted = d.submissions.filter((x) => x.status === "accepted").length, rejected = d.submissions.filter((x) => x.status === "rejected").length;
   const open = d.submissions.filter((x) => x.status === "open" || x.status === "needs_info").length;
@@ -55,8 +55,9 @@ export default function UserAdmin() {
   const r = rate({ accepted, rejected });
 
   return (
+    <>
+    <Breadcrumb items={[["Users", "/admin/users"], [u.name, null]]} />
     <Container className="py-6 space-y-4">
-      <Link href="/admin/users" className="text-[0.8125rem] font-semibold text-blue hover:underline">← All users</Link>
       {u.suspended_at && (
         <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-[0.875rem] text-red-800">
           <b>Suspended {ago(u.suspended_at)}.</b> {u.suspend_reason ? `Reason: ${u.suspend_reason}. ` : ""}They can&apos;t log in, report or comment.
@@ -184,5 +185,6 @@ export default function UserAdmin() {
         </aside>
       </div>
     </Container>
+    </>
   );
 }
