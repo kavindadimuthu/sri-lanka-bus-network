@@ -2,12 +2,11 @@ import { ImageResponse } from "next/og";
 import { ready, sql } from "@/lib/server/db";
 import { currentUser } from "@/lib/server/auth";
 import { allBadges, monthLabel, spotlightMonths, userStats } from "@/lib/server/community";
+import Medal from "@/components/Medal";
 
 // Shareable badge card: /api/card/<id> (1200×630, link previews) or ?size=square (1080×1080, stories and status).
 // Hidden profiles only render for their owner.
 
-// Same emoji as BADGES in src/lib/community.ts (a client module, so not importable here).
-const EMOJI: Record<string, string> = { month: "🌟", first: "🌱", fixes10: "🏅", fixes50: "🏆", spotter: "📍", route: "🚌", helpful: "💬" };
 const COLORS = ["#1b55b2", "#0f766e", "#7c3aed", "#b45309", "#be185d", "#15803d", "#0369a1", "#9333ea", "#c2410c", "#4338ca"];
 function color(name: string) { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; }
 function initials(name: string) { const p = name.trim().split(/\s+/).filter(Boolean); return ((p[0]?.[0] || "?") + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); }
@@ -64,8 +63,8 @@ export async function GET(req: Request, ctx: RouteContext<"/api/card/[id]">) {
   const nf = nameFont ? { fontFamily: nameFont } : {};
 
   const ribbon = months.length ? (
-    <div style={{ ...flex, alignItems: "center", flexShrink: 0, padding: "8px 18px", borderRadius: 999, background: "#fbbf24", color: "#3b2a00", fontSize: 22, fontWeight: 700 }}>
-      🌟 Contributor of the month · {monthLabel(months[0])}
+    <div style={{ ...flex, alignItems: "center", flexShrink: 0, padding: "6px 18px 6px 8px", borderRadius: 999, background: "#fbbf24", color: "#3b2a00", fontSize: 22, fontWeight: 700 }}>
+      <div style={{ ...flex, marginRight: 10 }}><Medal id="month" size={34} /></div>Contributor of the month · {monthLabel(months[0])}
     </div>
   ) : null;
   const avatar = (
@@ -122,8 +121,8 @@ export async function GET(req: Request, ctx: RouteContext<"/api/card/[id]">) {
         {shown.length > 0 && (
           <div style={{ ...flex, flexWrap: "wrap", flexShrink: 0, gap: 12, marginTop: square ? 40 : 28 }}>
             {shown.map((b) => (
-              <div key={b.id} style={{ ...flex, alignItems: "center", gap: 8, padding: "8px 16px", borderRadius: 999, background: "rgba(255,255,255,0.92)", color: "#10294f", fontSize: 22, fontWeight: 700 }}>
-                <span>{EMOJI[b.id] || "⭐"}</span><span>{b.label}</span>
+              <div key={b.id} style={{ ...flex, alignItems: "center", gap: 10, padding: "6px 18px 6px 6px", borderRadius: 999, background: "rgba(255,255,255,0.92)", color: "#10294f", fontSize: 22, fontWeight: 700 }}>
+                <Medal id={b.id} size={40} /><span>{b.label}</span>
               </div>
             ))}
           </div>

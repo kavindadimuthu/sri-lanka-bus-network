@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Avatar from "@/components/Avatar";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import Spotlight from "@/components/Spotlight";
+import Medal from "@/components/Medal";
 import { Container, PageBanner } from "@/components/ui";
 import { Check, Flag, MessageSquarePlus, Users } from "@/components/icons";
 import { metaP, seqP, stopsP, type Meta, type Seq, type Stop } from "@/lib/data";
@@ -116,7 +117,8 @@ export default function CommunityPage() {
                       <Avatar name={u.name} size={32} />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-semibold">{u.name}</span>
-                        <span className="block truncate text-[0.75rem] text-soft">{u.fixes + u.flags} accepted · {u.confirms} confirmed{u.badges.length ? ` · ${u.badges.map((b) => BADGES[b]?.emoji).join("")}` : ""}</span>
+                        <span className="flex items-center gap-1.5 truncate text-[0.75rem] text-soft">{u.fixes + u.flags} accepted · {u.confirms} confirmed
+                          {u.badges.length > 0 && <span className="flex gap-0.5">{u.badges.map((b) => <Medal key={b} id={b} size={18} title={BADGES[b]?.label} />)}</span>}</span>
                       </span>
                       <span className="text-right"><span className="block font-extrabold tabular-nums">{u.points}</span><span className="text-[0.6875rem] text-soft">points</span></span>
                     </Link>
@@ -135,7 +137,7 @@ export default function CommunityPage() {
           </section>
 
           <section className="card p-5">
-            <h2 className="text-[1.1875rem] font-bold tracking-[-0.03em]">District experts ⭐</h2>
+            <h2 className="flex items-center gap-2 text-[1.1875rem] font-bold tracking-[-0.03em]"><Medal id="district" size={26} />District experts</h2>
             <p className="text-[0.8125rem] text-muted">Most stops checked in each district (at least 3).</p>
             {experts.length === 0 ? <p className="mt-3 text-[0.875rem] text-muted">No district experts yet.</p> : (
               <ul className="mt-2 divide-y divide-line">
@@ -153,7 +155,7 @@ export default function CommunityPage() {
             <h2 className="text-[1.1875rem] font-bold tracking-[-0.03em]">Badges</h2>
             <ul className="mt-2 grid grid-cols-2 gap-2">
               {Object.entries(BADGES).map(([k, b]) => (
-                <li key={k} className="rounded-xl bg-paper px-3 py-2 text-[0.8125rem]"><span className="mr-1">{b.emoji}</span><b>{b.label}</b><div className="text-[0.75rem] text-soft">{b.hint}</div></li>
+                <li key={k} className="flex items-center gap-2.5 rounded-xl bg-paper px-2.5 py-2 text-[0.8125rem]"><Medal id={k} size={40} /><span className="min-w-0"><b>{b.label}</b><span className="block text-[0.75rem] text-soft">{b.hint}</span></span></li>
               ))}
             </ul>
           </section>

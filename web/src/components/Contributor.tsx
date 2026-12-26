@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import Avatar from "@/components/Avatar";
 import ShareCard from "@/components/ShareCard";
+import Medal from "@/components/Medal";
 import { Container } from "@/components/ui";
 import { CalendarDays, ChevronRight } from "@/components/icons";
 import { seqP, stopsP, type Seq, type Stop } from "@/lib/data";
@@ -44,6 +45,7 @@ export default function Contributor() {
           <Avatar name={p.user.name} size={80} ring />
           <div className="flex-1 min-w-0">
             <h1 className="text-[2rem] sm:text-[2.5rem] font-extrabold tracking-[-0.05em] leading-tight">{p.user.name}</h1>
+            {badges.length > 0 && <div className="mt-1.5 flex flex-wrap gap-1">{badges.map((b) => <Medal key={b} id={b} size={30} title={BADGES[b]?.label} />)}</div>}
             <div className="mt-1 flex flex-wrap items-center gap-3 text-[0.875rem] text-[#dbe8ff]">
               <span className="flex items-center gap-1.5"><CalendarDays size={14} />Contributor since {new Date(p.user.joined).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span>
               {p.rank && <span className="rounded-md bg-white/15 px-2 py-0.5 font-semibold text-white">#{p.rank} on the leaderboard</span>}
@@ -60,15 +62,19 @@ export default function Contributor() {
       <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr] items-start">
         <div className="space-y-4">
         <section className="card p-5">
-          <h2 className="text-[1.1875rem] font-bold tracking-[-0.03em]">Badges</h2>
+          <h2 className="text-[1.1875rem] font-bold tracking-[-0.03em]">Achievements</h2>
           {badges.length === 0 ? <p className="mt-2 text-[0.875rem] text-muted">No badges yet.</p> : (
-            <ul className="mt-3 space-y-2">
-              {badges.map((b) => (
-                <li key={b} className="flex items-center gap-3 rounded-xl bg-paper px-3 py-2.5">
-                  <span className="text-[1.5rem]">{BADGES[b]?.emoji}</span>
-                  <span><b>{BADGES[b]?.label}</b><span className="block text-[0.8125rem] text-muted">{b === "district" ? `Top in ${districts.map((d) => d.district).join(", ")}` : p.badges.find((x) => x.id === b)?.hint || BADGES[b]?.hint}</span></span>
-                </li>
-              ))}
+            <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {badges.map((b) => {
+                const hint = b === "district" ? `Top in ${districts.map((d) => d.district).join(", ")}` : p.badges.find((x) => x.id === b)?.hint || BADGES[b]?.hint;
+                return (
+                  <li key={b} title={hint} className="flex flex-col items-center rounded-2xl border border-line px-2 pb-3 pt-4 text-center transition hover:-translate-y-0.5 hover:shadow-md">
+                    <Medal id={b} size={84} />
+                    <b className="mt-2 text-[0.875rem] leading-tight">{BADGES[b]?.label}</b>
+                    <span className="mt-0.5 text-[0.75rem] leading-snug text-soft">{hint}</span>
+                  </li>
+                );
+              })}
             </ul>
           )}
           {user?.id === p.user.id && <Link href="/profile" className="btn-link mt-4 text-[0.875rem]">Your profile and settings<ChevronRight size={14} /></Link>}
