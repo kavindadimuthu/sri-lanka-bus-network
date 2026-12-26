@@ -12,8 +12,9 @@ import { stopNames } from "@/lib/names";
 import { SaveButton, ShareButton } from "@/components/SaveShare";
 import { METHOD_LABEL, hav, norm as normQ, routesP, safeId, seqP, stopsP, type Route, type Seq, type Stop } from "@/lib/data";
 
-export default function StopDetail() {
-  const { id } = useParams<{ id: string }>();
+export default function StopDetail({ stopId }: { stopId?: string }) {
+  const params = useParams<{ id: string }>();
+  const id = stopId ?? decodeURIComponent(params.id);
   const router = useRouter();
   const [stops, setStops] = useState<Stop[]>([]);
   const [routes, setRoutes] = useState<Route[]>([]);

@@ -5,6 +5,7 @@ import StopPicker from "@/components/StopPicker";
 import { Container } from "@/components/ui";
 import { Bus, MapIcon, MapPin, Route as RouteIcon, Star, Trash2 } from "@/components/icons";
 import { stopsP, type Stop } from "@/lib/data";
+import { clearOffline, downloadForOffline, offlineStatus, promptInstall, usePwa } from "@/lib/pwa";
 import {
   clearRecent, removeSaved, savedHref, resetSettings, updateSettings, useRecent, useSaved, useSettings, type SavedItem, type Settings,
 } from "@/lib/settings";
@@ -62,6 +63,46 @@ function Checks<K extends string>({ value, labels, onChange }: { value: Record<K
 }
 
 const ICON: Record<SavedItem["kind"], ReactNode> = { trip: <Bus size={16} />, route: <RouteIcon size={16} />, stop: <MapPin size={16} /> };
+
+function AppSection() {
+  const pwa = usePwa();
+  const [st, setSt] = useState<{ saved: number; total: number } | null>(null);
+  const [prog, setProg] = useState<[number, number] | null>(null);
+  const [supported, setSupported] = useState(false);
+  useEffect(() => {
+    setSupported("caches" in window); // eslint-disable-line react-hooks/set-state-in-effect -- browser feature check after mount
+    offlineStatus().then(setSt).catch(() => {});
+  }, []);
+  const ready = st && st.total > 0 && st.saved >= st.total;
+  return (
+    <Section title="App and offline" sub="Install Pathfinder LK on your phone or computer and keep using it with poor signal.">
+      <Row label="Install the app" hint={pwa.installed ? "Installed on this device." : pwa.ios ? "On iPhone/iPad: tap Share, then “Add to Home Screen”." : pwa.canInstall ? "Adds Pathfinder LK to your home screen or app list." : "Use your browser menu: “Install app” or “Add to Home screen”."}>
+        {pwa.installed ? <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-[0.8125rem] font-semibold text-emerald-800">Installed</span>
+          : pwa.canInstall ? <button className="btn-primary" onClick={() => promptInstall()}>Install</button> : null}
+      </Row>
+      <div className="py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-[12rem] flex-1">
+            <div className="text-[0.9375rem] font-semibold">Save all routes for offline use</div>
+            <div className="text-[0.8125rem] text-muted">
+              {prog ? `Saving… ${prog[0]} of ${prog[1]} routes` : st ? `${st.saved} of ${st.total} route maps saved on this device${ready ? ": every route page works offline." : "."}` : "About 4 MB. Stops, the trip finder and route lists work offline anyway."}
+            </div>
+            {prog && <div className="mt-2 h-1.5 rounded bg-paper"><div className="h-1.5 rounded bg-blue transition-all" style={{ width: `${(100 * prog[0]) / prog[1]}%` }} /></div>}
+          </div>
+          <div className="flex gap-2">
+            {!ready && <button className="btn-primary" disabled={!!prog || !supported} onClick={async () => {
+              setProg([0, st?.total || 630]);
+              await downloadForOffline((d, t) => setProg([d, t]));
+              setProg(null); setSt(await offlineStatus());
+            }}>{st?.saved ? "Save the rest" : "Save for offline"}</button>}
+            {!!st?.saved && <button className="btn-ghost" disabled={!!prog} onClick={async () => { await clearOffline(); setSt(await offlineStatus()); }}>Remove</button>}
+          </div>
+        </div>
+      </div>
+      <p className="pt-3 text-[0.8125rem] text-muted">Maps show offline only the areas you have already viewed.</p>
+    </Section>
+  );
+}
 
 export default function SettingsPage() {
   const s = useSettings();
@@ -147,6 +188,7 @@ export default function SettingsPage() {
             <Row label="Rows per page"><Segmented value={s.perPage} onChange={set("perPage")} options={[[25, "25"], [50, "50"], [100, "100"]]} /></Row>
           </Section>
 
+          <AppSection />
           <Section title="Saved" sub="Star a trip, route or stop to keep it here and on the home page.">
             {saved.length === 0 ? <p className="py-1 text-[0.875rem] text-muted">Nothing saved yet. Use the <Star size={14} className="inline -mt-0.5" /> Save button on a route, stop or trip.</p> : saved.map((x) => (
               <div key={x.kind + x.id} className="flex items-center gap-3 py-2.5">

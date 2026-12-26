@@ -66,3 +66,10 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 @media (prefers-reduced-motion: reduce) {
   html[data-motion="system"] * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* printing: plain white page, sensible margins (route sheet: src/components/PrintRoute.tsx) */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; font-size: 100% !important; }
+  thead { display: table-header-group; }
+}

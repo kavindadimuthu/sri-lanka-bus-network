@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import Map, { type MapLine, type MapPoint } from "@/components/Map";
 import StopPicker from "@/components/StopPicker";
@@ -28,7 +28,6 @@ function sliceShape(shape: [number, number][], a: Stop, b: Stop): [number, numbe
 }
 
 export default function Planner() {
-  const router = useRouter();
   const sp = useSearchParams();
   const [stops, setStops] = useState<Stop[]>([]);
   const [routes, setRoutes] = useState<Route[]>([]);
@@ -77,8 +76,11 @@ export default function Planner() {
     }
   }, [from, to, res]);
   useEffect(() => {
-    if (from && to) router.replace(`/?${new URLSearchParams({ from: from.id, to: to.id })}`, { scroll: false });
-  }, [from, to, router]);
+    // keep the trip in the address (shareable), without a router round trip: that would fail and loop offline
+    if (!from || !to) return;
+    const url = `/?${new URLSearchParams({ from: from.id, to: to.id })}`;
+    if (location.pathname + location.search !== url) window.history.replaceState(null, "", url);
+  }, [from, to]);
 
   useEffect(() => {
     if (!sel) return;

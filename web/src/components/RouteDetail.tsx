@@ -5,18 +5,19 @@ import { useEffect, useMemo, useState } from "react";
 import Map, { type MapPoint } from "@/components/Map";
 import Community from "@/components/Community";
 import { Breadcrumb, CardHeader, ConfBadge, Container, Loading, RouteChip, StatStrip } from "@/components/ui";
-import { Flag, MapPin, Route as RouteIcon } from "@/components/icons";
+import { Flag, MapPin, Printer, Route as RouteIcon } from "@/components/icons";
 import { track } from "@/lib/track";
 import { useSettings } from "@/lib/settings";
 import { routeNames, stopNames } from "@/lib/names";
 import { SaveButton, ShareButton } from "@/components/SaveShare";
+import PrintRoute from "@/components/PrintRoute";
 import {
   CONF_COLOR, decodePolyline, metaP, routesP, safeId, seqP, shapeP, stopsP, unsafeId, type Meta, type Route, type Seq, type Stop,
 } from "@/lib/data";
 
-export default function RouteDetail() {
+export default function RouteDetail({ routeId }: { routeId?: string }) {
   const params = useParams<{ id: string }>();
-  const id = unsafeId(params.id);
+  const id = routeId ?? unsafeId(params.id);
   const [route, setRoute] = useState<Route | null | undefined>(undefined);
   const [stops, setStops] = useState<Stop[]>([]);
   const [seq, setSeq] = useState<Seq | null>(null);
@@ -52,6 +53,8 @@ export default function RouteDetail() {
   const s = sel != null ? rows[sel] : null;
   return (
     <>
+      <PrintRoute route={route} rows={rows} meta={meta} />
+      <div className="print:hidden">
       <Breadcrumb items={[["Routes", "/routes"], [`${route.o} – ${route.d}`, null]]} />
       <Container className="py-6 space-y-4">
         <div className="flex flex-wrap items-start gap-4">
@@ -68,6 +71,7 @@ export default function RouteDetail() {
           <div className="flex flex-wrap gap-2">
             <SaveButton item={{ kind: "route", id: route.id, label: `${route.id} · ${route.o} – ${route.d}`, sub: route.via ? `via ${route.via}` : undefined }} />
             <ShareButton title={`Bus route ${route.id}: ${route.o} – ${route.d}`} path={`/routes/${safeId(route.id)}`} />
+            <button className="btn-ghost" onClick={() => window.print()}><Printer size={16} />Print</button>
             <Link className="btn-ghost" href={`/contribute?type=route&id=${encodeURIComponent(route.id)}`}><Flag size={16} />Report an issue</Link>
           </div>
         </div>
@@ -119,6 +123,7 @@ export default function RouteDetail() {
         </div>
         {cfg.showCommunity && <Community type="route" id={route.id} />}
       </Container>
+      </div>
     </>
   );
 }

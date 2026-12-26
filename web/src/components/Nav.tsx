@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useMe, logout } from "@/lib/me";
 import Avatar from "@/components/Avatar";
-import { BarChart3, Bus, ChevronDown, ClipboardCheck, FileText, LogOut, MapPin, Route, Settings, User } from "@/components/icons";
+import { promptInstall, usePwa } from "@/lib/pwa";
+import { BarChart3, Bus, ChevronDown, ClipboardCheck, Download, FileText, LogOut, MapPin, Route, Settings, User } from "@/components/icons";
 
 const LINKS = [
   { href: "/", label: "Find a path", Icon: Bus },
@@ -15,6 +16,7 @@ const LINKS = [
 
 function ProfileMenu() {
   const { user } = useMe();
+  const pwa = usePwa();
   const path = usePathname();
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === path; // closes on navigation
@@ -64,6 +66,7 @@ function ProfileMenu() {
             <Link role="menuitem" href="/profile" className={item}><User size={17} className="text-muted" />Profile</Link>
             <Link role="menuitem" href="/contributions" className={item}><FileText size={17} className="text-muted" />My contributions</Link>
             <Link role="menuitem" href="/settings" className={item}><Settings size={17} className="text-muted" />Settings</Link>
+            {pwa.canInstall && <button role="menuitem" onClick={() => promptInstall()} className={`${item} w-full text-left`}><Download size={17} className="text-muted" />Install the app</button>}
             {admin && <>
               <div className="mx-3 my-1 border-t border-line" />
               <div className="px-3 pb-1 pt-1.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-soft">Admin</div>
@@ -88,7 +91,7 @@ export default function Nav() {
   const pill = (on: boolean) =>
     `inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[0.9375rem] font-semibold transition whitespace-nowrap ${on ? "bg-white/10 text-white ring-1 ring-white/15" : "text-navtext/85 hover:text-white hover:bg-white/5"}`;
   return (
-    <header className="sticky top-0 z-[1000] bg-navy text-navtext">
+    <header className="sticky top-0 z-[1000] bg-navy text-navtext print:hidden">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 h-[72px] flex items-center gap-4">
         <Link href="/" className="flex items-center gap-3 shrink-0">
           <Image src="/logo.png" alt="" width={38} height={38} className="rounded-[10px] ring-1 ring-white/15" priority />

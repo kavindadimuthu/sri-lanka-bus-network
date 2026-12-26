@@ -178,3 +178,4 @@ export function findTrips(stops: Stop[], seq: Seq, meta: Meta, from: Stop, to: S
   }
   return { direct: direct.slice(0, 30), transfer };
 }
+

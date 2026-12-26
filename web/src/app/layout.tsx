@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import Nav from "@/components/Nav";
 import { Analytics } from "@vercel/analytics/next";
 import PageTracker from "@/components/PageTracker";
+import PwaClient from "@/components/PwaClient";
 import { EARLY_SCRIPT } from "@/lib/settings-script";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Nav />
         </Suspense>
         <main className="flex-1 w-full">{children}</main>
-        <footer className="mx-auto w-full max-w-[1280px] px-5 sm:px-8">
+        <footer className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 print:hidden">
           <div className="border-t border-line py-5 text-[0.8125rem] text-muted flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <span>Pathfinder LK <span className="text-soft">/</span> Sri Lanka bus routes &amp; stops</span>
             <span className="text-soft">Data: NTC fare tables · © OpenStreetMap contributors · Google Maps</span>
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <Analytics />
           <PageTracker />
+          <PwaClient />
         </Suspense>
       </body>
     </html>
