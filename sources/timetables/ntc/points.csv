@@ -10,7 +10,7 @@ Aluthgama,අලුත්ගම,LK00839,exact
 Ambalangoda,අම්බලන්ගොඩ,LK00724,exact
 Hikkaduwa,හික්කඩුව,LK05181,exact
 Kumarakanda,කුමාරකන්ද,LK01691,exact (Kumarakanda Junction)
-Galle,ගාල්ල,LK02037,exact (Galle Bus Stand)
+Galle,ගාල්ල,LK02037|LK02036,exact (Galle Bus Stand; Galle on 2-1)
 Matara,මාතර,LK03912,exact
 Kadawatha,කඩවත,LK01269,exact
 Kurunegala,කුරුණෑගල,LK01727,exact
@@ -75,3 +75,24 @@ Buttala,බුත්තල,LK03563,exact
 Balangoda,බලංගොඩ,LK03480,exact
 Badulla,බදුල්ල,LK03461,exact
 Beragala,බෙරගල,LK03603,exact
+Hambantota,හම්බන්තොට,LK05120,exact
+Deniyaya,දෙනියාය,LK02623,exact
+Kotapola,කොටපොල,LK01788,exact
+Morawaka,මොරවක,LK04222,exact
+Pitabeddara,පිටබැද්දර,LK03189,exact
+Akuressa,අකුරැස්ස,LK00662|LK00661,exact (Akuressa Bus Stand; Akuressa on 60-1)
+Chilaw,හලාවත,LK05147,exact (Chilaw Bus Stand)
+Madampe (Chilaw),මාදම්පෙ,LK03922,"exact (Madmpe, Puttalam District)"
+Thoppuwa,තෝප්පුව,LK02448,exact (Thoppuwa Junction)
+Telwatta,තෙල්වත්ත,LK02422,exact
+Puttalam,පුත්තලම,LK03232,exact (Puttalam Bus Stand)
+Kalpitiya,කල්පිටිය,LK01425,exact
+Kuliyapitiya,කුලියාපිටිය,LK01750,exact
+Naththandiya,නාත්තණ්ඩිය,LK02781,exact (Nattandiya Bus Stand)
+Matugama,මතුගම,LK03734,exact
+Horana,හොරණ,LK05263,exact
+Baduraliya,බදුරලිය,LK03460,exact
+Kalawana,කලවාන,LK01414,exact (Kalawana Bus Stand)
+Habarana,හබරණ,LK05114,exact
+Welikanda,වැලිකන්ද,LK04669,exact (Welikanda Bus Stand)
+Batticaloa,මඩකලපුව,LK03703,exact
