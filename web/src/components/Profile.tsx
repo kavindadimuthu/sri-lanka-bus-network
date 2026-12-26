@@ -5,13 +5,30 @@ import Avatar from "@/components/Avatar";
 import { Container } from "@/components/ui";
 import { BarChart3, CalendarDays, ChevronRight, ClipboardCheck, FileText, KeyRound, Settings } from "@/components/icons";
 import { fetchMe, postJSON, useMe } from "@/lib/me";
+import { BADGES } from "@/lib/community";
 import { STATUSES, TARGETS, VERDICTS, type Status, type Target, type Verdict } from "@/lib/review";
 
 type Stats = {
   joined: string | null; mine: Record<Status, number>; total: number;
   recent: { id: number; target_type: Target; target_label: string | null; verdict: Verdict; status: Status; admin_note: string | null; created_at: string }[];
   admin: { open: number; decidedThisWeek: number; contributors: number } | null;
+  public_profile: boolean; points: number; badges: { id: string; label: string; hint: string }[];
 };
+
+function VisibilitySwitch({ initial }: { initial: boolean }) {
+  const [on, setOn] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <div><div className="text-[0.9375rem] font-semibold">Show me in the community</div><div className="text-[0.8125rem] text-muted">On the community wall, leaderboard and your public page. Comments always show your name.</div></div>
+      <button role="switch" aria-checked={on} aria-label="Show me in the community" disabled={busy}
+        onClick={async () => { setBusy(true); try { await postJSON("/api/me", { public_profile: !on }, "PATCH"); setOn(!on); } finally { setBusy(false); } }}
+        className={`relative h-6 w-11 shrink-0 rounded-full transition ${on ? "bg-blue" : "bg-slate-300"}`}>
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${on ? "left-[1.375rem]" : "left-0.5"}`} />
+      </button>
+    </div>
+  );
+}
 export const STATUS_CLS: Record<Status, string> = {
   open: "bg-slate-100 text-slate-700", accepted: "bg-emerald-50 text-emerald-800", rejected: "bg-red-50 text-red-700", needs_info: "bg-amber-50 text-amber-800",
 };
@@ -82,8 +99,8 @@ export default function Profile() {
         </div>
       </section>
 
-      <div className="card grid grid-cols-2 sm:grid-cols-5 divide-line sm:divide-x">
-        {[["Contributions", s?.total], ["Accepted", s?.mine.accepted], ["Waiting", s ? s.mine.open + s.mine.needs_info : undefined], ["Rejected", s?.mine.rejected], ["Acceptance rate", rate != null ? `${rate}%` : "–"]]
+      <div className="card grid grid-cols-2 sm:grid-cols-6 divide-line sm:divide-x">
+        {[["Points", s?.points], ["Contributions", s?.total], ["Accepted", s?.mine.accepted], ["Waiting", s ? s.mine.open + s.mine.needs_info : undefined], ["Rejected", s?.mine.rejected], ["Acceptance rate", rate != null ? `${rate}%` : "–"]]
           .map(([k, v]) => <div key={k as string} className="px-4 py-3"><div className="text-[0.7812rem] text-muted">{k}</div><div className="text-[1.5rem] font-extrabold tracking-[-0.03em]">{v ?? "…"}</div></div>)}
       </div>
 
@@ -126,6 +143,12 @@ export default function Profile() {
           )}
         </section>
         <section className="space-y-4">
+          <div className="card p-5 space-y-3">
+            <h2 className="flex items-center gap-2 text-[1.1875rem] font-bold tracking-[-0.03em]">Community</h2>
+            {s && <VisibilitySwitch initial={s.public_profile} />}
+            {s && s.badges.length > 0 && <div className="flex flex-wrap gap-1.5">{s.badges.map((b) => <span key={b.id} title={b.hint} className="rounded-full bg-paper px-2.5 py-1 text-[0.8125rem] font-semibold">{BADGES[b.id]?.emoji} {b.label}</span>)}</div>}
+            <Link href={`/u/${user.id}`} className="btn-link text-[0.875rem]">View your public page<ChevronRight size={14} /></Link>
+          </div>
           <div className="card p-5"><h2 className="mb-3 flex items-center gap-2 text-[1.1875rem] font-bold tracking-[-0.03em]"><Settings size={18} className="text-blue" />Account</h2><NameForm key={user.name} name={user.name} />
             <p className="mt-4 border-t border-line pt-3 text-[0.7812rem] text-soft">Email: {user.email}. To change your email, open an issue on the project&apos;s GitHub page.</p></div>
           <div className="card p-5"><h2 className="mb-3 flex items-center gap-2 text-[1.1875rem] font-bold tracking-[-0.03em]"><KeyRound size={18} className="text-blue" />Password</h2><PasswordForm /></div>

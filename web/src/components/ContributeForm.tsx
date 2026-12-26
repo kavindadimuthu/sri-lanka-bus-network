@@ -24,7 +24,7 @@ export default function ContributeForm() {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [verdict, setVerdict] = useState<Verdict>(type === "general" ? "comment" : "suspect");
   const [reasons, setReasons] = useState<string[]>([]);
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(() => sp.get("note") || ""); // prefilled when a comment is turned into a correction
   const [pinSet, setPin] = useState<{ lat: number; lon: number } | null>(null);
   const [names, setNames] = useState({ en: "", si: "", ta: "" });
   const [stopType, setStopType] = useState("");

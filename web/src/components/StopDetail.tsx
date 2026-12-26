@@ -10,6 +10,7 @@ import { track } from "@/lib/track";
 import { useSettings } from "@/lib/settings";
 import { stopNames } from "@/lib/names";
 import { SaveButton, ShareButton } from "@/components/SaveShare";
+import Discussion from "@/components/Discussion";
 import { METHOD_LABEL, hav, norm as normQ, routesP, safeId, seqP, stopsP, type Route, type Seq, type Stop } from "@/lib/data";
 
 export default function StopDetail({ stopId }: { stopId?: string }) {
@@ -113,6 +114,7 @@ export default function StopDetail({ stopId }: { stopId?: string }) {
             )}
           </div>
         </div>
+        <Discussion type="stop" id={stop.id} label={stop.en} />
         {cfg.showCommunity && <Community type="stop" id={stop.id} />}
       </Container>
     </>

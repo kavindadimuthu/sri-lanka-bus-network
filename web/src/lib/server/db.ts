@@ -72,6 +72,48 @@ export function ready(): Promise<void> {
       await db`create index if not exists events_at on events(at desc)`;
       await db`create index if not exists submissions_status on submissions(status, created_at desc)`;
       await db`create index if not exists submissions_target on submissions(target_type, target_id)`;
+      // community: profile visibility, comments, helpful votes, reports, notifications
+      await db`alter table users add column if not exists public_profile boolean not null default true`;
+      await db`
+        create table if not exists comments (
+          id serial primary key,
+          user_id integer not null references users(id),
+          target_type text not null,
+          target_id text not null,
+          parent_id integer references comments(id),
+          body text not null,
+          status text not null default 'visible',
+          created_at timestamptz not null default now()
+        )`;
+      await db`create index if not exists comments_target on comments(target_type, target_id, created_at)`;
+      await db`
+        create table if not exists comment_votes (
+          comment_id integer not null references comments(id),
+          user_id integer not null references users(id),
+          created_at timestamptz not null default now(),
+          primary key (comment_id, user_id)
+        )`;
+      await db`
+        create table if not exists comment_reports (
+          comment_id integer not null references comments(id),
+          user_id integer not null references users(id),
+          reason text,
+          resolved boolean not null default false,
+          created_at timestamptz not null default now(),
+          primary key (comment_id, user_id)
+        )`;
+      await db`
+        create table if not exists notifications (
+          id serial primary key,
+          user_id integer not null references users(id),
+          kind text not null,
+          title text not null,
+          body text,
+          link text,
+          read boolean not null default false,
+          created_at timestamptz not null default now()
+        )`;
+      await db`create index if not exists notifications_user on notifications(user_id, created_at desc)`;
     })().catch((e) => { g.__migrated = undefined; throw e; });
   }
   return g.__migrated;

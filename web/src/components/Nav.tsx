@@ -5,13 +5,15 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useMe, logout } from "@/lib/me";
 import Avatar from "@/components/Avatar";
+import NotificationBell from "@/components/NotificationBell";
 import { promptInstall, usePwa } from "@/lib/pwa";
-import { BarChart3, Bus, ChevronDown, ClipboardCheck, Download, FileText, LogOut, MapPin, Route, Settings, User } from "@/components/icons";
+import { BarChart3, Bus, ChevronDown, ClipboardCheck, Download, FileText, LogOut, MapPin, Route, Settings, User, Users } from "@/components/icons";
 
 const LINKS = [
   { href: "/", label: "Find a path", Icon: Bus },
   { href: "/routes", label: "Routes", Icon: Route },
   { href: "/stops", label: "Stops", Icon: MapPin },
+  { href: "/community", label: "Community", Icon: Users },
 ];
 
 function ProfileMenu() {
@@ -43,6 +45,8 @@ function ProfileMenu() {
   const admin = user.role === "admin";
   const item = "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.9062rem] text-ink hover:bg-paper";
   return (
+    <div className="flex items-center gap-1.5">
+    <NotificationBell />
     <div ref={box} className="relative">
       <button onClick={() => setOpenAt(open ? null : path)} aria-haspopup="menu" aria-expanded={open} aria-label="Account menu"
         className="flex items-center gap-1.5 rounded-full p-0.5 pr-1.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white">
@@ -81,6 +85,7 @@ function ProfileMenu() {
           </div>
         </div>
       )}
+    </div>
     </div>
   );
 }

@@ -11,6 +11,7 @@ import { useSettings } from "@/lib/settings";
 import { routeNames, stopNames } from "@/lib/names";
 import { SaveButton, ShareButton } from "@/components/SaveShare";
 import PrintRoute from "@/components/PrintRoute";
+import Discussion from "@/components/Discussion";
 import {
   CONF_COLOR, decodePolyline, metaP, routesP, safeId, seqP, shapeP, stopsP, unsafeId, type Meta, type Route, type Seq, type Stop,
 } from "@/lib/data";
@@ -121,6 +122,7 @@ export default function RouteDetail({ routeId }: { routeId?: string }) {
             </ol>
           </div>
         </div>
+        <Discussion type="route" id={route.id} label={`route ${route.id}`} />
         {cfg.showCommunity && <Community type="route" id={route.id} />}
       </Container>
       </div>

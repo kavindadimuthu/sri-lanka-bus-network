@@ -1,0 +1,94 @@
+"use client";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import Avatar from "@/components/Avatar";
+import { Container } from "@/components/ui";
+import { CalendarDays, ChevronRight } from "@/components/icons";
+import { seqP, stopsP, type Seq, type Stop } from "@/lib/data";
+import { BADGES, ago, districtExperts, targetHref, type Work } from "@/lib/community";
+import { useMe } from "@/lib/me";
+import { TARGETS, VERDICTS, type Target, type Verdict } from "@/lib/review";
+
+type Profile = {
+  user: { id: number; name: string; joined: string; public: boolean };
+  stats: { points: number; fixes: number; flags: number; confirms: number; helpful: number; sent: number };
+  badges: { id: string; label: string; hint: string }[];
+  recent: { id: number; target_type: Target; target_id: string; target_label: string | null; verdict: Verdict; reviewed_at: string | null }[];
+  comments: number; rank: number | null;
+};
+
+/** Public contributor page (/u/<id>). */
+export default function Contributor() {
+  const { id } = useParams<{ id: string }>();
+  const { user } = useMe();
+  const [p, setP] = useState<Profile | null>(null);
+  const [err, setErr] = useState("");
+  const [work, setWork] = useState<Work[]>([]);
+  const [stops, setStops] = useState<Stop[]>([]);
+  const [seq, setSeq] = useState<Seq | null>(null);
+  useEffect(() => {
+    fetch(`/api/community/user/${id}`).then((r) => r.json()).then((j) => (j.error ? setErr(j.error) : setP(j)));
+    fetch("/api/community?period=all").then((r) => r.json()).then((j) => setWork(j.work || [])).catch(() => {});
+    Promise.all([stopsP(), seqP()]).then(([s, q]) => { setStops(s); setSeq(q); });
+  }, [id]);
+  const districts = useMemo(() => (stops.length ? districtExperts(work, stops, seq).filter((e) => String(e.user_id) === id) : []), [work, stops, seq, id]);
+  if (err) return <Container className="py-10"><div className="card mx-auto max-w-lg p-6 text-center text-muted">{err} <Link href="/community" className="btn-link">Community</Link></div></Container>;
+  if (!p) return <Container className="py-10 text-muted">Loading…</Container>;
+  const badges = [...p.badges.map((b) => b.id), ...(districts.length ? ["district"] : [])];
+  return (
+    <Container className="py-6 space-y-4">
+      <section className="rounded-[22px] bg-gradient-to-r from-[#15326a] via-[#183d80] to-[#2059b8] px-6 py-7 sm:px-8 text-white">
+        <div className="flex flex-wrap items-center gap-5">
+          <Avatar name={p.user.name} size={80} ring />
+          <div className="flex-1 min-w-0">
+            <h1 className="text-[2rem] sm:text-[2.5rem] font-extrabold tracking-[-0.05em] leading-tight">{p.user.name}</h1>
+            <div className="mt-1 flex flex-wrap items-center gap-3 text-[0.875rem] text-[#dbe8ff]">
+              <span className="flex items-center gap-1.5"><CalendarDays size={14} />Contributor since {new Date(p.user.joined).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span>
+              {p.rank && <span className="rounded-md bg-white/15 px-2 py-0.5 font-semibold text-white">#{p.rank} on the leaderboard</span>}
+              {!p.user.public && <span className="rounded-md bg-amber-400/90 px-2 py-0.5 font-semibold text-navy">Hidden from the community (only you see this)</span>}
+            </div>
+          </div>
+          <div className="rounded-2xl bg-white px-5 py-3 text-center text-ink"><div className="text-[1.875rem] font-extrabold leading-none">{p.stats.points}</div><div className="text-[0.75rem] text-muted">points</div></div>
+        </div>
+      </section>
+      <div className="card grid grid-cols-2 sm:grid-cols-4 divide-line sm:divide-x">
+        {[["Accepted corrections", p.stats.fixes], ["Accepted reports", p.stats.flags], ["Stops & routes confirmed", p.stats.confirms], ["Helpful votes", p.stats.helpful]]
+          .map(([k, v]) => <div key={k as string} className="px-4 py-3"><div className="text-[0.8125rem] text-muted">{k}</div><div className="text-[1.5rem] font-extrabold">{v}</div></div>)}
+      </div>
+      <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr] items-start">
+        <section className="card p-5">
+          <h2 className="text-[1.1875rem] font-bold tracking-[-0.03em]">Badges</h2>
+          {badges.length === 0 ? <p className="mt-2 text-[0.875rem] text-muted">No badges yet.</p> : (
+            <ul className="mt-3 space-y-2">
+              {badges.map((b) => (
+                <li key={b} className="flex items-center gap-3 rounded-xl bg-paper px-3 py-2.5">
+                  <span className="text-[1.5rem]">{BADGES[b]?.emoji}</span>
+                  <span><b>{BADGES[b]?.label}</b><span className="block text-[0.8125rem] text-muted">{b === "district" ? `Top in ${districts.map((d) => d.district).join(", ")}` : BADGES[b]?.hint}</span></span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {user?.id === p.user.id && <Link href="/profile" className="btn-link mt-4 text-[0.875rem]">Your profile and settings<ChevronRight size={14} /></Link>}
+        </section>
+        <section className="card overflow-hidden">
+          <h2 className="px-5 pt-5 pb-2 text-[1.1875rem] font-bold tracking-[-0.03em]">Accepted contributions</h2>
+          {p.recent.length === 0 ? <p className="px-5 pb-5 text-[0.875rem] text-muted">None accepted yet.</p> : (
+            <ul className="divide-y divide-line border-t border-line">
+              {p.recent.map((r) => {
+                const href = targetHref(r.target_type, r.target_id);
+                return (
+                  <li key={r.id} className="px-5 py-3">
+                    <div className="text-[0.75rem] text-soft">{TARGETS[r.target_type]}{r.reviewed_at ? ` · ${ago(r.reviewed_at)}` : ""}</div>
+                    {href ? <Link href={href} className="font-semibold text-blue hover:underline">{r.target_label || r.target_id}</Link> : <b>{r.target_label}</b>}
+                    <div className="text-[0.8125rem] text-muted">{VERDICTS[r.verdict]}</div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      </div>
+    </Container>
+  );
+}

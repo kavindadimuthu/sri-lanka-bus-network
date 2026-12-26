@@ -11,9 +11,13 @@ export async function PATCH(req: Request) {
   const user = await currentUser();
   if (!user) return bad("Log in first.", 401);
   const b = await req.json().catch(() => ({}));
+  await ready();
+  if (typeof b.public_profile === "boolean") {
+    await sql()`update users set public_profile = ${b.public_profile} where id = ${user.id}`;
+    if (b.name === undefined) return Response.json({ user, public_profile: b.public_profile });
+  }
   const name = String(b.name || "").trim().slice(0, 60);
   if (name.length < 2) return bad("Enter your name (2+ characters).");
-  await ready();
   await sql()`update users set name = ${name} where id = ${user.id}`;
   return Response.json({ user: { ...user, name } });
 }
