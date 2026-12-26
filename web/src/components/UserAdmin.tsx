@@ -155,7 +155,7 @@ export default function UserAdmin() {
                 ? <button className="btn px-3 py-1.5 text-[0.8125rem] bg-emerald-600 text-white hover:bg-emerald-700" onClick={() => act("unsuspend", {}, "Suspension lifted.")}>Lift suspension</button>
                 : <button className="btn px-3 py-1.5 text-[0.8125rem] bg-red-600 text-white hover:bg-red-700" onClick={() => setForm(form === "suspend" ? null : "suspend")}>Suspend</button>)}
             </div>
-            {isAdmin && <p className="text-[0.75rem] text-soft">Admins (from ADMIN_EMAILS) can&apos;t be suspended, muted or renamed here.</p>}
+            {isAdmin && <p className="text-[0.75rem] text-soft">Admins can&apos;t be suspended, muted or renamed here. Admin roles are managed with the command-line tool (npm run admin).</p>}
             {form === "message" && (
               <form className="space-y-2 rounded-xl bg-paper p-3" onSubmit={(e) => { e.preventDefault(); act("message", { title: text.title, body: text.body }, "Message sent to their notifications."); }}>
                 <input className="input" placeholder="Title, e.g. Thanks for the Kandy fixes!" value={text.title} maxLength={140} onChange={(e) => setText({ ...text, title: e.target.value })} required />

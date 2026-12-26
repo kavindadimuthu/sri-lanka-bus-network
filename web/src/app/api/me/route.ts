@@ -2,6 +2,7 @@ import { sql, ready } from "@/lib/server/db";
 import { bad, currentUser, sameOrigin } from "@/lib/server/auth";
 
 export async function GET() {
+  await ready(); // every page asks for /api/me, so opening the site prepares a fresh database
   return Response.json({ user: await currentUser() });
 }
 

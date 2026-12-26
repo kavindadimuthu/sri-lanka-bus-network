@@ -95,6 +95,15 @@ export function ready(): Promise<void> {
           created_at timestamptz not null default now()
         )`;
       await db`create index if not exists admin_actions_user on admin_actions(user_id, created_at desc)`;
+      // Admin roles now live only in users.role (managed with `npm run admin`). Once, on the first start after
+      // this change, accounts already registered with an ADMIN_EMAILS address are made admins; after that the
+      // setting is ignored, so signing up with that address later grants nothing.
+      await db`create table if not exists app_meta (key text primary key, value text, updated_at timestamptz not null default now())`;
+      const moved = await db`insert into app_meta (key, value) values ('admin_emails_migrated', now()::text) on conflict (key) do nothing returning key`;
+      if (moved.length) {
+        const emails = (process.env.ADMIN_EMAILS || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+        await db`update users set role = case when lower(email) = any(${emails}) then 'admin' else 'contributor' end`;
+      }
       await db`
         create table if not exists avatar_reports (
           user_id integer not null references users(id) on delete cascade,

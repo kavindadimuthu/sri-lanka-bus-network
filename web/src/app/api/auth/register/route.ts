@@ -1,5 +1,5 @@
 import { sql, ready } from "@/lib/server/db";
-import { bad, hashPassword, isAdminEmail, sameOrigin, startSession, type User } from "@/lib/server/auth";
+import { bad, hashPassword, sameOrigin, startSession, type User } from "@/lib/server/auth";
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return bad("bad origin", 403);
@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   const db = sql();
   const exists = await db`select 1 from users where email = ${email}`;
   if (exists.length) return bad("An account with this email already exists. Log in instead.", 409);
-  const role = isAdminEmail(email) ? "admin" : "contributor";
+  const role = "contributor"; // nobody becomes admin by signing up; see `npm run admin`
   const rows = await db<User[]>`
     insert into users (email, name, password_hash, role) values (${email}, ${name}, ${await hashPassword(password)}, ${role})
     returning id, email, name, role`;

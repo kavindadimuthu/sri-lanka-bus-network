@@ -1,5 +1,5 @@
 import { sql, ready } from "@/lib/server/db";
-import { bad, checkPassword, isAdminEmail, sameOrigin, startSession } from "@/lib/server/auth";
+import { bad, checkPassword, sameOrigin, startSession } from "@/lib/server/auth";
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return bad("bad origin", 403);
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const u = rows[0];
   if (!u || !(await checkPassword(password, u.password_hash))) return bad("Wrong email or password.", 401);
   if (u.suspended_at) return bad(`This account is suspended${u.suspend_reason ? `: ${u.suspend_reason.replace(/[.\s]+$/, "")}.` : "."} Contact the maintainers on GitHub if you think this is a mistake.`, 403);
-  const user = { id: u.id, email: u.email, name: u.name, role: (isAdminEmail(u.email) ? "admin" : "contributor") as "admin" | "contributor" };
+  const user = { id: u.id, email: u.email, name: u.name, role: (u.role === "admin" ? "admin" : "contributor") as "admin" | "contributor" };
   await startSession(user);
   return Response.json({ user });
 }

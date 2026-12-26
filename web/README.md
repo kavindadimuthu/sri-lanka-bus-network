@@ -7,7 +7,7 @@ system. Live: https://pathfinder-lk.vercel.app (the old lanka-bus-routes.vercel.
   from the NTC fare scale).
 - **Contributors** (email + password account) confirm a stop/route, flag it as suspect with reasons, or suggest the
   correct details (drag a pin, fix names/type, mark duplicates). Nothing changes in the dataset automatically.
-- **Admins** (emails listed in `ADMIN_EMAILS`) review contributions at `/admin`, mark them accepted / rejected /
+- **Admins** (created with `npm run admin`, see [Admin accounts](#admin-accounts)) review contributions at `/admin`, mark them accepted / rejected /
   needs info with a note, and export them. The CSV export uses the dataset's `review/reviews.csv` columns
   (ids `W000123`, reviewer `web:<user id>:<name>`) plus `web_status` and `web_admin_note`, so accepted items can be
   applied in the next release by a person or an AI agent.
@@ -30,7 +30,7 @@ password hashes with bcrypt, a signed session cookie (`jose`). Tables are create
 |---|---|
 | `DATABASE_URL` | Postgres connection string (set automatically by the Neon integration on Vercel) |
 | `SESSION_SECRET` | 32+ random characters for signing session cookies |
-| `ADMIN_EMAILS` | comma-separated emails that get the admin role |
+| `ADMIN_EMAILS` | *legacy, optional*: read once, on the first start after the switch to database roles, to keep existing admins. Can be removed afterwards. |
 
 ## Develop
 
@@ -68,5 +68,28 @@ project's Root Directory is `web`; the root `.vercelignore` uploads only `web/`,
 
 **Roll back**: Vercel dashboard → Deployments → pick a working one → Instant Rollback, or `npx vercel rollback`.
 
-**Admins**: edit `ADMIN_EMAILS` (Settings → Environment Variables), then redeploy. An admin must have registered on
-the site with that email.
+## Admin accounts
+
+Who is an admin is stored in the database (`users.role`). Nobody becomes an admin by signing up. Admins are created
+and recovered with a small command-line tool; only someone with the database address (`DATABASE_URL`) can run it.
+
+```bash
+cd web
+npm run admin -- list                                             # who is an admin
+npm run admin -- create --email you@example.com --name "Your Name"  # new admin account (asks for a password)
+npm run admin -- promote --email someone@example.com              # make an existing account admin (lifts a suspension)
+npm run admin -- demote --email someone@example.com               # back to contributor (never the last admin)
+npm run admin -- reset-password --email you@example.com           # forgotten password
+```
+
+- **Which database:** `DATABASE_URL` from the environment, otherwise `web/.env.local` (your local database).
+  For the live site, give the production address for one command; copy it from Vercel → Storage → the Neon
+  database, or pull it with `npx vercel env pull /tmp/prod.env` and read `DATABASE_URL` from there:
+  `DATABASE_URL="postgres://…" npm run admin -- list`. Don't commit that address.
+- **Password:** typed privately (hidden, twice, 8+ characters), or set `ADMIN_PASSWORD` for one command.
+- **When to use it:**
+  - first launch or a new/reset database: open the site once (it creates the tables), then `create`;
+  - forgotten password: `reset-password`;
+  - you are locked out or suspended: `promote` your own email;
+  - handing over: `create` or `promote` the new maintainer, then `demote` yourself.
+- Admins can't be suspended, muted or renamed from the Users page, and the last admin can't be demoted.

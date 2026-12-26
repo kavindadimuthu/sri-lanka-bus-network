@@ -19,10 +19,6 @@ function secret(): Uint8Array {
   return new TextEncoder().encode(s);
 }
 
-/** Emails listed in ADMIN_EMAILS (comma separated) are admins. */
-export function isAdminEmail(email: string): boolean {
-  return (process.env.ADMIN_EMAILS || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean).includes(email.toLowerCase());
-}
 
 export const hashPassword = (p: string) => bcrypt.hash(p, 10);
 export const checkPassword = (p: string, h: string) => bcrypt.compare(p, h);
@@ -56,11 +52,8 @@ export async function currentUser(): Promise<User | null> {
     if (!r.last_seen || Date.now() - new Date(r.last_seen).getTime() > 600e3) await sql()`update users set last_seen = now() where id = ${r.id}`;
     const { avatar_v, suspended_at: _s, last_seen: _l, ...rest } = r;
     void _s; void _l;
-    const u: User = { ...rest, photo: photoUrl(r.id, avatar_v) };
-    // ADMIN_EMAILS is the source of truth for admins
-    const role = isAdminEmail(u.email) ? "admin" : "contributor";
-    if (role !== u.role) await sql()`update users set role = ${role} where id = ${u.id}`;
-    return { ...u, role };
+    // the role column is the source of truth; admins are made with `npm run admin` (see README)
+    return { ...rest, role: rest.role === "admin" ? "admin" : "contributor", photo: photoUrl(r.id, avatar_v) };
   } catch {
     return null;
   }

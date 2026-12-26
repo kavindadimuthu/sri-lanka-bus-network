@@ -1,10 +1,10 @@
 import { sql, ready } from "@/lib/server/db";
-import { isAdminEmail, photoUrl } from "@/lib/server/auth";
+import { photoUrl } from "@/lib/server/auth";
 import { requireAdmin } from "@/lib/server/admin";
 import { POINTS } from "@/lib/server/community";
 
 /** Admin: every user with their numbers (filtering and sorting happen in the page), summary tiles and recent admin actions. */
-type Row = { id: number; name: string; email: string; joined: string; last_seen: string | null; public_profile: boolean; avatar_v: number;
+type Row = { id: number; name: string; email: string; role: string; joined: string; last_seen: string | null; public_profile: boolean; avatar_v: number;
   muted: boolean; trusted: boolean; suspended_at: string | null; suspend_reason: string | null; has_note: boolean; sent: number; accepted: number;
   rejected: number; open: number; comments: number; last_report: string | null; points: number };
 
@@ -27,7 +27,7 @@ export async function GET() {
         from submissions group by user_id
       ), c as (select user_id, count(*)::int as comments from comments where status <> 'deleted' group by user_id),
       h as (select c.user_id, count(*)::int as helpful from comment_votes v join comments c on c.id = v.comment_id where c.status = 'visible' group by c.user_id)
-      select u.id, u.name, u.email, u.created_at as joined, u.last_seen, u.public_profile, u.avatar_v, u.muted, u.trusted,
+      select u.id, u.name, u.email, u.role, u.created_at as joined, u.last_seen, u.public_profile, u.avatar_v, u.muted, u.trusted,
         u.suspended_at, u.suspend_reason, u.admin_note is not null and u.admin_note <> '' as has_note,
         coalesce(s.sent, 0) as sent, coalesce(s.accepted, 0) as accepted, coalesce(s.rejected, 0) as rejected, coalesce(s.open, 0) as open,
         coalesce(c.comments, 0) as comments, s.last_report,
@@ -39,7 +39,7 @@ export async function GET() {
        order by a.created_at desc limit 30`,
   ]);
   const now = Date.now(), day = 86400e3;
-  const rows = users.map(({ avatar_v, ...u }) => ({ ...u, role: isAdminEmail(u.email) ? "admin" : "contributor", photo: photoUrl(u.id, avatar_v) }));
+  const rows = users.map(({ avatar_v, ...u }) => ({ ...u, role: u.role === "admin" ? "admin" : "contributor", photo: photoUrl(u.id, avatar_v) }));
   const summary = {
     total: rows.length,
     new7: rows.filter((u) => now - new Date(u.joined).getTime() < 7 * day).length,

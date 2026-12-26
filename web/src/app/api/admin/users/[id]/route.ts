@@ -1,5 +1,5 @@
 import { sql, ready } from "@/lib/server/db";
-import { bad, isAdminEmail, photoUrl, sameOrigin } from "@/lib/server/auth";
+import { bad, photoUrl, sameOrigin } from "@/lib/server/auth";
 import { requireAdmin } from "@/lib/server/admin";
 import { allBadges, notify, userStats } from "@/lib/server/community";
 
@@ -10,7 +10,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/admin/users/[id
   const uid = Number((await ctx.params).id);
   await ready();
   const db = sql();
-  const [u] = await db`select id, name, email, created_at as joined, last_seen, public_profile, avatar_v, muted, trusted,
+  const [u] = await db`select id, name, email, role, created_at as joined, last_seen, public_profile, avatar_v, muted, trusted,
     suspended_at, suspend_reason, admin_note from users where id = ${uid}`;
   if (!u) return bad("No such user.", 404);
   const [[stats], submissions, comments, actions, [photoReports], rankAll] = await Promise.all([
@@ -29,7 +29,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/admin/users/[id
   const { avatar_v, ...rest } = u;
   const rank = stats.points > 0 ? rankAll.findIndex((x) => x.user_id === uid) + 1 || null : null;
   return Response.json({
-    user: { ...rest, role: isAdminEmail(u.email) ? "admin" : "contributor", photo: photoUrl(uid, avatar_v), photo_reports: photoReports.n },
+    user: { ...rest, role: u.role === "admin" ? "admin" : "contributor", photo: photoUrl(uid, avatar_v), photo_reports: photoReports.n },
     stats, badges: await allBadges(stats), rank, submissions, comments, actions,
   });
 }
@@ -50,9 +50,9 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/admin/users/[i
   if (!LABEL[action]) return bad("Unknown action.");
   await ready();
   const db = sql();
-  const [u] = await db`select id, name, email from users where id = ${uid}`;
+  const [u] = await db`select id, name, email, role from users where id = ${uid}`;
   if (!u) return bad("No such user.", 404);
-  const isAdmin = isAdminEmail(u.email);
+  const isAdmin = u.role === "admin";
   if (["suspend", "mute", "reset_name"].includes(action) && (isAdmin || uid === a.id)) return bad("Admins can't be suspended, muted or renamed here.");
   let detail: string | null = null;
   switch (action) {
